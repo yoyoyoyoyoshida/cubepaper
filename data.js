@@ -1,0 +1,194 @@
+/* ==========================================================================
+   CubePaper Data Store (Algorithms, OLL 57, PLL 21, F2L 41, Patterns, Glossary)
+   ========================================================================== */
+
+window.CUBE_DATA = {
+  // 2Look OLL & Full OLL 57 Cases
+  // uGrid: 9 elements (0..8) representing U face yellow orientation (1=Yellow, 0=Other)
+  // top/right/bottom/left: 3 elements each (0..2) indicating side yellow stickers
+  ollCases: [
+    // --- 2-Look Edge Orientation (EO) ---
+    { id: "EO-1", num: "EO 1", name: "L字型（時計の9時と12時）", category: "2Look-EO", alg: "f R U R' U' f'", setup: "f U R U' R' f'", desc: "黄色エッジがL字に並んでいる状態。L字を「左奥と左（9時と12時）」に向けて2層回しのfでセクシームーブを挟みます。", uGrid: [0,1,0, 1,1,0, 0,0,0], sides: { top:[0,0,0], right:[0,1,0], bottom:[0,1,0], left:[0,0,0] } },
+    { id: "EO-2", num: "EO 2", name: "直線型（横一文字）", category: "2Look-EO", alg: "F R U R' U' F'", setup: "F U R U' R' F'", desc: "黄色エッジが直線に並んでいる状態。直線を必ず「横向き」にしてF（1層回し）でセクシームーブを挟みます。", uGrid: [0,0,0, 1,1,1, 0,0,0], sides: { top:[0,1,0], right:[0,0,0], bottom:[0,1,0], left:[0,0,0] } },
+    { id: "EO-3", num: "EO 3", name: "ドット型（点のみ）", category: "2Look-EO", alg: "f R U R' U' f' U' F R U R' U' F'", setup: "F U R U' R' F' U f U R U' R' f'", desc: "黄色エッジが1つも上を向いていない状態。L字型の手順 → U' → 直線型の手順を連続で回すと一発で黄色十字が揃います。", uGrid: [0,0,0, 0,1,0, 0,0,0], sides: { top:[0,1,0], right:[0,1,0], bottom:[0,1,0], left:[0,1,0] } },
+
+    // --- 十字OLL (OLL 21 - 27: 2-Look CO & Full OLL) ---
+    { id: "OLL-27", num: "OLL 27", name: "スーン (Sune)", category: "十字OLL (2Look必須)", alg: "R U R' U R U2' R'", setup: "R U2 R' U' R U' R'", desc: "黄色コーナーが1つだけ揃っており、左手前に置いたとき手前右側に黄色が見える形。最頻出かつ最重要の基本手順です。", uGrid: [0,1,0, 1,1,1, 1,1,0], sides: { top:[0,0,1], right:[0,0,1], bottom:[0,0,1], left:[0,0,0] } },
+    { id: "OLL-26", num: "OLL 26", name: "アンチスーン (Anti-Sune)", category: "十字OLL (2Look必須)", alg: "R U2' R' U' R U' R'", setup: "R U R' U R U2 R'", desc: "スーンの逆手順。揃っている1つの黄色コーナーを「右奥」に置いて回し始めます。", uGrid: [0,1,1, 1,1,1, 0,1,0], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,0,0], left:[1,0,0] } },
+    { id: "OLL-21", num: "OLL 21", name: "十字H (Cross H)", category: "十字OLL (2Look必須)", alg: "R U2' R' U' R U R' U' R U' R'", setup: "R U R' U R U' R' U R U2 R'", desc: "アンチスーンの4手目と5手目の間にセクシームーブを挟んだ手順。前後にヘッドライトが2組ある形です。", uGrid: [0,1,0, 1,1,1, 0,1,0], sides: { top:[1,0,1], right:[0,0,0], bottom:[1,0,1], left:[0,0,0] } },
+    { id: "OLL-22", num: "OLL 22", name: "十字π (Bruno / Pi)", category: "十字OLL (2Look必須)", alg: "R U2' R2' U' R2 U' R2' U2' R", setup: "R' U2 R2 U R2 U R2 U2 R'", desc: "左側にヘッドライト、右側は前後に黄色が開いている形。<RU>のみで超高速に回せます。", uGrid: [0,1,0, 1,1,1, 0,1,0], sides: { top:[0,0,1], right:[0,0,0], bottom:[0,0,1], left:[1,0,1] } },
+    { id: "OLL-23", num: "OLL 23", name: "十字U (Headlights)", category: "十字OLL (2Look必須)", alg: "R2 D R' U2 R D' R' U2 R'", setup: "R U2 R D R' U2 R D' R2", desc: "黄色コーナーが2つ揃い、手前にヘッドライトがある形。DやD'は左手の薬指で回すとスムーズです。", uGrid: [1,1,1, 1,1,1, 0,1,0], sides: { top:[0,0,0], right:[0,0,0], bottom:[1,0,1], left:[0,0,0] } },
+    { id: "OLL-24", num: "OLL 24", name: "十字T (Chameleon)", category: "十字OLL (2Look必須)", alg: "r U R' U' r' F R F'", setup: "F R' F' r U R U' r'", desc: "右側2つのコーナーが揃い、左側の黄色が前後に向いているT字形。1〜7手目は十字Lの2〜8手目と共通です。", uGrid: [0,1,1, 1,1,1, 0,1,1], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,0,0], left:[0,0,0] } },
+    { id: "OLL-25", num: "OLL 25", name: "十字L (Bowtie)", category: "十字OLL (2Look必須)", alg: "F' r U R' U' r' F R", setup: "R' F' r U R U' r' F", desc: "対角の2コーナーが揃っている蝶ネクタイ形。2〜8手目は十字Tの1〜7手目と全く同じ構造です。", uGrid: [1,1,0, 1,1,1, 0,1,1], sides: { top:[0,0,1], right:[0,0,0], bottom:[0,0,0], left:[0,0,1] } },
+
+    // --- 主要 Full OLL 代表パターン ---
+    { id: "OLL-33", num: "OLL 33", name: "T型 (セクシー＋スレッジ)", category: "T型・P型・C型", alg: "R U R' U' R' F R F'", setup: "F R' F' R U R U' R'", desc: "セクシームーブ（R U R' U'）の直後にスレッジハンマー（R' F R F'）を繋げるだけ！Tパーム・Yパームの構成要素でもあります。", uGrid: [0,0,1, 1,1,1, 0,0,1], sides: { top:[1,1,0], right:[0,0,0], bottom:[1,1,0], left:[0,0,0] } },
+    { id: "OLL-45", num: "OLL 45", name: "T型 (FセクシーF')", category: "T型・P型・C型", alg: "F R U R' U' F'", setup: "F U R U' R' F'", desc: "2Lookの直線型と全く同じ6手手順！左側にヘッドライトがあるT字型はこの手順で1発完成します。", uGrid: [0,0,1, 1,1,1, 0,0,1], sides: { top:[0,1,0], right:[0,0,0], bottom:[0,1,0], left:[1,0,1] } },
+    { id: "OLL-44", num: "OLL 44", name: "P型 (fセクシーf')", category: "T型・P型・C型", alg: "f R U R' U' f'", setup: "f U R U' R' f'", desc: "2LookのL字型と同じ6手手順！P型のブロックを左側に置いてfでセクシームーブを挟みます。", uGrid: [1,1,0, 1,1,0, 1,0,0], sides: { top:[0,0,1], right:[0,1,1], bottom:[0,1,0], left:[0,0,0] } },
+    { id: "OLL-37", num: "OLL 37", name: "フィッシュ (Mounted Fish)", category: "フィッシュ・スクエア", alg: "F R U' R' U' R U R' F'", setup: "F R U' R' U R U R' F'", desc: "Tパームの後半・Yパームの前半に登場する超重要9手手順。2×2ブロックを左手前に置いて回します。", uGrid: [1,1,0, 1,1,0, 0,0,1], sides: { top:[0,0,1], right:[0,1,0], bottom:[1,1,0], left:[0,0,0] } },
+    { id: "OLL-05", num: "OLL 05", name: "スクエア (左ファットアンチスーン)", category: "フィッシュ・スクエア", alg: "r' U2' R U R' U r", setup: "r' U' R U' R' U2 r", desc: "2×2の正方形ブロックがあるスクエア型。2層回しのアンチスーン系でわずか7手で揃います。", uGrid: [0,0,0, 0,1,1, 0,1,1], sides: { top:[1,1,1], right:[0,0,0], bottom:[1,0,0], left:[0,1,0] } },
+    { id: "OLL-06", num: "OLL 06", name: "スクエア (ファットアンチスーン)", category: "フィッシュ・スクエア", alg: "r U2' R' U' R U' r'", setup: "r U R' U R U2 r'", desc: "アンチスーンの最初と最後のRを2層回し(r)に変えただけの手順です。", uGrid: [0,1,1, 0,1,1, 0,0,0], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,1,1], left:[0,1,0] } },
+    { id: "OLL-07", num: "OLL 07", name: "サンダー (ファットスーン)", category: "サンダー・小L型", alg: "r U R' U R U2' r'", setup: "r U2 R' U' R U' r'", desc: "スーンの最初と最後のRを2層回し(r)に変えただけの7手手順。イナズマ（サンダー）型の代表格です。", uGrid: [0,1,0, 1,1,0, 1,0,0], sides: { top:[0,0,1], right:[0,1,1], bottom:[0,1,1], left:[0,0,0] } },
+    { id: "OLL-08", num: "OLL 08", name: "サンダー (左ファットスーン)", category: "サンダー・小L型", alg: "l' U' L U' L' U2' l", setup: "l' U2 L U L' U l", desc: "OLL 07の左右ミラー手順。y2持ち替えから r' U' R U' R' U2 r で回すのも人気です。", uGrid: [0,1,0, 0,1,1, 0,0,1], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,1,0], left:[1,1,0] } },
+    { id: "OLL-28", num: "OLL 28", name: "アロー(↑)型 (Stealth)", category: "全コーナー完成型", alg: "r U R' U' M U R U' R'", setup: "R U R' U' M' U R U' r'", desc: "4つのコーナーがすべて既に揃っており、エッジ2つだけが反転している矢印型。", uGrid: [1,1,1, 1,1,0, 1,0,1], sides: { top:[0,0,0], right:[0,1,0], bottom:[0,1,0], left:[0,0,0] } },
+    { id: "OLL-57", num: "OLL 57", name: "H型 (Mummy)", category: "全コーナー完成型", alg: "R U R' U' M' U R U' r'", setup: "r U R' U' M U R U' R'", desc: "4つのコーナーが揃い、前後2つのエッジが反転しているH字型。OLL 28の逆手順です。", uGrid: [1,0,1, 1,1,1, 1,0,1], sides: { top:[0,1,0], right:[0,0,0], bottom:[0,1,0], left:[0,0,0] } },
+    { id: "OLL-01", num: "OLL 01", name: "ピュアドット (Runway)", category: "ドット型", alg: "R U2' R2' F R F' U2' R' F R F'", setup: "R U2 R2 F R F' U2 R' F R F'", desc: "U面にセンターしか黄色がない完全ドット型。スレッジハンマーを2回組み合わせたリズムで回せます。", uGrid: [0,0,0, 0,1,0, 0,0,0], sides: { top:[0,1,0], right:[1,1,1], bottom:[0,1,0], left:[1,1,1] } },
+    { id: "OLL-02", num: "OLL 02", name: "ピュアドット (Zamboni)", category: "ドット型", alg: "F R U R' U' F' f R U R' U' f'", setup: "f U R U' R' f' F U R U' R' F'", desc: "FセクシーF' と fセクシーf' を連続で繋げるだけの超覚えやすいドットOLLです。", uGrid: [0,0,0, 0,1,0, 0,0,0], sides: { top:[0,1,1], right:[0,1,0], bottom:[0,1,1], left:[1,1,1] } },
+    { id: "OLL-20", num: "OLL 20", name: "X型ドット (Checkers)", category: "全コーナー完成型", alg: "r' R U R U R' U' M2' U R U' r'", setup: "r' R U R U R' U' M2 U R U' r'", desc: "コーナー4つがすべて揃い、エッジ4つがすべて反転しているX字型。出現確率は1/216と最もレアです。", uGrid: [1,0,1, 0,1,0, 1,0,1], sides: { top:[0,1,0], right:[0,1,0], bottom:[0,1,0], left:[0,1,0] } }
+  ],
+
+  // All 21 PLL Cases
+  pllCases: [
+    // --- EPLL (エッジのみ交換: 4種 / 2Look PLL必須) ---
+    { id: "Ua", name: "Ua Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U M U2 M' U M2'", subAlg: "R U' R U R U R U' R' U' R2", desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを反時計回りに3点交換します。", arrows: [[7,3],[3,5],[5,7]] },
+    { id: "Ub", name: "Ub Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U' M U2 M' U' M2'", subAlg: "R2' U R U R' U' R' U' R' U R'", desc: "3つ揃っている面を「奥（B面）」に向け、残り3つのエッジを時計回りに3点交換します。UaのUをU'に変えるだけ！", arrows: [[7,5],[5,3],[3,7]] },
+    { id: "H", name: "H Perm", category: "EPLL (2Look必須)", prob: "1/72", alg: "M2' U M2' U2 M2' U M2'", subAlg: "M2' U' M2' U2 M2' U' M2'", desc: "対面するエッジ同士（前後・左右）を十字に入れ替えます。「2-1-2-2-2-1-2」のリズム音で覚えると一瞬で習得できます。", arrows: [[1,7],[7,1],[3,5],[5,3]] },
+    { id: "Z", name: "Z Perm", category: "EPLL (2Look必須)", prob: "1/36", alg: "M2' U M2' U M' U2 M2' U2 M'", subAlg: "R' U' R U' R U R U' R' U R U R2 U' R'", desc: "隣り合うエッジ2組を斜めに入れ替えます。「2-1-2-1-1-2-2-2-1」のリズムで高速処理できます。", arrows: [[1,5],[5,1],[3,7],[7,3]] },
+
+    // --- 隣接コーナー交換 & 対角コーナー交換 (2Look PLL推奨 & Full PLL) ---
+    { id: "Jb", name: "Jb Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' F' R U R' U' R' F R2 U' R'", subAlg: "r' F R F' r U2 R' U R U2 R'", desc: "PLLの中で最も回しやすい最強パームの一つ。2Look PLLではヘッドライトを「左」に向けて回すとコーナーが一発で揃います。", arrows: [[2,8],[8,2],[5,7],[7,5]] },
+    { id: "T", name: "T Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' U' R' F R2 U' R' U' R U R' F'", subAlg: "R2 U R2 U' R2 U' D R2 U' R2 U R2 D'", desc: "OLL33（R U R' U' R' F R F'）とOLL37（F R U' R' U' R U R' F'）を合体させた超基本パーム。ヘッドライトを左に置いて回します。", arrows: [[2,8],[8,2],[3,5],[5,3]] },
+    { id: "Na", name: "Na Perm", category: "対角コーナー交換 (2Look推奨)", prob: "1/72", alg: "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", subAlg: "z U R' D R2 U' R D' U R' D R2 U' R D' z'", desc: "スーンの最初4手 → Jbパーム → スーンの後半4手という構造。Jbパームを覚えていれば実質追加0個で対角交換を習得できます！", arrows: [[2,6],[6,2],[3,5],[5,3]] },
+    { id: "Y", name: "Y Perm", category: "対角コーナー交換 (2Look推奨)", prob: "1/18", alg: "F R U' R' U' R U R' F' R U R' U' R' F R F'", subAlg: "F R' F R2 U' R' U' R U R' F' R U R' U' F'", desc: "OLL37 → OLL33 の順で回す対角コーナー交換。2Look PLLでヘッドライトが1つもない時にどの向きからでも1発でコーナーを揃えられます。", arrows: [[0,8],[8,0],[1,3],[3,1]] },
+
+    // --- コーナーのみ交換 (CPLL: Aa, Ab, E) ---
+    { id: "Aa", name: "Aa Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/18", alg: "x R' U R' D2 R U' R' D2 R2 x'", subAlg: "y' R U R' F' r U R' U' r' F R2 U' R'", desc: "2×2ブロックを左手前に置き、x持ち替えをしてD2のダブルトリガーでコーナー3点を時計回りに交換します。", arrows: [[0,2],[2,8],[8,0]] },
+    { id: "Ab", name: "Ab Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/18", alg: "x R2' D2 R U R' D2 R U' R x'", subAlg: "y x' R U' R D2 R' U R D2 R2 x", desc: "Aaパームの逆手順。コーナー3点を反時計回りに交換します。", arrows: [[0,8],[8,2],[2,0]] },
+    { id: "E", name: "E Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/36", alg: "x' R U' R' D R U R' D' R U R' D R U' R' D' x", subAlg: "y R2' D' R U' R' D R U' R' D' R U R' D R U R", desc: "ヘッドライトが1つもないコーナー4点交換（前後ペア交換）。OLL24とOLL25のコミュテーター構造になっています。", arrows: [[0,6],[6,0],[2,8],[8,2]] },
+
+    // --- 残りの隣接コーナー交換 (Ja, F, Ra, Rb) ---
+    { id: "Ja", name: "Ja Perm", category: "隣接コーナー交換", prob: "1/18", alg: "y2 x R2' F R F' R U2' r' U r U2' x'", subAlg: "L' U' L F L' U' L U L F' L2 U L", desc: "Jbパームの左右対称形。x持ち替えからのR2 F R F'手順は右利きでも驚異的なTPSが出せます。", arrows: [[0,6],[6,0],[3,7],[7,3]] },
+    { id: "F", name: "F Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", subAlg: "R' U R U' R2 F' U' F U R F R' F' R2", desc: "3つ揃ったバーを左に置き、R' U' F' のセットアップ後にTパームを回し、最後に U R で戻す明快な構造です。", arrows: [[2,8],[8,2],[1,7],[7,1]] },
+    { id: "Ra", name: "Ra Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R U' R' U' R U R D R' U' R D' R' U2 R'", subAlg: "R U R' F' R U2 R' U2 R' F R U R U2 R'", desc: "ヘッドライトを左に向け、左手前と奥のエッジを入れ替えるRUD手順。", arrows: [[2,8],[8,2],[1,3],[3,1]] },
+    { id: "Rb", name: "Rb Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R' U2' R U2' R' F R U R' U' R' F' R2", subAlg: "R' U2 R' D' R U' R' D R U R U' R' U' R", desc: "Raパームの対称形。RUF手順が非常に回しやすく人気です。", arrows: [[0,2],[2,0],[5,7],[7,5]] },
+
+    // --- 残りの対角コーナー交換 (V, Nb) ---
+    { id: "V", name: "V Perm", category: "対角コーナー交換", prob: "1/18", alg: "R' U R' U' R D' R' D R' U D' R2 U' R2' D R2", subAlg: "R' U R U' R' f' U' R U2 R' U' R U' R' f R", desc: "2×2ブロックを左手前に置く対角交換。fを使った手順は「まさどるVパーム」としても親しまれています。", arrows: [[0,8],[8,0],[1,5],[5,1]] },
+    { id: "Nb", name: "Nb Perm", category: "対角コーナー交換", prob: "1/72", alg: "R' U R U' R' F' U' F R U R' F R' F' R U' R", subAlg: "r' D' F r U' r' F' D r2 U r' U' r' F r F'", desc: "Naパームの左右対称にあたる対角交換パーム。出現確率は1/72と低めです。", arrows: [[0,8],[8,0],[3,5],[5,3]] },
+
+    // --- Gパーム 4種 (コーナー3点＋エッジ3点同時交換) ---
+    { id: "Ga", name: "Ga Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U R' U R' U' R U' R2 D U' R' U R D'", subAlg: "R2 u R' U R' U' R u' R2 y' R' U R", desc: "Gパーム4種合計で出現確率16/72（約22%・4.5回に1回）！ヘッドライトを左、2個バーを手前右に置いて回すRUD手順が主流です。", arrows: [[0,2],[2,6],[6,0],[1,5],[5,3],[3,1]] },
+    { id: "Gb", name: "Gb Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R' U' R U D' R2 U R' U R U' R U' R2 D", subAlg: "R' U' R y R2 u R' U R U' R u' R2", desc: "Gaパームの逆手順。ヘッドライトを左、2個バーを左奥に置いて回します。", arrows: [[0,6],[6,2],[2,0],[1,3],[3,5],[5,1]] },
+    { id: "Gc", name: "Gc Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U' R U' R U R' U R2 D' U R U' R' D", subAlg: "R2 u' R U' R U R' u R2 y R U' R'", desc: "Gaパームの前後対称形。ヘッドライトを左、2個バーを右奥に置いて回します。", arrows: [[0,8],[8,2],[2,0],[1,5],[5,7],[7,1]] },
+    { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを左手前に置いて回します。", arrows: [[0,2],[2,8],[8,0],[1,7],[7,5],[5,1]] }
+  ],
+
+  // Representative F2L Core & Advanced Patterns (IT化 / 基本41種体系)
+  f2lCases: [
+    { id: "F2L-01", name: "F2L 01: 基本I型（右スロットイン）", group: "基本IT型 (01-04)", alg: "U R U' R'", backAlg: "U' R' U R (BR裏スロット)", desc: "コーナーとエッジが既に1×1×2のペア（I型）になっている状態。Uで逃がし、Rでスロットを上げ、U'で入れてR'で戻します。" },
+    { id: "F2L-02", name: "F2L 02: 基本I型（正面スロットイン）", group: "基本IT型 (01-04)", alg: "U' F' U F  (または y' U' R' U R / R' F R F')", backAlg: "U L U' L' (BL裏スロット)", desc: "F面側から入れるI型。持ち替えたくない場合はスレッジハンマー（R' F R F'）で入れるとEOも操作可能です。" },
+    { id: "F2L-03", name: "F2L 03: 基本T型（飛び込みイン）", group: "基本IT型 (01-04)", alg: "R U R'", backAlg: "R' U' R (BR裏スロット)", desc: "U面のコーナーとエッジの上面色が「違う色」で離れているT型。Rで迎えに行くと自動でペアリングされ3手で揃います。" },
+    { id: "F2L-04", name: "F2L 04: 基本T型（正面飛び込み）", group: "基本IT型 (01-04)", alg: "F' U' F  (または y' R' U' R)", backAlg: "L U L' (BL裏スロット)", desc: "F2L 03の対称形。F2Lの全41パターンは、すべてこの「01〜04のI型またはT型」に帰着させる（＝IT化）のが本質です！" },
+    { id: "F2L-05", name: "F2L 05: 上面同色・離れ → T化", group: "U面分離型 (05-16)", alg: "U' R U R' U2 R U' R'", backAlg: "U' R' U R U' R' U R (BR)", desc: "U面を向いている色が「同じ色」の時は、空きスロットを使ってコーナーを一旦下に隠してからエッジを動かすとI型・T型になります。" },
+    { id: "F2L-07", name: "F2L 07: 上面同色・遠距離 → I化", group: "U面分離型 (05-16)", alg: "U' R U2' R' U2 R U' R'", backAlg: "U' R' U2 R U' R' U R (BR)", desc: "コーナーを隠している間にU2でエッジを真上に連れてくると、綺麗なI型ペアが完成します。" },
+    { id: "F2L-17", name: "F2L 17: 白が上向き（U面）・くっつき", group: "白上向き型 (17-24)", alg: "R U2' R' U' R U R'", backAlg: "R' U2 R U R' U' R (BR)", desc: "コーナーの白が真上を向いている時は、「エッジの側面色とセンター色を合わせて横に倒し、その上にコーナーを被せる」とI型になります！" },
+    { id: "F2L-19", name: "F2L 19: 白が上向き・離れ（側面色一致）", group: "白上向き型 (17-24)", alg: "U R U2' R' U R U' R'", backAlg: "U' R' U2 R U' R' U R (BR)", desc: "エッジを奥に倒しながらコーナーを真上に乗せてI型ペアを作り、そのままスロットインします。" },
+    { id: "F2L-25", name: "F2L 25: コーナーがスロット内・エッジがU面", group: "スロット埋まり型 (25-36)", alg: "U' R' F R F' R U R'", backAlg: "R' U' R' U' R' U R U R", desc: "スレッジハンマーでエッジを巻き込みながらT型を作る高速手順。セクシー系でも処理可能です。" },
+    { id: "F2L-37", name: "F2L 37: 両方スロット内（エッジ反転）", group: "完全スロット内 (37-41)", alg: "R U' R' d R' U2 R U2' R' U R", backAlg: "R U2' R' U R U2' R' U F' U' F", desc: "コーナーは揃っているがエッジだけが反転している形。一度U面に出してIT化します。" },
+    { id: "F2L-38", name: "F2L 38: 両方スロット内（コーナーねじれ・同色）", group: "完全スロット内 (37-41)", alg: "R U R' U' R U2' R' U' R U R'", backAlg: "R U' R' U' R U R' U2 R U' R'", desc: "セクシームーブでU面に抜き出すと同時に、次のT型・I型への移行をノンストップで行います。" },
+    { id: "F2L-Adv1", name: "応用F2L: キーホール (Keyhole)", group: "上級テクニック", alg: "D R U R' D'", backAlg: "D' R' U' R D", desc: "隣の空きスロット（まだ揃っていないスロット）を利用し、D面をずらして3手（R U R'）でコーナーやエッジを直接差し込む中〜上級必須技術。" }
+  ],
+
+  // Famous Pattern Cube Recipes (だーおかキューブ教室 模様の作り方参考)
+  patterns: [
+    { name: "チェッカーボード（市松模様）", alg: "M2 E2 S2", altAlg: "R2 L2 U2 D2 F2 B2", desc: "最も有名で美しい市松模様。中層をすべて180度回すだけでわずか3手（STM）で完成します！もう一度同じ手順を回すと元に戻ります。" },
+    { name: "ドーナツ（ヘソキューブ）", alg: "M' E M E'", altAlg: "M' E' M E", desc: "全6面のセンターパーツだけが入れ替わる不思議な模様。わずか4手で完成し、逆手順（E M' E' M）で元に戻ります。" },
+    { name: "キューブ・イン・キューブ", alg: "F L F U' R U F2 L2 U' L' B D' B' L2 U", altAlg: "F L F U' R U F2 L2 U' L' B D' B' L2 U", desc: "3×3のキューブの中に2×2の小さなキューブが埋まっているように見える立体錯視パターン。" },
+    { name: "キューブ・イン・キューブ・イン・キューブ", alg: "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'", altAlg: "F' R' U' F' U L' B U' B2 U' F' R' B R2 F U L U", desc: "3×3の中に2×2、さらにその中に1×1のキューブが入れ子になっている超豪華ディスプレイ模様。" },
+    { name: "6面十字（クロス・パターン）", alg: "U F B' L2 U2 L2 F' B U2 L2 U", altAlg: "R2 L' D F2 R' D' R' L U' D R D B2 R' U D2", desc: "すべての面に綺麗な十字（クロス）が浮かび上がる対称パターン。" },
+    { name: "アナコンダ（スネーク）", alg: "L U B' U' R L' B R' F B' D R D' F'", altAlg: "F D R' D' B F' R B' L R' U B U' L'", desc: "1本の長い帯が6面を一筆書きのように巻き付く模様。" },
+    { name: "スーパーフリップ (Superflip)", alg: "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2", altAlg: "(M' U)4 x y' (M' U)4 x y' (M' U)4", desc: "すべてのパーツの位置は合っているのに、12個すべてのエッジの向きだけが反転している数学的に最も遠い状態（最短20手＝神の数字の証明に使われた形）。" },
+    { name: "日の丸（日本国旗）", alg: "U D' R L' F B' U D' (白センター＆赤センター基準)", altAlg: "M E M' E'", desc: "赤センターを正面、白を上に置いてヘソキューブ手順を応用すると、白い背景の真ん中に赤い丸が浮かぶ日の丸が完成します！" }
+  ],
+
+  // Comprehensive Glossary (だーおかキューブ教室 & SpeedCubeVault 統合辞典)
+  glossary: [
+    // あ行
+    { term: "空きスロット (Empty Slot)", kana: "あ", cat: "解法・F2L", desc: "F2Lにおいて、まだペアが揃っていないスロットのこと。空きスロットの上は自由に崩して使えるため、IT化やキーホールに活用します。" },
+    { term: "足 (Foot / Feet)", kana: "あ", cat: "構造・競技", desc: "①コーナーやエッジパーツ内部の回転機構に引っかかる突起部分の俗称。②両足を使ってキューブを揃える旧公式種目（2019年末に廃止）。" },
+    { term: "アンチポップ (Anti-Pop)", kana: "あ", cat: "ハードウェア", desc: "高速回転中にパーツが飛び出さない（ポップしない）ように設計された内部構造、およびその性能。" },
+    { term: "アンチスーン (Anti-Sune)", kana: "あ", cat: "手順・OLL", desc: "OLL 26のこと、およびその手順「R U2' R' U' R U' R'」。スーン（OLL 27）の逆手順であり、2Look OLL・Full OLL双方で必須。" },
+    { term: "インサート (Insert / スロットイン)", kana: "あ", cat: "解法・F2L", desc: "F2Lで作ったコーナーとエッジのペアを、目的のスロットに挿入して揃える動作。" },
+    { term: "インスペクション (Inspection)", kana: "あ", cat: "競技・WCA", desc: "競技においてタイマーをスタートさせる前に与えられる最大15秒間の観察時間。この間にCrossやX-Crossの手順を頭の中で読み切ります。" },
+    { term: "裏手順 (Back Algorithm)", kana: "あ", cat: "手順", desc: "ある手順を前後対称（F面とB面を入れ替えた形）にした手順のこと。" },
+    { term: "裏F2L (Back Slot F2L)", kana: "あ", cat: "解法・F2L", desc: "手前（FR/FL）ではなく、奥側のスロット（BRスロットやBLスロット）に持ち替えなしでペアを揃えること。手前の視界が広がるため先読みが劇的に楽になります。" },
+    { term: "エッジ (Edge Piece)", kana: "あ", cat: "構造・基本", desc: "コーナーとコーナーの間に位置する2色のパーツ。3×3キューブには全部で12個存在し、いくら回してもエッジ以外の場所には移動しません。" },
+    { term: "エルノー・ルービック (Ernő Rubik)", kana: "あ", cat: "歴史", desc: "ハンガリーの建築学者・発明家。1974年に3次元幾何学の教育模型としてルービックキューブ（マジックキューブ）を考案しました。" },
+
+    // か行
+    { term: "回転記号 (Turn Notation)", kana: "か", cat: "基本・表記", desc: "R, L, U, D, F, B, M, E, S, x, y, z などのアルファベットと「'（逆回転）」「2（180度）」を用いて回転面と方向を記述する世界共通の記号。" },
+    { term: "鏡手順 / ミラー手順 (Mirror Alg)", kana: "か", cat: "手順", desc: "ある手順を左右対称（RとL、時計回りと反時計回りを反転）にした手順のこと。例：右逆セクシー(U R U' R') ⇔ 左逆セクシー(U' L' U L)。" },
+    { term: "片手競技 (OH: One-Handed)", kana: "か", cat: "競技・WCA", desc: "WCA公式種目の一つ。右手または左手の片手のみを使って3×3を揃える競技。Roux法やRU系手順が特に強い威力を発揮します。" },
+    { term: "簡易CFOP / 簡易LBL", kana: "か", cat: "解法", desc: "最速解法CFOPを初心者向けに段階化した解法。白十字→完全1面→中段→黄色十字→黄色面→コーナー位置→エッジ位置の7ステップで少ない暗記量で1分切りを達成できます。" },
+    { term: "キーホール (Keyhole)", kana: "か", cat: "解法・F2L", desc: "F2Lの中級〜上級テクニック。既に片方が入っているスロットと別の空きスロットをD面回転で組み合わせ、3手でペアを完成させる手法。" },
+    { term: "逆手順 (Inverse Algorithm)", kana: "か", cat: "手順", desc: "ある手順を最後から逆再生するように巻き戻す手順。例：「F R U」の逆手順は「U' R' F'」。" },
+    { term: "逆セクシー (Inverse Sexy Move)", kana: "か", cat: "手順", desc: "セクシームーブの逆手順にあたる「U R U' R'」（右回り）および「U' L' U L」（左回り）。回転方向を矢印で描くと綺麗な円になるため初心者でも直感的に覚えられます。" },
+    { term: "キューブインキューブ", kana: "か", cat: "模様", desc: "パターンキューブ（模様）の代表作。3×3の中に2×2のキューブが埋まっているように見える立体模様。" },
+    { term: "クロス (Cross / 白十字)", kana: "か", cat: "解法・CFOP", desc: "CFOP法の最初のステップ。1面（主にD面の白）のエッジ4つを、側面のセンター色とも一致させた十字型に揃えます。理論上どんなスクランブルも8手以内で完成します。" },
+    { term: "コアマグネット (Core Magnet / コアマグ)", kana: "か", cat: "ハードウェア", desc: "中心のコアとコーナーパーツの足に磁石を搭載した構造。従来のエッジ-コーナー間磁石よりも広い角度から磁力アシストが働き、抜群の安定感を生みます。" },
+    { term: "コーナー (Corner Piece)", kana: "か", cat: "構造・基本", desc: "キューブの角にある3色のパーツ。3×3には全部で8個あります。" },
+    { term: "コーナーカット (Corner Cutting)", kana: "か", cat: "ハードウェア", desc: "ある面を90度回し切る少し前に次の垂直な面を回し始めても、パーツが引っかからずに滑らかに回る性能。逆方向の噛み込みを解消する性能は「リバースコーナーカット」と呼びます。" },
+    { term: "コーナーファースト法 (Corners First)", kana: "か", cat: "解法", desc: "8個のコーナーパーツを最初にすべて揃えてから、残りの12個のエッジを揃えていく解法。ツクダ式の上位互換とも言われ、Roux法の一部にもこの思想が組み込まれています。" },
+    { term: "固定クロス (Fixed Cross)", kana: "か", cat: "解法・CFOP", desc: "最初に揃えるクロス色を1色（一般的には白）に固定するスタイル。色の判断が圧倒的に早く、平均10〜15秒切りまで十分到達可能です。" },
+    { term: "コミュテーター (Commutator)", kana: "か", cat: "理論・手順", desc: "「A B A' B'」の形式で表される手順構造。特定の3パーツだけを入れ替え（3点交換）、他のパーツに一切影響を与えないため、目隠し競技（BLD）やFMCの根幹をなします。" },
+
+    // さ行
+    { term: "最小手数競技 (FMC: Fewest Moves Challenge)", kana: "さ", cat: "競技・WCA", desc: "制限時間60分以内に、与えられたスクランブルを「いかに少ない手数（HTM）で解けるか」を競う頭脳種目。" },
+    { term: "十字OLL (OCLL)", kana: "さ", cat: "手順・OLL", desc: "U面のエッジ4つがすでに揃っている（黄色十字が完成している）OLL 21〜27の7パターンの総称。2Look OLLの後半ステップやZZ法、ZBLLの起点となります。" },
+    { term: "スーン (Sune)", kana: "さ", cat: "手順・OLL", desc: "OLL 27およびその手順「R U R' U R U2' R'」。Lars Petrus氏が命名した、スピードキューブ界で最も愛される高速7手トリガー。" },
+    { term: "スクランブル (Scramble)", kana: "さ", cat: "競技・WCA", desc: "パズルをランダムに混ぜるための回転記号列。WCA公式規定では「白をU面、緑をF面」に持ってスクランブルを適用します。" },
+    { term: "スタックタイマー (Stackmat Timer)", kana: "さ", cat: "競技・WCA", desc: "WCA公式大会で使用される専用タイマー。両手のひらをセンサーに置いてスタートし、ソルブ完了後に両手を置いてストップします。" },
+    { term: "ステッカーレス (Stickerless)", kana: "さ", cat: "ハードウェア", desc: "シール（ステッカー）を貼らず、色付きのプラスチックパーツ自体を組み合わせて作られたキューブ。シール剥がれの心配がなく現在の競技用主流です。" },
+    { term: "スマートキューブ (Smart Cube)", kana: "さ", cat: "ハードウェア・アプリ", desc: "内部にジャイロ・回転センサーとBluetoothを搭載し、スマホやPCアプリ（CubeStation等）とリアルタイム連動してTPSや各ステップのタイム分割を自動解析できるキューブ。" },
+    { term: "スライスムーブ (Slice Move)", kana: "さ", cat: "基本・表記", desc: "外側の面ではなく、中央の層（M列、E列、S列）だけを回転させる動作。" },
+    { term: "スレッジハンマー (Sledgehammer)", kana: "さ", cat: "手順", desc: "基本4手トリガー「R' F R F'」のこと。F2LでのEO操作やOLL/PLLのパーツとして頻出します。その逆手順「F R' F' R」はヘッジスラマー（Hedgeslammer）と呼ばれます。" },
+    { term: "スロット (Slot)", kana: "さ", cat: "解法・F2L", desc: "F2Lでコーナーとエッジのペアを収める4箇所の柱（FR, FL, BR, BL）。" },
+    { term: "セクシームーブ (Sexy Move)", kana: "さ", cat: "手順", desc: "3×3において最も有名かつ基本的な4手トリガー「R U R' U'」。6回繰り返すと元の状態に戻ります。" },
+    { term: "センター (Center Piece)", kana: "さ", cat: "構造・基本", desc: "各面の中央にある1色のパーツ（計6個）。3×3ではコアに直結しているため、どれだけ回しても6色の相対的な位置関係は絶対に変わりません。" },
+
+    // た行
+    { term: "高橋メソッド", kana: "た", cat: "解法", desc: "初心者向け解法の一つ。前半は簡易CFOPと同じで、後半を「逆セクシー1種類のみ」で最後まで揃え切る暗記最小限メソッド。" },
+    { term: "ダブルトリガー (Double Trigger)", kana: "た", cat: "指使い", desc: "U2やR2、D2などの180度回転を、人差し指→中指（または薬指→小指）と2本の指で連続して弾くことで一瞬で180度回す高等フィンガートリック。" },
+    { term: "ツクダ式", kana: "た", cat: "解法", desc: "1980年代のブーム時に旧販売元ツクダオリジナルの攻略書に掲載されていた日本独自の伝統解法。「完全1面 → 完全2面 → 中層」の順に揃えます。" },
+    { term: "デイジークロス (Daisy Cross)", kana: "た", cat: "解法・初心者", desc: "ステップ1でいきなり白十字を作るのではなく、一度「黄色センターの周りに白エッジ4つ」を集めてヒナギク（Daisy）の花のような形を作る初心者向けステップ。" },
+    { term: "デュアルクロス (Dual Cross)", kana: "た", cat: "解法・CFOP", desc: "対面する2色（一般的には白と黄色の両方）のどちらでもクロスを組めるようにするスタイル。固定クロスの手軽さとCNの有利さを両立できます。" },
+    { term: "透視 (Deduction / X-Ray)", kana: "た", cat: "解法・F2L", desc: "SpeedCubeVault等で詳説される上級技術。B面などの死角にある見えないステッカーの色を、「コーナーの残り2面の色と世界配色の法則」や「消去法」から持ち替えずに特定すること。" },
+    { term: "トリガー (Trigger / フリック)", kana: "た", cat: "指使い", desc: "人差し指や薬指でパーツの角を引っ掛けるように弾いて90度回転させる、スピードキューブの基本指使い。" },
+
+    // は行
+    { term: "パリティ (Parity)", kana: "は", cat: "多分割・理論", desc: "4×4や6×6などの偶数多分割キューブを3×3に還元（リダクション）した際、3×3では物理的にあり得ない「1エッジ単独反転（OLLパリティ）」や「2エッジ交換（PLLパリティ）」が発生する現象。" },
+    { term: "フィンガートリック (Finger Tricks)", kana: "は", cat: "指使い", desc: "手首全体で回すのではなく、各指（人差し指、中指、薬指、親指、小指）の弾きだけで高速に面を回転させる技術体系。" },
+    { term: "フルステップ (Fullstep / フルステ)", kana: "は", cat: "競技", desc: "ソルブ中にどのステップ（Cross, F2L, OLL, PLL）も偶然スキップすることなく、すべてのステップを回して完走したソルブ。" },
+    { term: "ヘッドライト (Headlights)", kana: "は", cat: "判断・LL", desc: "U面の同じ側面に、同じ色のコーナーステッカーが2つ並んでいる状態。車のヘッドライトに見えることから名付けられ、OLLやPLLの方向判断の最重要目印になります。" },
+    { term: "ブロックビルディング (Block Building)", kana: "は", cat: "解法・理論", desc: "Crossを作ってから柱を入れるのではなく、1×1×2 → 1×2×2 → 2×2×2 → 2×2×3 のように小さな塊（ブロック）を自由な方向へ拡張して手数を劇的に減らす手法。Roux法やPetrus法、X-Crossの核。" },
+
+    // ま〜わ行
+    { term: "マグレブ (MagLev)", kana: "ま", cat: "ハードウェア", desc: "センターキャップ内の「金属バネ」を「反発し合う2枚のリング磁石（磁気浮上）」に置き換えた最新機構。バネ摩擦がゼロになり超高速で軽快な回転を実現します。" },
+    { term: "マルチスロッティング (Multislotting)", kana: "ま", cat: "解法・F2L", desc: "F2Lで1つのペアをスロットインする際に、意図的に回す手順を工夫して「次のペア（#n+1）が同時にペアリングされる、または簡単なIT型になる」ように誘導する高等技術。" },
+    { term: "持ち替え / ローテーション (Rotation)", kana: "ま", cat: "基本・表記", desc: "キューブ全体の向きを持ち替える動作（x, y, z）。F2Lでは持ち替え回数を最小限（ソルブ全体で1〜2回以下）に抑えることがタイム短縮の鍵です。" },
+    { term: "ヤウメソッド (Yau Method)", kana: "や", cat: "解法・4x4", desc: "4×4×4競技で世界標準となっている最速解法。対面2センター完成 → クロスエッジ3個完成 → 残り4センター完成 → クロス完成＆エッジペアリング → 3×3パートの順で解きます。" },
+    { term: "リグリップ (Regrip / 持ち直し)", kana: "ら", cat: "指使い", desc: "手順の最初や途中で、親指の位置をずらしてキューブを持ち直す動作。リグリップを無くした手順を「リグリップレス」と呼びます。" },
+    { term: "リダクション法 (Reduction)", kana: "ら", cat: "解法・多分割", desc: "4×4や5×5などの多分割キューブにおいて、最初に中央のセンター群と外周のエッジペアをすべて揃えることで「実質3×3と同じ状態」に還元してから解く基本解法。" },
+    { term: "ルーメソッド (Roux Method)", kana: "ら", cat: "解法", desc: "Gilles Roux氏が考案した世界第2位の主流スピード解法。FB（左1×2×3）→ SB（右1×2×3）→ CMLL（コーナー42種）→ LSE（残り6エッジを<MU>のみで処理）の4ステップ。持ち替えゼロ＆少手数が最大の武器。" },
+
+    // アルファベット・数字
+    { term: "ao5 / ao12 / ao100 (Average of X)", kana: "A-Z", cat: "競技・統計", desc: "X回連続ソルブのうち、上位5%（最速）と下位5%（最遅）を除外した残りの平均タイム。WCA公式大会の順位は主に「ao5（5回中ベストとワーストを除いた3回の平均）」で決定されます。" },
+    { term: "APB Method (Athefre's Pair & Block)", kana: "A-Z", cat: "解法・最新", desc: "2021年にJames Straughan氏が提案した最新鋭のZBLL前提解法。2×2×3ブロック → dBRペア作成 → EOPair（ペア挿入と同時に全エッジEO完成）→ LXS → ZBLLで持ち替えなし・高TPSを実現します。" },
+    { term: "AUF (Adjust U-Face)", kana: "A-Z", cat: "解法・LL", desc: "各ステップの合間やPLL完了後に、<U>（U, U', U2）を回して対象ピースや完成面の位置を合わせること。上級者はPLLを回す前に最後のAUFの向きまで先読みします。" },
+    { term: "CFOP Method (Fridrich法)", kana: "A-Z", cat: "解法", desc: "Cross → F2L（41種）→ OLL（57種）→ PLL（21種）の4ステップからなる世界最速・最主流の王道スピード解法。平均55〜60手ながら圧倒的な回しやすさ（高TPS）を誇ります。" },
+    { term: "CMLL", kana: "A-Z", cat: "解法・Roux", desc: "Corners of the Last Layer ignoring M-Sliceの略。Roux法の第3ステップで、M列がまだ揃っていない自由な状態でU面のコーナー4つの向きと位置を全42パターンで一括完成させます。" },
+    { term: "CN (Color Neutral / カラーニュートラル)", kana: "A-Z", cat: "解法・スタイル", desc: "最初のクロスやブロックの色を固定せず、スクランブルごとに6色すべてのうち最も手数が少なく有利な色を選んで解き始めるスタイル。" },
+    { term: "COLL", kana: "A-Z", cat: "手順・LL", desc: "Corners of the Last Layerの略。十字OLL（エッジの向きが揃った状態）の時に、OLLと同時にコーナーの位置交換（CP）まで揃える全40種の上級サブステップ。直後のPLLが必ず簡単なEPLL（Ua/Ub/H/Z）になります。" },
+    { term: "EO (Edge Orientation / エッジの向き)", kana: "A-Z", cat: "理論・解法", desc: "<R, L, U, D>の4種類の回転だけで正しい向きで揃えられるエッジを「グッドエッジ（Good Edge）」、FやBや持ち替えが必要なエッジを「バッドエッジ（Bad Edge）」と呼び、バッドエッジをグッドエッジに変換する操作をEOと呼びます。" },
+    { term: "EPLL", kana: "A-Z", cat: "手順・PLL", desc: "Edges Permutation of the Last Layerの略。コーナーが既に揃っており、エッジの位置だけを入れ替えるPLL（Ua, Ub, H, Zパームの4種）の総称。" },
+    { term: "HTM / QTM / STM (Turn Metrics)", kana: "A-Z", cat: "理論・指標", desc: "回転数の数え方。HTMは外層の任意の角度を1手（Mは2手）、QTMは90度回転のみを1手（R2は2手）、STMは中層（M, E, S）や180度回転も含め任意の1レイヤー回転をすべて1手と数えます。スピード競技ではSTMが標準です。" },
+    { term: "IT化 (I/T Reduction)", kana: "A-Z", cat: "解法・F2L", desc: "F2Lにおいて、バラバラにあるコーナーとエッジを「あと3〜4手でスロットに入る基本形（I型＝F2L 01/02 または T型＝F2L 03/04）」に変形させる日本発祥の超わかりやすい概念。" },
+    { term: "Ortega Method / EG Method", kana: "A-Z", cat: "解法・2x2", desc: "2×2×2の代表的解法。Ortega法は「不完全1面 → OLL → PBL（上下段同時交換）」の3ステップで初心者〜中級者に最適。EG法は「1面 → 残り全体を1手順（CLL/EG-1/EG-2計128種）で一発完成」させる2×2最速解法。" },
+    { term: "TPS (Turns Per Second)", kana: "A-Z", cat: "理論・指標", desc: "1秒あたりに回した手数（STM ÷ 秒数）。例：50手のソルブを5秒で解いた場合は10.0 TPS。世界トップ選手（Yiheng Wang氏ら）は実ソルブ平均で13〜15 TPS以上に達します。" },
+    { term: "Winter Variation (WV) / VLS", kana: "A-Z", cat: "手順・上級", desc: "F2Lの最後のスロット（#4）がI型ペアになった際、普通にスロットインする代わりに特殊な手順を使って「スロットインと同時にU面のOLLまで一発で揃える（OLLスキップを強制する）」上級サブステップ。" },
+    { term: "X-Cross (Extended Cross)", kana: "A-Z", cat: "解法・CFOP", desc: "インスペクション中に読み切り、最初のCrossを揃えると同時に1つ目のF2Lスロット（F2L #1）まで完成させる高等技術。2スロット同時ならXX-Cross（ダブルXクロス）と呼びます。" },
+    { term: "ZBLL", kana: "A-Z", cat: "手順・最上級", desc: "Zborowski-Bruchem Last Layerの略。十字OLL（エッジの向きが揃った状態）から、OLLとPLLを分けずに「たった1回の手順（1Look）」で6面完成まで直行する全493パターンの究極の最終層アルゴリズム群。" },
+    { term: "ZZ Method", kana: "A-Z", cat: "解法", desc: "Zbigniew Zborowski氏が考案した解法。最初にEOLine（またはEOCross）で全12個のエッジの向き（EO）をすべて揃えることで、以降のF2Lを一切の持ち替えなし・<R, U, L>のみで解き、最後も必ず十字OLL（またはZBLL）に帰着させます。" },
+    { term: "2Look OLL / 2Look PLL (4Look LL)", kana: "A-Z", cat: "解法・初〜中級", desc: "本来57種あるOLLを「黄色十字(3種)＋十字OLL(7種)＝計10種」の2段階に、21種あるPLLを「コーナー交換(2種)＋エッジ交換(4種)＝計6種」の2段階に分割し、わずか16手順の暗記で最終層を高速攻略するステップアップ法。" }
+  ]
+};
