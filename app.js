@@ -426,6 +426,8 @@ function createPLLSvg(pllCase) {
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () =>{
   initHeroCube();
+  initPortalCardAnimations();
+  initNotationVisualAnimations();
   initVirtualSimulatorApp();
   initInlineStepPlayers();
   initDekitaButtons();
@@ -620,7 +622,7 @@ function handleQueryRouting() {
 }
 
 /* --------------------------------------------------------------------------
-   1. Hero Interactive Cube
+   1. Hero Interactive Cube + Live Animated Purpose Cards + Visual Notation GIFs
    -------------------------------------------------------------------------- */
 function initHeroCube() {
   const viewport = document.getElementById("hero-cube-viewport");
@@ -651,6 +653,182 @@ function initHeroCube() {
         renderer.render();
         idx++;
       }, 170);
+    });
+  });
+}
+
+function initPortalCardAnimations() {
+  const portalCards = document.querySelectorAll(".portal-page-card[data-portal-alg]");
+  if (!portalCards.length) return;
+
+  portalCards.forEach((card, cardIdx) => {
+    const slot = card.querySelector(".portal-mini-cube-slot");
+    if (!slot) return;
+    const algStr = card.getAttribute("data-portal-alg") || "R U R' U'";
+    const tokens = RubiksCubeState.parseAlg(algStr);
+    const invAlg = RubiksCubeState.invertAlg(algStr);
+
+    const cube = new RubiksCubeState("yellowTop");
+    cube.applyAlg(invAlg);
+    const renderer = new Cube3DRenderer(slot, cube);
+    renderer.setViewAngle(-24, -32 + cardIdx * 5);
+
+    let stepIdx = 0;
+    let angleOffset = 0;
+
+    setInterval(() => {
+      if (stepIdx >= tokens.length) {
+        cube.reset("yellowTop");
+        cube.applyAlg(invAlg);
+        stepIdx = 0;
+      } else {
+        cube.applyMoveToken(tokens[stepIdx]);
+        stepIdx++;
+      }
+      angleOffset = (angleOffset + 8) % 360;
+      renderer.setViewAngle(-23, -34 + Math.round(Math.sin((angleOffset * Math.PI) / 180) * 14));
+      renderer.render();
+    }, 680 + cardIdx * 70);
+  });
+}
+
+function createNotationDiagramSvg(moveKey) {
+  const baseMove = moveKey.replace(/['2w]/g, "");
+  const isPrime = moveKey.includes("'");
+  const isDouble = moveKey.includes("2");
+
+  // Clean 3x3 front-face grid with highlighted active layer & directional arrow
+  let highlightRects = "";
+  let arrowSvg = "";
+  const hiColor = isPrime ? "#f97316" : "#2b7bb9";
+  const hiFill = isPrime ? "rgba(249, 115, 22, 0.24)" : "rgba(43, 123, 185, 0.24)";
+
+  if (baseMove === "R") {
+    highlightRects = `<rect x="64" y="16" width="22" height="68" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M75 24 L75 76 M68 68 L75 77 L82 68" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M75 76 L75 24 M68 32 L75 23 L82 32" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "L") {
+    highlightRects = `<rect x="14" y="16" width="22" height="68" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M25 76 L25 24 M18 32 L25 23 L32 32" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M25 24 L25 76 M18 68 L25 77 L32 68" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "U") {
+    highlightRects = `<rect x="14" y="16" width="72" height="22" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M22 27 L78 27 M70 20 L79 27 L70 34" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M78 27 L22 27 M30 20 L21 27 L30 34" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "D") {
+    highlightRects = `<rect x="14" y="62" width="72" height="22" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M78 73 L22 73 M30 66 L21 73 L30 80" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M22 73 L78 73 M70 66 L79 73 L70 80" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "F") {
+    highlightRects = `<rect x="14" y="16" width="72" height="68" rx="4" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M68 36 A 21 21 0 1 0 68 64 M61 29 L69 36 L60 41" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M32 36 A 21 21 0 1 1 32 64 M39 29 L31 36 L40 41" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "B") {
+    highlightRects = `<rect x="10" y="10" width="80" height="12" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2" stroke-dasharray="3 2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M24 16 L76 16 M68 10 L77 16 L68 22" stroke="${hiColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M76 16 L24 16 M32 10 L23 16 L32 22" stroke="${hiColor}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "M") {
+    highlightRects = `<rect x="39" y="16" width="22" height="68" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M50 76 L50 24 M43 32 L50 23 L57 32" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M50 24 L50 76 M43 68 L50 77 L57 68" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "r") {
+    highlightRects = `<rect x="39" y="16" width="47" height="68" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M62 24 L62 76 M55 68 L62 77 L69 68" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M62 76 L62 24 M55 32 L62 23 L69 32" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "u") {
+    highlightRects = `<rect x="14" y="16" width="72" height="45" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = `<path d="M78 38 L22 38 M30 31 L21 38 L30 45" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  }
+
+  let gridCells = "";
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const x = 15 + c * 24;
+      const y = 17 + r * 23;
+      gridCells += `<rect x="${x}" y="${y}" width="21" height="20" rx="2.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>`;
+    }
+  }
+
+  return `
+    <svg viewBox="0 0 100 100" width="94" height="94" aria-label="回転記号 ${moveKey} の図解">
+      ${gridCells}
+      ${highlightRects}
+      ${arrowSvg}
+      <text x="50" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="${hiColor}">
+        ${moveKey}${isDouble ? " (180°)" : isPrime ? " (逆90°)" : " (90°)"}
+      </text>
+    </svg>
+  `;
+}
+
+function initNotationVisualAnimations() {
+  const cards = document.querySelectorAll(".notation-card[data-notation-move]");
+  if (!cards.length) return;
+
+  cards.forEach((card, idx) => {
+    const svgBox = card.querySelector("[data-notation-svg]");
+    const vp = card.querySelector(".notation-mini-3d-viewport");
+    const badgeMoveEl = card.querySelector(".notation-playing-move");
+    const tryBtns = card.querySelectorAll("[data-try-move]");
+    if (!vp) return;
+
+    let activeMove = card.querySelector(".notation-try-btn.active")?.getAttribute("data-try-move")
+      || card.getAttribute("data-notation-move")
+      || "R";
+
+    if (svgBox) {
+      svgBox.innerHTML = createNotationDiagramSvg(activeMove);
+    }
+
+    const cube = new RubiksCubeState("yellowTop");
+    const renderer = new Cube3DRenderer(vp, cube);
+    renderer.setViewAngle(-24, -32);
+
+    let phase = 0; // 0: solved pause, 1: apply move, 2: hold moved state, 3: reset to solved
+    const runTick = () => {
+      if (phase === 0) {
+        cube.reset("yellowTop");
+        renderer.render();
+        if (badgeMoveEl) badgeMoveEl.textContent = `READY`;
+        phase = 1;
+      } else if (phase === 1) {
+        cube.reset("yellowTop");
+        cube.applyMoveToken(activeMove);
+        renderer.render();
+        if (badgeMoveEl) badgeMoveEl.textContent = activeMove;
+        phase = 2;
+      } else {
+        phase = 0;
+      }
+    };
+
+    let timer = setInterval(runTick, 900 + idx * 40);
+
+    tryBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tryBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMove = btn.getAttribute("data-try-move") || "R";
+        if (svgBox) svgBox.innerHTML = createNotationDiagramSvg(activeMove);
+        clearInterval(timer);
+        cube.reset("yellowTop");
+        renderer.render();
+        setTimeout(() => {
+          cube.applyMoveToken(activeMove);
+          renderer.render();
+          if (badgeMoveEl) badgeMoveEl.textContent = activeMove;
+        }, 160);
+        phase = 2;
+        timer = setInterval(runTick, 950);
+      });
     });
   });
 }

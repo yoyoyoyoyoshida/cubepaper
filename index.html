@@ -83,64 +83,129 @@
         </div>
 
         <p>
-          手元の崩れたキューブを今すぐ揃えたい方、基礎から7ステップで解き方を覚えたい方、Roux法や2×2・4×4・CFOP手順表・専門用語を調べたい方は、下のメニューから目的のページを選んでください。
+          手元の崩れたキューブを今すぐ揃えたい方、基礎から7ステップで解き方を覚えたい方、Roux法や2×2・4×4・CFOP手順表・専門用語を調べたい方は、下のメニューから目的のページを選んでください（各カードの3Dキューブがリアルタイムで動いています）。
         </p>
 
-        <!-- Primary Branching Cards requested by USER -->
+        <!-- Primary Branching Cards with Live Animated 3D Cubes -->
         <div class="portal-cards-grid">
-          <a href="apps.html?app=solver" class="portal-page-card">
-            <div>
-              <h3>揃える（カメラ読み取り・6面ソルバー＆3Dアプリ）</h3>
-              <p>
-                手元の崩れたルービックキューブをWebカメラで撮影するか、展開図に色を入力して、6面完成までの最短手順を導出します。3Dバーチャルキューブやタイマーもこちらから使えます。
-              </p>
+          <a href="apps.html?app=solver" class="portal-page-card" data-portal-alg="R U R' U' F' U' F U" data-portal-caption="SOLVER">
+            <div class="portal-card-body-flex">
+              <div class="portal-live-visual">
+                <div class="cube-viewport portal-mini-cube-slot"></div>
+                <span class="portal-visual-caption">AUTO SOLVE</span>
+              </div>
+              <div class="portal-card-text-col">
+                <div class="portal-card-tag-row">
+                  <span class="portal-live-dot"></span>
+                  <span class="portal-badge-pill">カメラ＆展開図ソルバー</span>
+                </div>
+                <h3>揃える</h3>
+                <p>
+                  手元の崩れたキューブをWebカメラで読み取るか展開図に色を入力して、6面完成までの最短手順を導出します。
+                </p>
+              </div>
             </div>
-            <div class="card-cta">キューブを揃えるアプリへ →</div>
+            <div class="card-cta">
+              <span>カメラ読取・ソルバー・3Dアプリ</span>
+              <span class="portal-cta-arrow">開く →</span>
+            </div>
           </a>
 
-          <a href="beginner.html" class="portal-page-card">
-            <div>
-              <h3>初心者向け7ステップを学ぶ</h3>
-              <p>
-                初めてルービックキューブを解く方向けの解説です。下の白クロスから最後の6面完成までを7つのステップに分け、各手順の横にある3Dキューブを1手ずつ動かしながら学べます。
-              </p>
+          <a href="beginner.html" class="portal-page-card" data-portal-alg="R U R' U'" data-portal-caption="7 STEPS">
+            <div class="portal-card-body-flex">
+              <div class="portal-live-visual">
+                <div class="cube-viewport portal-mini-cube-slot"></div>
+                <span class="portal-visual-caption">STEP 1-7</span>
+              </div>
+              <div class="portal-card-text-col">
+                <div class="portal-card-tag-row">
+                  <span class="portal-live-dot"></span>
+                  <span class="portal-badge-pill">3D連動・初心者向け</span>
+                </div>
+                <h3>初心者向け7ステップを学ぶ</h3>
+                <p>
+                  下の白クロスから最後の6面完成までを7つのステップに分け、各手順の横にある3Dキューブを1手ずつ動かしながら学べます。
+                </p>
+              </div>
             </div>
-            <div class="card-cta">初心者向け7ステップへ →</div>
+            <div class="card-cta">
+              <span>4つの基本動作で6面完成</span>
+              <span class="portal-cta-arrow">学習を始める →</span>
+            </div>
           </a>
 
-          <a href="methods.html" class="portal-page-card">
-            <div>
-              <h3>別解法と2×2と4×4</h3>
-              <p>
-                解法の5大技術、初心者向け4解法、中・上級6解法（CFOP・Roux・ZZ・Petrus・APB・ZBRoux）、Roux法の4ステップ詳解、2×2（オルテガ法）と4×4（Yau法・パリティ手順）を解説しています。
-              </p>
+          <a href="methods.html" class="portal-page-card" data-portal-alg="M' U M U2 M' U M" data-portal-caption="ROUX / 4x4">
+            <div class="portal-card-body-flex">
+              <div class="portal-live-visual">
+                <div class="cube-viewport portal-mini-cube-slot"></div>
+                <span class="portal-visual-caption">METHODS</span>
+              </div>
+              <div class="portal-card-text-col">
+                <div class="portal-card-tag-row">
+                  <span class="portal-live-dot"></span>
+                  <span class="portal-badge-pill">Roux・ZZ・2×2・4×4</span>
+                </div>
+                <h3>別解法と2×2と4×4</h3>
+                <p>
+                  解法の5大技術、CFOP・Roux・ZZ・Petrus・APBの比較、Roux法4ステップ、2×2（オルテガ法）と4×4（Yau法・パリティ）を解説します。
+                </p>
+              </div>
             </div>
-            <div class="card-cta">別解法と2×2・4×4の解説へ →</div>
+            <div class="card-cta">
+              <span>別解法・多分割キューブ解説</span>
+              <span class="portal-cta-arrow">解説を見る →</span>
+            </div>
           </a>
 
-          <a href="cfop.html" class="portal-page-card">
-            <div>
-              <h3>手順表（CFOP・F2L・OLL・PLL・選び方・模様）</h3>
-              <p>
-                CFOP法の実戦理論（D面クロス・IT化・裏F2L・透視）、3D再生付きのF2L・2Look/Full OLL・PLL全21種の手順表、目標タイム別練習法、キューブの選び方、模様の作り方をまとめています。
-              </p>
+          <a href="cfop.html" class="portal-page-card" data-portal-alg="R U R' U' R' F R2 U' R' U' R U R' F'" data-portal-caption="CFOP 119">
+            <div class="portal-card-body-flex">
+              <div class="portal-live-visual">
+                <div class="cube-viewport portal-mini-cube-slot"></div>
+                <span class="portal-visual-caption">F2L/OLL/PLL</span>
+              </div>
+              <div class="portal-card-text-col">
+                <div class="portal-card-tag-row">
+                  <span class="portal-live-dot"></span>
+                  <span class="portal-badge-pill">全119手順＋模様12種</span>
+                </div>
+                <h3>手順表</h3>
+                <p>
+                  CFOP実戦理論（IT化・裏F2L・透視）と、ワンクリックで3D再生できるF2L 41・OLL 57・PLL 21の全手順表、模様の作り方を収録。
+                </p>
+              </div>
             </div>
-            <div class="card-cta">CFOP・各種手順表へ →</div>
+            <div class="card-cta">
+              <span>3D再生付きアルゴリズムデータベース</span>
+              <span class="portal-cta-arrow">手順表を開く →</span>
+            </div>
           </a>
 
-          <a href="glossary.html" class="portal-page-card" style="grid-column: 1 / -1;">
-            <div>
-              <h3>用語（スピードキューブ用語辞典）</h3>
-              <p>
-                「IT化」「裏F2L」「空スロット」「鍵穴」「透視」「AUF」「EO」「セクシームーブ」「スレッジハンマー」「パリティ」「TPS / HTM / STM」「MagLev」「DNF」など、解説や動画で出てくる専門用語を五十音・アルファベット・分野別に検索できます。
-              </p>
+          <a href="glossary.html" class="portal-page-card" style="grid-column: 1 / -1;" data-portal-alg="M2 E2 S2" data-portal-caption="GLOSSARY">
+            <div class="portal-card-body-flex">
+              <div class="portal-live-visual">
+                <div class="cube-viewport portal-mini-cube-slot"></div>
+                <span class="portal-visual-caption">75+ TERMS</span>
+              </div>
+              <div class="portal-card-text-col">
+                <div class="portal-card-tag-row">
+                  <span class="portal-live-dot"></span>
+                  <span class="portal-badge-pill">検索フィルター付き辞典</span>
+                </div>
+                <h3>用語</h3>
+                <p>
+                  「IT化」「裏F2L」「空スロット」「鍵穴」「透視」「AUF」「EO」「セクシームーブ」「スレッジハンマー」「パリティ」「TPS / HTM / STM」「MagLev」など、解説や動画で出てくる専門用語を即座に検索できます。
+                </p>
+              </div>
             </div>
-            <div class="card-cta">用語辞典を開く →</div>
+            <div class="card-cta">
+              <span>スピードキューブ用語辞典（全75語以上）</span>
+              <span class="portal-cta-arrow">用語辞典を開く →</span>
+            </div>
           </a>
         </div>
 
         <!-- Compact 3D Virtual Cube Preview Box inside Top Page -->
-        <div style="margin-top:24px;background:#f7fbff;border:1px solid #c5ddf0;border-radius:6px;padding:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+        <div style="margin-top:22px;background:#f7fbff;border:1px solid #c5ddf0;border-radius:8px;padding:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
           <div class="hero-cube-stage" style="padding:14px;min-width:240px;">
             <div id="hero-cube-viewport" class="cube-viewport" style="width:185px;height:185px;" title="ドラッグで角度を変えられます"></div>
             <div id="hero-alg-status" style="font-family:var(--font-mono);font-size:0.76rem;color:#69f0ae;text-align:center;">
@@ -293,64 +358,159 @@
 
         <!-- 1.4 回転記号（Notation）完全図解 -->
         <div class="sub-section" id="sec-notation">
-          <h3><span class="sub-title-badge">1.4</span>回転記号（Notation）完全マスター表</h3>
+          <h3><span class="sub-title-badge">1.4</span>回転記号（Notation）完全マスター図解＆3Dアニメーション</h3>
           <p>
-            世界中の解説サイト・手順表・スクランブルで使われる<strong>回転記号（Singmaster Notation）</strong>です。最初は難しく見えますが、<strong>英語の頭文字6つ（R・L・U・D・F・B）</strong>と<strong>「<code>'</code>（プライム＝反時計回り）」「<code>2</code>（180度回転）」</strong>のルールを知るだけで、すべての手順が楽譜のように読めるようになります。
+            世界中の解説サイト・手順表・スクランブルで使われる<strong>回転記号（Singmaster Notation）</strong>です。最初は難しく見えますが、<strong>英語の頭文字6つ（R・L・U・D・F・B）</strong>と<strong>「<code>'</code>（プライム＝反時計回り）」「<code>2</code>（180度回転）」</strong>のルールを知るだけで、すべての手順が楽譜のように読めるようになります。下の各カードでは<strong>回転方向のイラスト図解</strong>と<strong>リアルタイム3Dアニメーション（GIF風ループ＋手動ボタン）</strong>で視覚的に動きを確認できます。
           </p>
 
           <div class="callout callout-tip">
             <span class="callout-title">回転の向きで迷わないための黄金ルール</span>
-            「時計回り（無印）」「反時計回り（<code>'</code>付き）」は、<strong>必ず「その回す面を正面からまっすぐ見つめたときの時計の針の向き」</strong>を指します。特に奥の面（<code>B</code>）や下の面（<code>D</code>）、左の面（<code>L</code>）は、手前（F面）から見た感覚と逆になりやすいので、最初は「その面を正面から見たら時計回りか？」と確認しましょう。
+            「時計回り（無印）」「反時計回り（<code>'</code>付き）」は、<strong>必ず「その回す面を正面からまっすぐ見つめたときの時計の針の向き」</strong>を指します。特に奥の面（<code>B</code>）や下の面（<code>D</code>）、左の面（<code>L</code>）は、手前（F面）から見た感覚と逆になりやすいので、各カードの図解矢印と3Dアニメーションで確認しましょう。
           </div>
 
-          <h4 style="margin:18px 0 10px;font-size:1.05rem;">① 基本6面の回転記号（最重要！）</h4>
+          <h4 style="margin:18px 0 10px;font-size:1.05rem;">① 基本6面の回転記号（図解＆3Dループアニメーション）</h4>
           <div class="notation-grid">
-            <div class="notation-card">
-              <div class="notation-symbol">R / R' / R2</div>
-              <div class="notation-name">Right（右の面）</div>
+            <div class="notation-card" data-notation-move="R">
+              <div class="notation-card-head">
+                <div class="notation-symbol">R / R' / R2</div>
+                <div class="notation-name">Right（右の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="R"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">R</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="R">R（奥へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="R'">R'（手前へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="R2">R2（180°）</button>
+              </div>
               <div class="notation-desc">
                 <strong>R</strong>：右面を奥（上）へ90°回す<br>
                 <strong>R'</strong>：右面を手前（下）へ90°回す<br>
                 <strong>R2</strong>：右面を180°（2回）回す
               </div>
             </div>
-            <div class="notation-card">
-              <div class="notation-symbol">L / L' / L2</div>
-              <div class="notation-name">Left（左の面）</div>
+
+            <div class="notation-card" data-notation-move="L">
+              <div class="notation-card-head">
+                <div class="notation-symbol">L / L' / L2</div>
+                <div class="notation-name">Left（左の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="L"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">L</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="L">L（手前へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="L'">L'（奥へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="L2">L2（180°）</button>
+              </div>
               <div class="notation-desc">
                 <strong>L</strong>：左面を手前（下）へ90°回す（※Rと逆！）<br>
                 <strong>L'</strong>：左面を奥（上）へ90°回す<br>
                 <strong>L2</strong>：左面を180°回す
               </div>
             </div>
-            <div class="notation-card">
-              <div class="notation-symbol">U / U' / U2</div>
-              <div class="notation-name">Up（上の面）</div>
+
+            <div class="notation-card" data-notation-move="U">
+              <div class="notation-card-head">
+                <div class="notation-symbol">U / U' / U2</div>
+                <div class="notation-name">Up（上の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="U"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">U</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="U">U（右→左90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="U'">U'（左→右90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="U2">U2（180°）</button>
+              </div>
               <div class="notation-desc">
                 <strong>U</strong>：上面を右から左へ90°回す（右手人差し指で弾く）<br>
                 <strong>U'</strong>：上面を左から右へ90°回す（左手人差し指で弾く）
               </div>
             </div>
-            <div class="notation-card">
-              <div class="notation-symbol">D / D' / D2</div>
-              <div class="notation-name">Down（下の面）</div>
+
+            <div class="notation-card" data-notation-move="D">
+              <div class="notation-card-head">
+                <div class="notation-symbol">D / D' / D2</div>
+                <div class="notation-name">Down（下の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="D"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">D</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="D">D（左→右90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="D'">D'（右→左90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="D2">D2（180°）</button>
+              </div>
               <div class="notation-desc">
                 <strong>D</strong>：下面を左から右へ90°回す（左手薬指で押す）<br>
                 <strong>D'</strong>：下面を右から左へ90°回す（右手薬指で押す）
               </div>
             </div>
-            <div class="notation-card">
-              <div class="notation-symbol">F / F' / F2</div>
-              <div class="notation-name">Front（手前の面）</div>
+
+            <div class="notation-card" data-notation-move="F">
+              <div class="notation-card-head">
+                <div class="notation-symbol">F / F' / F2</div>
+                <div class="notation-name">Front（手前の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="F"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">F</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="F">F（時計回り）</button>
+                <button type="button" class="notation-try-btn" data-try-move="F'">F'（反時計回り）</button>
+                <button type="button" class="notation-try-btn" data-try-move="F2">F2（180°）</button>
+              </div>
               <div class="notation-desc">
                 <strong>F</strong>：正面のまま時計回りに90°回す<br>
                 <strong>F'</strong>：正面のまま反時計回りに90°回す<br>
                 <strong>F2</strong>：正面を180°回す
               </div>
             </div>
-            <div class="notation-card">
-              <div class="notation-symbol">B / B' / B2</div>
-              <div class="notation-name">Back（奥の面）</div>
+
+            <div class="notation-card" data-notation-move="B">
+              <div class="notation-card-head">
+                <div class="notation-symbol">B / B' / B2</div>
+                <div class="notation-name">Back（奥の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="B"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">B</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="B">B（裏から時計）</button>
+                <button type="button" class="notation-try-btn" data-try-move="B'">B'（裏から反時計）</button>
+                <button type="button" class="notation-try-btn" data-try-move="B2">B2（180°）</button>
+              </div>
               <div class="notation-desc">
                 <strong>B</strong>：裏側から見て時計回り（正面から見ると反時計回り）に90°回す<br>
                 <strong>B'</strong>：裏側から見て反時計回りに90°回す
@@ -358,7 +518,55 @@
             </div>
           </div>
 
-          <h4 style="margin:22px 0 10px;font-size:1.05rem;">② 中層スライス回転（M / E / S）・2層同時回転（r / u / f）・持ち替え（x / y / z）</h4>
+          <h4 style="margin:22px 0 10px;font-size:1.05rem;">② 中層スライス回転（M / E / S）・2層同時回転（r / u）・持ち替え（x / y / z）の図解＆3Dアニメ</h4>
+          <div class="notation-grid">
+            <div class="notation-card" data-notation-move="M">
+              <div class="notation-card-head">
+                <div class="notation-symbol">M / M' / M2</div>
+                <div class="notation-name">Middle（縦の中列）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="M"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">M'</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn" data-try-move="M">M（手前下へ）</button>
+                <button type="button" class="notation-try-btn active" data-try-move="M'">M'（奥上へ）</button>
+                <button type="button" class="notation-try-btn" data-try-move="M2">M2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>L（左面）と同じ回転方向</strong>。<code>M</code>は上から手前へ下ろす動き、<code>M'</code>は薬指・中指で下から奥へ跳ね上げる動き（Roux法やPLLで超頻出）。
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="r">
+              <div class="notation-card-head">
+                <div class="notation-symbol">r (Rw) / u (Uw)</div>
+                <div class="notation-name">Wide（2層同時回転）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="r"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">r</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="r">r（右2層奥へ）</button>
+                <button type="button" class="notation-try-btn" data-try-move="r'">r'（右2層手前）</button>
+                <button type="button" class="notation-try-btn" data-try-move="u">u（上2層左へ）</button>
+              </div>
+              <div class="notation-desc">
+                小文字（<code>r, l, u, d, f, b</code>）または<code>w</code>付き（<code>Rw, Uw</code>）は、<strong>外側の面＋真ん中の列の2層を同時に</strong>大文字と同じ向きへ回します。
+              </div>
+            </div>
+          </div>
+
           <div class="table-wrap">
             <table class="data-table">
               <thead>
