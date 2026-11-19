@@ -241,7 +241,10 @@ class RubiksCubeState {
 }
 
 /* ==========================================================================
-   3D CSS Cube Renderer & Drag Orbit Controller
+   3D 27-Cubie Real Layer-Turning Renderer & Drag Orbit Controller
+   - Renders all 27 individual 3D cubies (x, y, z in {-1, 0, 1})
+   - Smoothly animates the rotating 3x3 slice around its 3D axis (X, Y, or Z)
+     so users clearly see the intermediate turning motion of every move!
    ========================================================================== */
 class Cube3DRenderer {
   constructor(containerEl, initialCubeState, options = {}) {
@@ -249,6 +252,7 @@ class Cube3DRenderer {
     this.cube = initialCubeState || new RubiksCubeState();
     this.rotX = options.rotX !== undefined ? options.rotX : -24;
     this.rotY = options.rotY !== undefined ? options.rotY : -34;
+    this.animTimer = null;
     this.buildDOM();
     this.render();
     this.attachDragOrbit();
@@ -260,20 +264,54 @@ class Cube3DRenderer {
     this.scene.className = "cube-scene-3d";
     this.updateSceneTransform();
 
-    this.faceEls = {};
-    for (const faceName of ["U", "D", "F", "B", "L", "R"]) {
-      const faceDiv = document.createElement("div");
-      faceDiv.className = `cube-face-3d face-${faceName}`;
-      const stickers = [];
-      for (let i = 0; i < 9; i++) {
-        const s = document.createElement("div");
-        s.className = "sticker sticker-W";
-        faceDiv.appendChild(s);
-        stickers.push(s);
+    this.pivot = document.createElement("div");
+    this.pivot.className = "cube-turn-pivot";
+
+    this.cubies = [];
+    for (let x = -1; x <= 1; x++) {
+      for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+          const el = document.createElement("div");
+          el.className = "cubie-3d";
+          el.style.transform = `translate3d(${x * 44}px, ${y * 44}px, ${z * 44}px)`;
+
+          const faceMap = {};
+          const addFace = (dir, stickerIdx) => {
+            const fEl = document.createElement("div");
+            fEl.className = `cubie-face cubie-face-${dir}`;
+            const sEl = document.createElement("div");
+            sEl.className = "sticker sticker-X";
+            fEl.appendChild(sEl);
+            el.appendChild(fEl);
+            faceMap[dir] = { stickerEl: sEl, idx: stickerIdx };
+          };
+
+          // Map each outer face of the cubie to RubiksCubeState's 0..8 index
+          if (y === -1) addFace("U", (z + 1) * 3 + (x + 1));
+          else addFace("U", -1);
+
+          if (y === 1) addFace("D", (1 - z) * 3 + (x + 1));
+          else addFace("D", -1);
+
+          if (z === 1) addFace("F", (y + 1) * 3 + (x + 1));
+          else addFace("F", -1);
+
+          if (z === -1) addFace("B", (y + 1) * 3 + (1 - x));
+          else addFace("B", -1);
+
+          if (x === -1) addFace("L", (y + 1) * 3 + (z + 1));
+          else addFace("L", -1);
+
+          if (x === 1) addFace("R", (y + 1) * 3 + (1 - z));
+          else addFace("R", -1);
+
+          this.scene.appendChild(el);
+          this.cubies.push({ x, y, z, el, faceMap });
+        }
       }
-      this.faceEls[faceName] = stickers;
-      this.scene.appendChild(faceDiv);
     }
+
+    this.scene.appendChild(this.pivot);
     this.container.appendChild(this.scene);
   }
 
@@ -289,14 +327,126 @@ class Cube3DRenderer {
     this.updateSceneTransform();
   }
 
+  finishPendingAnimation() {
+    if (this.animTimer) {
+      clearTimeout(this.animTimer);
+      this.animTimer = null;
+    }
+    if (this.pendingToken) {
+      const tok = this.pendingToken;
+      this.pendingToken = null;
+      this.cube.applyMoveToken(tok);
+    }
+    if (this.pivot && this.cubies) {
+      this.pivot.style.transition = "none";
+      this.pivot.style.transform = "none";
+      this.cubies.forEach(c => {
+        if (c.el.parentNode !== this.scene) {
+          this.scene.appendChild(c.el);
+        }
+      });
+    }
+  }
+
   render() {
-    for (const faceName of ["U", "D", "F", "B", "L", "R"]) {
-      const colors = this.cube.faces[faceName];
-      const stickers = this.faceEls[faceName];
-      for (let i = 0; i < 9; i++) {
-        stickers[i].className = `sticker sticker-${colors[i]}`;
+    this.finishPendingAnimation();
+    if (!this.cubies) return;
+    for (const c of this.cubies) {
+      for (const dir of ["U", "D", "F", "B", "L", "R"]) {
+        const info = c.faceMap[dir];
+        if (!info) continue;
+        if (info.idx >= 0) {
+          const colorCode = this.cube.faces[dir][info.idx];
+          info.stickerEl.className = `sticker sticker-${colorCode}`;
+        } else {
+          info.stickerEl.className = "sticker sticker-X";
+        }
       }
     }
+  }
+
+  static getMoveAxisSpec(token) {
+    const clean = token.replace(/[()]/g, "").trim();
+    const m = clean.match(/^([RLUDFBMSExyzrludfb]w?)(2'|2|')?$/);
+    if (!m) return null;
+    const base = m[1];
+    const mod = m[2] || "";
+    const mult = (mod === "2" || mod === "2'") ? 2 : (mod === "'" ? -1 : 1);
+
+    // CSS 3D coordinate system: +X right, +Y down, +Z front
+    // rotateX(+90deg): +Z -> -Y (front goes to top)
+    // rotateY(+90deg): +Z -> +X (front goes to right)
+    // rotateZ(+90deg): +X -> +Y (right goes to bottom = CW from front)
+    const specs = {
+      "R":  { axis: "X", deg:  90, filter: c => c.x === 1 },
+      "L":  { axis: "X", deg: -90, filter: c => c.x === -1 },
+      "U":  { axis: "Y", deg: -90, filter: c => c.y === -1 },
+      "D":  { axis: "Y", deg:  90, filter: c => c.y === 1 },
+      "F":  { axis: "Z", deg:  90, filter: c => c.z === 1 },
+      "B":  { axis: "Z", deg: -90, filter: c => c.z === -1 },
+      "M":  { axis: "X", deg: -90, filter: c => c.x === 0 },
+      "E":  { axis: "Y", deg:  90, filter: c => c.y === 0 },
+      "S":  { axis: "Z", deg:  90, filter: c => c.z === 0 },
+      "r":  { axis: "X", deg:  90, filter: c => c.x >= 0 },
+      "Rw": { axis: "X", deg:  90, filter: c => c.x >= 0 },
+      "l":  { axis: "X", deg: -90, filter: c => c.x <= 0 },
+      "Lw": { axis: "X", deg: -90, filter: c => c.x <= 0 },
+      "u":  { axis: "Y", deg: -90, filter: c => c.y <= 0 },
+      "Uw": { axis: "Y", deg: -90, filter: c => c.y <= 0 },
+      "d":  { axis: "Y", deg:  90, filter: c => c.y >= 0 },
+      "Dw": { axis: "Y", deg:  90, filter: c => c.y >= 0 },
+      "f":  { axis: "Z", deg:  90, filter: c => c.z >= 0 },
+      "Fw": { axis: "Z", deg:  90, filter: c => c.z >= 0 },
+      "b":  { axis: "Z", deg: -90, filter: c => c.z <= 0 },
+      "Bw": { axis: "Z", deg: -90, filter: c => c.z <= 0 },
+      "x":  { axis: "X", deg:  90, filter: () => true },
+      "y":  { axis: "Y", deg: -90, filter: () => true },
+      "z":  { axis: "Z", deg:  90, filter: () => true }
+    };
+    const sp = specs[base];
+    if (!sp) return null;
+    return {
+      axis: sp.axis,
+      angle: sp.deg * mult,
+      filter: sp.filter
+    };
+  }
+
+  animateMoveToken(token, durationMs = 240, onDone = null) {
+    // Finish any currently running move immediately so state stays 100% consistent
+    this.finishPendingAnimation();
+    this.render();
+
+    const spec = Cube3DRenderer.getMoveAxisSpec(token);
+    if (!spec) {
+      this.cube.applyMoveToken(token);
+      this.render();
+      if (onDone) onDone();
+      return;
+    }
+
+    this.pendingToken = token;
+    const activeCubies = this.cubies.filter(spec.filter);
+    this.pivot.style.transition = "none";
+    this.pivot.style.transform = `rotate${spec.axis}(0deg)`;
+
+    activeCubies.forEach(c => this.pivot.appendChild(c.el));
+    // Force reflow so browser registers 0deg start before transitioning
+    void this.pivot.offsetWidth;
+
+    this.pivot.style.transition = `transform ${durationMs}ms cubic-bezier(0.22, 0.8, 0.28, 1)`;
+    this.pivot.style.transform = `rotate${spec.axis}(${spec.angle}deg)`;
+
+    this.animTimer = setTimeout(() => {
+      this.animTimer = null;
+      this.pendingToken = null;
+      this.cube.applyMoveToken(token);
+      this.pivot.style.transition = "none";
+      this.pivot.style.transform = "none";
+      activeCubies.forEach(c => this.scene.appendChild(c.el));
+      this.render();
+      if (onDone) onDone();
+    }, durationMs);
   }
 
   attachDragOrbit() {
@@ -530,13 +680,22 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     fullLink.href = `apps.html?${p.toString()}`;
   }
 
-  const syncStep = (s) => {
+  const syncStep = (s, useAnim = false) => {
+    const prevStep = curStep;
     curStep = Math.max(0, Math.min(tokens.length, s));
+    renderPills();
+    if (useAnim && curStep === prevStep + 1) {
+      renderer.animateMoveToken(tokens[prevStep], 240);
+      return;
+    }
+    if (useAnim && curStep === prevStep - 1) {
+      renderer.animateMoveToken(RubiksCubeState.invertToken(tokens[curStep]), 240);
+      return;
+    }
     cube.reset("yellowTop");
     if (effectiveSetup) cube.applyAlg(effectiveSetup);
     for (let i = 0; i < curStep; i++) cube.applyMoveToken(tokens[i]);
     renderer.render();
-    renderPills();
   };
 
   const pillsEl = document.getElementById("floating-3d-pills");
@@ -545,7 +704,7 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     const sp = document.createElement("span");
     sp.className = `alg-move-pill ${curStep === 0 ? "active" : "done"}`;
     sp.textContent = "START";
-    sp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0); };
+    sp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0, false); };
     pillsEl.appendChild(sp);
 
     tokens.forEach((t, i) => {
@@ -553,36 +712,36 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
       const n = i + 1;
       p.className = `alg-move-pill ${curStep === n ? "active" : curStep > n ? "done" : ""}`;
       p.textContent = `${n}: ${t}`;
-      p.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(n); };
+      p.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(n, Math.abs(n - curStep) === 1); };
       pillsEl.appendChild(p);
     });
 
     const gp = document.createElement("span");
     gp.className = `alg-move-pill ${curStep === tokens.length ? "active" : ""}`;
     gp.textContent = "GOAL";
-    gp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(tokens.length); };
+    gp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(tokens.length, false); };
     pillsEl.appendChild(gp);
   };
 
   const startAuto = () => {
     if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
-    if (curStep >= tokens.length) syncStep(0);
+    if (curStep >= tokens.length) syncStep(0, false);
     window.__floatingSimTimer = setInterval(() => {
       if (curStep >= tokens.length) {
         clearInterval(window.__floatingSimTimer);
         window.__floatingSimTimer = null;
         return;
       }
-      syncStep(curStep + 1);
+      syncStep(curStep + 1, true);
     }, 360);
   };
 
-  document.getElementById("floating-3d-prev").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep - 1); };
-  document.getElementById("floating-3d-next").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep + 1); };
-  document.getElementById("floating-3d-reset").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0); };
+  document.getElementById("floating-3d-prev").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep - 1, true); };
+  document.getElementById("floating-3d-next").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep + 1, true); };
+  document.getElementById("floating-3d-reset").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0, false); };
   document.getElementById("floating-3d-play").onclick = startAuto;
 
-  syncStep(0);
+  syncStep(0, false);
   setTimeout(startAuto, 250);
 };
 
@@ -630,9 +789,14 @@ function initHeroCube() {
   const cube = new RubiksCubeState("yellowTop");
   const renderer = new Cube3DRenderer(viewport, cube);
   const statusEl = document.getElementById("hero-alg-status");
+  let heroTimer = null;
 
   document.querySelectorAll("[data-hero-alg]").forEach(btn => {
     btn.addEventListener("click", () => {
+      if (heroTimer) {
+        clearInterval(heroTimer);
+        heroTimer = null;
+      }
       const alg = btn.getAttribute("data-hero-alg");
       const label = btn.getAttribute("data-hero-label") || alg;
       if (alg === "RESET") {
@@ -644,15 +808,17 @@ function initHeroCube() {
       const tokens = RubiksCubeState.parseAlg(alg);
       let idx = 0;
       if (statusEl) statusEl.textContent = `実行中: ${label} (${alg})`;
-      const timer = setInterval(() => {
+      renderer.animateMoveToken(tokens[idx], 220);
+      idx++;
+      heroTimer = setInterval(() => {
         if (idx >= tokens.length) {
-          clearInterval(timer);
+          clearInterval(heroTimer);
+          heroTimer = null;
           return;
         }
-        cube.applyMoveToken(tokens[idx]);
-        renderer.render();
+        renderer.animateMoveToken(tokens[idx], 220);
         idx++;
-      }, 170);
+      }, 280);
     });
   });
 }
@@ -677,18 +843,19 @@ function initPortalCardAnimations() {
     let angleOffset = 0;
 
     setInterval(() => {
+      angleOffset = (angleOffset + 7) % 360;
+      renderer.setViewAngle(-23, -34 + Math.round(Math.sin((angleOffset * Math.PI) / 180) * 14));
       if (stepIdx >= tokens.length) {
         cube.reset("yellowTop");
         cube.applyAlg(invAlg);
+        renderer.render();
         stepIdx = 0;
       } else {
-        cube.applyMoveToken(tokens[stepIdx]);
+        const mv = tokens[stepIdx];
         stepIdx++;
+        renderer.animateMoveToken(mv, 280);
       }
-      angleOffset = (angleOffset + 8) % 360;
-      renderer.setViewAngle(-23, -34 + Math.round(Math.sin((angleOffset * Math.PI) / 180) * 14));
-      renderer.render();
-    }, 680 + cardIdx * 70);
+    }, 760 + cardIdx * 80);
   });
 }
 
@@ -792,7 +959,7 @@ function initNotationVisualAnimations() {
     const renderer = new Cube3DRenderer(vp, cube);
     renderer.setViewAngle(-24, -32);
 
-    let phase = 0; // 0: solved pause, 1: apply move, 2: hold moved state, 3: reset to solved
+    let phase = 0; // 0: solved pause, 1: animate move with visible slice rotation, 2: hold
     const runTick = () => {
       if (phase === 0) {
         cube.reset("yellowTop");
@@ -801,16 +968,16 @@ function initNotationVisualAnimations() {
         phase = 1;
       } else if (phase === 1) {
         cube.reset("yellowTop");
-        cube.applyMoveToken(activeMove);
         renderer.render();
         if (badgeMoveEl) badgeMoveEl.textContent = activeMove;
+        renderer.animateMoveToken(activeMove, 360);
         phase = 2;
       } else {
         phase = 0;
       }
     };
 
-    let timer = setInterval(runTick, 900 + idx * 40);
+    let timer = setInterval(runTick, 1050 + idx * 45);
 
     tryBtns.forEach(btn => {
       btn.addEventListener("click", () => {
@@ -821,13 +988,12 @@ function initNotationVisualAnimations() {
         clearInterval(timer);
         cube.reset("yellowTop");
         renderer.render();
+        if (badgeMoveEl) badgeMoveEl.textContent = activeMove;
         setTimeout(() => {
-          cube.applyMoveToken(activeMove);
-          renderer.render();
-          if (badgeMoveEl) badgeMoveEl.textContent = activeMove;
-        }, 160);
+          renderer.animateMoveToken(activeMove, 360);
+        }, 80);
         phase = 2;
-        timer = setInterval(runTick, 950);
+        timer = setInterval(runTick, 1050);
       });
     });
   });
@@ -867,7 +1033,15 @@ function initInlineStepPlayers() {
       inlineRenderer = new Cube3DRenderer(vp, inlineCube);
     }
 
-    const syncInlineCube = (stepIdx) => {
+    const syncInlineCube = (stepIdx, prevIdx = null) => {
+      if (inlineRenderer && prevIdx !== null && stepIdx === prevIdx + 1) {
+        inlineRenderer.animateMoveToken(tokens[prevIdx], 250);
+        return;
+      }
+      if (inlineRenderer && prevIdx !== null && stepIdx === prevIdx - 1) {
+        inlineRenderer.animateMoveToken(RubiksCubeState.invertToken(tokens[stepIdx]), 250);
+        return;
+      }
       inlineCube.reset("yellowTop");
       if (setupStr) inlineCube.applyAlg(setupStr);
       for (let i = 0; i < stepIdx; i++) {
@@ -913,8 +1087,9 @@ function initInlineStepPlayers() {
 
     const jumpToStep = (targetStep) => {
       stopAutoPlay();
+      const prev = currentStep;
       currentStep = Math.max(0, Math.min(tokens.length, targetStep));
-      syncInlineCube(currentStep);
+      syncInlineCube(currentStep, prev);
       renderPills();
       if (typeof window.__internalSyncSimStep === "function") {
         window.__internalSyncSimStep(algStr, setupStr, currentStep);
@@ -939,9 +1114,11 @@ function initInlineStepPlayers() {
         stopAutoPlay();
         return;
       }
-      if (currentStep >= tokens.length) currentStep = 0;
-      syncInlineCube(currentStep);
-      renderPills();
+      if (currentStep >= tokens.length) {
+        currentStep = 0;
+        syncInlineCube(0, null);
+        renderPills();
+      }
       if (typeof window.__internalSyncSimStep === "function") {
         window.__internalSyncSimStep(algStr, setupStr, currentStep);
       }
@@ -950,8 +1127,9 @@ function initInlineStepPlayers() {
           stopAutoPlay();
           return;
         }
+        const prev = currentStep;
         currentStep++;
-        syncInlineCube(currentStep);
+        syncInlineCube(currentStep, prev);
         renderPills();
         if (typeof window.__internalSyncSimStep === "function") {
           window.__internalSyncSimStep(algStr, setupStr, currentStep);
@@ -969,7 +1147,7 @@ function initInlineStepPlayers() {
       });
     }
 
-    syncInlineCube(0);
+    syncInlineCube(0, null);
     renderPills();
   });
 }
@@ -1532,7 +1710,15 @@ function initVirtualSimulatorApp() {
   let gameStartTime = 0;
   let gameTick = null;
 
-  const syncCubeToStep = (targetStep) =>{
+  const syncCubeToStep = (targetStep, prevStep = null) =>{
+    if (prevStep !== null && targetStep === prevStep + 1) {
+      renderer.animateMoveToken(activeTokens[prevStep], 240);
+      return;
+    }
+    if (prevStep !== null && targetStep === prevStep - 1) {
+      renderer.animateMoveToken(RubiksCubeState.invertToken(activeTokens[targetStep]), 240);
+      return;
+    }
     cube.reset("yellowTop");
     if (activeSetup) cube.applyAlg(activeSetup);
     for (let i = 0; i < targetStep; i++) {
@@ -1550,7 +1736,7 @@ function initVirtualSimulatorApp() {
     startP.addEventListener("click", () =>{
       stopSimPlay();
       currentStep = 0;
-      syncCubeToStep(0);
+      syncCubeToStep(0, null);
       renderSimPills();
     });
     stepPillsEl.appendChild(startP);
@@ -1562,8 +1748,9 @@ function initVirtualSimulatorApp() {
       p.textContent = `${sNum}: ${tok}`;
       p.addEventListener("click", () =>{
         stopSimPlay();
+        const prev = currentStep;
         currentStep = sNum;
-        syncCubeToStep(currentStep);
+        syncCubeToStep(currentStep, prev);
         renderSimPills();
       });
       stepPillsEl.appendChild(p);
@@ -1574,8 +1761,9 @@ function initVirtualSimulatorApp() {
     goalP.textContent = "GOAL";
     goalP.addEventListener("click", () =>{
       stopSimPlay();
+      const prev = currentStep;
       currentStep = activeTokens.length;
-      syncCubeToStep(currentStep);
+      syncCubeToStep(currentStep, prev);
       renderSimPills();
     });
     stepPillsEl.appendChild(goalP);
@@ -1598,18 +1786,20 @@ function initVirtualSimulatorApp() {
     activeTokens = RubiksCubeState.parseAlg(algStr);
     activeSetup = setupStr;
     currentStep = 0;
-    syncCubeToStep(0);
+    syncCubeToStep(0, null);
     renderSimPills();
   };
 
   window.__internalLoadSimulator = loadAlg;
   window.__internalSyncSimStep = (algStr, setupStr, stepIdx) =>{
     stopSimPlay();
+    const isSameAlg = (algInput && algInput.value === algStr && activeSetup === setupStr);
+    const prev = isSameAlg ? currentStep : null;
     if (algInput) algInput.value = algStr;
     activeTokens = RubiksCubeState.parseAlg(algStr);
     activeSetup = setupStr;
     currentStep = Math.max(0, Math.min(activeTokens.length, stepIdx));
-    syncCubeToStep(currentStep);
+    syncCubeToStep(currentStep, prev);
     renderSimPills();
   };
 
@@ -1622,8 +1812,9 @@ function initVirtualSimulatorApp() {
   document.getElementById("sim-btn-prev")?.addEventListener("click", () =>{
     stopSimPlay();
     if (currentStep >0) {
+      const prev = currentStep;
       currentStep--;
-      syncCubeToStep(currentStep);
+      syncCubeToStep(currentStep, prev);
       renderSimPills();
     }
   });
@@ -1631,8 +1822,9 @@ function initVirtualSimulatorApp() {
   document.getElementById("sim-btn-next")?.addEventListener("click", () =>{
     stopSimPlay();
     if (currentStep < activeTokens.length) {
+      const prev = currentStep;
       currentStep++;
-      syncCubeToStep(currentStep);
+      syncCubeToStep(currentStep, prev);
       renderSimPills();
     }
   });
@@ -1657,7 +1849,7 @@ function initVirtualSimulatorApp() {
     }
     if (currentStep >= activeTokens.length) {
       currentStep = 0;
-      syncCubeToStep(0);
+      syncCubeToStep(0, null);
       renderSimPills();
     }
     playTimer = setInterval(() =>{
@@ -1665,11 +1857,11 @@ function initVirtualSimulatorApp() {
         stopSimPlay();
         return;
       }
-      cube.applyMoveToken(activeTokens[currentStep]);
+      const prev = currentStep;
       currentStep++;
-      renderer.render();
+      syncCubeToStep(currentStep, prev);
       renderSimPills();
-    }, 340);
+    }, 360);
   });
 
   document.getElementById("sim-btn-scramble")?.addEventListener("click", () =>{
@@ -1703,14 +1895,14 @@ function initVirtualSimulatorApp() {
           if (timerEl) timerEl.textContent = `${elapsed}s`;
         }, 30);
       }
-      cube.applyMoveToken(mv);
-      renderer.render();
-      if (gameRunning && cube.isSolved()) {
-        gameRunning = false;
-        clearInterval(gameTick);
-        const finalSec = ((performance.now() - gameStartTime) / 1000).toFixed(2);
-        if (timerEl) timerEl.textContent = ` COMPLETE! ${finalSec}s`;
-      }
+      renderer.animateMoveToken(mv, 220, () => {
+        if (gameRunning && cube.isSolved()) {
+          gameRunning = false;
+          clearInterval(gameTick);
+          const finalSec = ((performance.now() - gameStartTime) / 1000).toFixed(2);
+          if (timerEl) timerEl.textContent = ` COMPLETE! ${finalSec}s`;
+        }
+      });
     });
   });
 }

@@ -1477,7 +1477,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   3D CSS Cube Renderer & Interactive Web Apps Suite
+   3D 27-Cubie Real Layer-Turning Renderer & Interactive Web Apps Suite
    ========================================================================== */
 .cube-viewport {
   width: 230px;
@@ -1501,9 +1501,47 @@ code, .alg-code, .code-tag {
   height: 132px;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.cube-turn-pivot {
+  position: absolute;
+  inset: 0;
+  width: 132px;
+  height: 132px;
+  transform-style: preserve-3d;
+  transform-origin: 66px 66px 0px;
+  pointer-events: none;
+}
+
+.cubie-3d {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  left: 44px;
+  top: 44px;
+  transform-style: preserve-3d;
+}
+
+.cubie-face {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background-color: #111315;
+  border-radius: 5px;
+  padding: 2.5px;
+  backface-visibility: visible;
+  box-sizing: border-box;
+}
+
+.cubie-face-U { transform: rotateX(90deg) translateZ(22px); }
+.cubie-face-D { transform: rotateX(-90deg) translateZ(22px); }
+.cubie-face-F { transform: rotateY(0deg) translateZ(22px); }
+.cubie-face-B { transform: rotateY(180deg) translateZ(22px); }
+.cubie-face-L { transform: rotateY(-90deg) translateZ(22px); }
+.cubie-face-R { transform: rotateY(90deg) translateZ(22px); }
+
+/* Legacy 6-face fallback rules */
 .cube-face-3d {
   position: absolute;
   width: 132px;
@@ -1530,7 +1568,7 @@ code, .alg-code, .code-tag {
   border-radius: 4px;
   width: 100%;
   height: 100%;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.12s ease;
   box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), inset 0 -1px 2px rgba(0,0,0,0.25);
 }
 
@@ -1540,7 +1578,138 @@ code, .alg-code, .code-tag {
 .sticker-B { background-color: var(--cube-blue); }
 .sticker-R { background-color: var(--cube-red); }
 .sticker-O { background-color: var(--cube-orange); }
-.sticker-X { background-color: #343a40; }
+.sticker-X { background-color: #16191d; box-shadow: none; }
+
+/* ==========================================================================
+   Modern Home Philosophy & Editorial Message Section
+   ========================================================================== */
+.philosophy-hero-card {
+  position: relative;
+  background: linear-gradient(135deg, #0f2942 0%, #1b4d7e 52%, #2b7bb9 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 32px 34px;
+  margin-bottom: 26px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15, 41, 66, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.philosophy-hero-card::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.philosophy-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #e0f2fe;
+  margin-bottom: 14px;
+}
+
+.philosophy-headline {
+  font-size: clamp(1.38rem, 2.4vw, 1.82rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: #ffffff;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.philosophy-headline span {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-decoration-color: rgba(125, 211, 252, 0.45);
+  text-underline-offset: 6px;
+}
+
+.philosophy-message-lead {
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: #e2e8f0;
+  margin-bottom: 22px;
+}
+
+.philosophy-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.philosophy-pillar-box {
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 15px 16px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.philosophy-pillar-box:hover {
+  transform: translateY(-2px);
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.philosophy-pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+  letter-spacing: 0.05em;
+}
+
+.philosophy-pillar-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.philosophy-pillar-desc {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.portal-num-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--mt-primary) 0%, var(--mt-primary-dark) 100%);
+  color: #ffffff;
+  padding: 2px 9px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(43, 123, 185, 0.25);
+}
+
+@media (max-width: 768px) {
+  .philosophy-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .philosophy-hero-card {
+    padding: 22px 18px;
+  }
+}
 
 /* Web App Shell & Panels */
 .app-shell {
