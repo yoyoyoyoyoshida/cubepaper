@@ -72,54 +72,71 @@
     <!-- Primary Content Area -->
     <main class="main-content">
 
-      <!-- Modern Home Philosophy & Editorial Message Hero Card -->
+      <!-- Stripe-Inspired Clean Editorial Hero with Interactive 3D Cube Showcase -->
       <section class="philosophy-hero-card" aria-label="GACHI CUBEの理念とメッセージ">
-        <div class="philosophy-mosaic-decor" aria-hidden="true">
-          <span class="m-r"></span><span class="m-y"></span><span class="m-b"></span>
-          <span class="m-g"></span><span class="m-w"></span><span class="m-o"></span>
-          <span class="m-b"></span><span class="m-o"></span><span class="m-g"></span>
+        <div class="stripe-hero-grid">
+          <div class="stripe-hero-left">
+            <div class="philosophy-cube-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-o"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+              <span class="dot-b"></span>
+              <span class="dot-w"></span>
+            </div>
+            <h1 class="philosophy-headline">
+              <span class="hl-orange">「暗記パズル」</span>から、<br>
+              <span class="hl-yellow">立体構造</span>を<span class="hl-green">自在に操る</span><br>
+              <span class="hl-blue-pill">知的なスポーツ</span>へ。
+            </h1>
+            <p class="philosophy-message-lead">
+              26個のパーツが動く仕組みを、3Dキューブの回転アニメーションで直感的に理解。初めての6面完成から競技理論までを体系化した総合プラットフォームです。
+            </p>
+            <div class="stripe-hero-actions">
+              <a href="beginner.html" class="stripe-btn-primary">初心者7ステップを始める →</a>
+              <a href="#sec-portal" class="stripe-btn-secondary">学習メニューを見る ↓</a>
+            </div>
+          </div>
+
+          <div class="stripe-hero-right">
+            <div class="hero-cube-stage stripe-cube-showcase">
+              <div id="hero-cube-viewport" class="cube-viewport" style="width:185px;height:185px;" title="ドラッグで角度を変えられます"></div>
+              <div id="hero-alg-status" style="font-family:var(--font-mono);font-size:0.74rem;color:#93c5fd;text-align:center;min-height:1.2em;">
+                ドラッグで角度変更・ボタンで回転実演
+              </div>
+              <div class="stripe-cube-btn-row">
+                <button class="stripe-cube-btn" data-hero-alg="R U R' U'" data-hero-label="セクシームーブ">R U R' U'</button>
+                <button class="stripe-cube-btn" data-hero-alg="R U R' U R U2' R'" data-hero-label="スーン">スーン</button>
+                <button class="stripe-cube-btn" data-hero-alg="R U R' U' R' F R2 U' R' U' R U R' F'" data-hero-label="T-Perm">T-Perm</button>
+                <button class="stripe-cube-btn" data-hero-alg="M2 E2 S2" data-hero-label="市松模様">市松模様</button>
+                <button class="stripe-cube-btn is-reset" data-hero-alg="RESET" data-hero-label="リセット">リセット</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="philosophy-cube-dots" aria-hidden="true">
-          <span class="dot-r"></span>
-          <span class="dot-o"></span>
-          <span class="dot-y"></span>
-          <span class="dot-g"></span>
-          <span class="dot-b"></span>
-          <span class="dot-w"></span>
-        </div>
-        <h1 class="philosophy-headline">
-          <span class="hl-orange">「暗記パズル」</span>から、<br class="hl-br">
-          <span class="hl-yellow">立体構造</span>を<span class="hl-green">自在に操る</span><span class="hl-blue-pill">知的なスポーツ</span>へ。
-        </h1>
-        <p class="philosophy-message-lead">
-          ルービックキューブは、決して一部の天才だけができる特別な曲芸ではありません。26個の立体パーツが動く仕組み（構造）を知り、目で見て手が動く「視覚的なイメージ」を掴めば、誰でも必ず自力で6面を揃えられるようになります。<br>
-          <strong>GACHI CUBE（ガチキューブ）</strong>は、「初めて自力で6面完成を目指す初心者」から「1秒でも速く解くためにCFOP・Roux・先読み理論を極めたい競技志向のプレイヤー」まで、<strong>文字だけの丸暗記ではなく、実際に回っている3Dキューブの途中経過を目で追いながら直感的に理解できる日本語の総合プラットフォーム</strong>を目指して作られました。
-        </p>
+
         <div class="philosophy-pillars-grid">
           <div class="philosophy-pillar-box">
-            <div class="philosophy-pillar-num num-red">VISION 01</div>
-            <div class="philosophy-pillar-title">丸暗記ではなく「動きの理由」を視覚化</div>
-            <p class="philosophy-pillar-desc">
-              静止画や記号の羅列だけでは伝わりにくい回転の途中経過を、全ページ連動の3Dバーチャルキューブと図解で直感的に体感できます。
-            </p>
+            <div class="philosophy-pillar-head">
+              <span class="pillar-cube-dot dot-red" aria-hidden="true"></span>
+              <span class="philosophy-pillar-title">視覚で理解する3D解説</span>
+            </div>
+            <p class="philosophy-pillar-desc">回転の途中経過を立体でそのまま体感。</p>
           </div>
           <div class="philosophy-pillar-box">
-            <div class="philosophy-pillar-num num-green">VISION 02</div>
-            <div class="philosophy-pillar-title">最初の1面から世界水準の競技理論まで</div>
-            <p class="philosophy-pillar-desc">
-              初心者向け7ステップから、CFOP全119手順、Roux・ZZ・2×2・4×4まで、段階を飛ばさず体系的にステップアップできる構成を貫いています。
-            </p>
+            <div class="philosophy-pillar-head">
+              <span class="pillar-cube-dot dot-green" aria-hidden="true"></span>
+              <span class="philosophy-pillar-title">初心者から競技理論まで</span>
+            </div>
+            <p class="philosophy-pillar-desc">7ステップからCFOP・Roux・4×4まで網羅。</p>
           </div>
           <div class="philosophy-pillar-box">
-            <div class="philosophy-pillar-num num-blue">VISION 03</div>
-            <div class="philosophy-pillar-title">読むだけでなく「その場で試せる」実践環境</div>
-            <p class="philosophy-pillar-desc">
-              記事内の手順プレイヤー、15秒インスペクショントレーナー、TPS計測タイマーをブラウザひとつでシームレスに利用できます。
-            </p>
+            <div class="philosophy-pillar-head">
+              <span class="pillar-cube-dot dot-blue" aria-hidden="true"></span>
+              <span class="philosophy-pillar-title">ブラウザひとつで実践</span>
+            </div>
+            <p class="philosophy-pillar-desc">手順再生・タイマー・演習をこの場で。</p>
           </div>
-        </div>
-        <div class="home-scroll-cue">
-          <a href="#sec-portal" class="home-scroll-btn">スクロールして学習メニューを見る ↓</a>
         </div>
       </section>
 
@@ -127,12 +144,12 @@
       <section id="sec-portal" class="chapter-section home-pop-reveal" style="padding-top:26px;">
         <div class="chapter-header">
           <div class="chapter-title-block">
-            <h2>学習メニュー（目的に合わせてステップを選ぶ）</h2>
+            <h2>学習メニュー</h2>
           </div>
         </div>
 
-        <p>
-          まずは<strong>「初心者向け7ステップを学ぶ」</strong>から始めて、自力で6面を揃える楽しさを体験しましょう。すでに揃えられる方は、別解法やCFOP手順表・用語辞典へ進むことができます。
+        <p style="margin-bottom:18px;color:var(--text-secondary);">
+          まずは「初心者向け解き方を学ぶ（7ステップ）」から。すでに揃えられる方は別解法・手順表・用語へ進めます。
         </p>
 
         <!-- Primary Branching Cards starting with Beginner 7 Steps -->
@@ -256,30 +273,6 @@
               <span class="portal-cta-arrow">用語辞典を開く →</span>
             </div>
           </a>
-        </div>
-
-        <!-- Compact 3D Virtual Cube Preview Box inside Top Page -->
-        <div class="home-pop-reveal" data-reveal-delay="120" style="margin-top:22px;background:#f7fbff;border:1px solid #c5ddf0;border-radius:8px;padding:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
-          <div class="hero-cube-stage" style="padding:14px;min-width:240px;">
-            <div id="hero-cube-viewport" class="cube-viewport" style="width:185px;height:185px;" title="ドラッグで角度を変えられます"></div>
-            <div id="hero-alg-status" style="font-family:var(--font-mono);font-size:0.76rem;color:#69f0ae;text-align:center;">
-              ドラッグで自由に角度を変えられます
-            </div>
-          </div>
-          <div style="flex:1;min-width:260px;">
-            <h3 style="font-size:1.08rem;color:var(--mt-primary-dark);margin-bottom:8px;">3Dバーチャルキューブ（回転の途中経過アニメーション実演）</h3>
-            <p style="font-size:0.9rem;margin-bottom:12px;">
-              ボタンを押すと、一瞬で色が切り替わるのではなく、実際のキューブと同じように<strong>各面（レイヤー）が90度・180度回転する途中経過</strong>を3Dアニメーションで実演します。
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button class="btn btn-sm" data-hero-alg="R U R' U'" data-hero-label="セクシームーブ">セクシームーブ (R U R' U')</button>
-              <button class="btn btn-sm" data-hero-alg="R U R' U R U2' R'" data-hero-label="スーン (Sune)">スーン (R U R' U R U2' R')</button>
-              <button class="btn btn-sm" data-hero-alg="R U R' U' R' F R2 U' R' U' R U R' F'" data-hero-label="T-Perm (PLL)">T-Perm</button>
-              <button class="btn btn-sm" data-hero-alg="M2 U M2 U2 M2 U M2" data-hero-label="H-Perm">H-Perm</button>
-              <button class="btn btn-sm" data-hero-alg="M2 E2 S2" data-hero-label="市松模様">市松模様</button>
-              <button class="btn btn-sm btn-primary" data-hero-alg="RESET" data-hero-label="リセット">リセット</button>
-            </div>
-          </div>
         </div>
       </section>
 
