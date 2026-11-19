@@ -700,10 +700,9 @@ code, .alg-code, .code-tag {
   font-weight: 800;
   color: #1f2937;
   background-color: var(--mt-primary-bg);
-  border-left: 5px solid var(--mt-primary);
-  border-bottom: 1px solid #d5e6f5;
+  border: 1px solid #d5e6f5;
   padding: 10px 16px;
-  border-radius: 0 4px 4px 0;
+  border-radius: 6px;
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -715,8 +714,8 @@ code, .alg-code, .code-tag {
   font-size: 1.06rem;
   font-weight: 800;
   color: #222222;
-  border-left: 3px solid var(--mt-primary);
-  padding-left: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #dbe7f3;
   margin: 20px 0 12px;
 }
 
@@ -746,7 +745,6 @@ code, .alg-code, .code-tag {
 .portal-page-card {
   background-color: #ffffff;
   border: 1px solid #cfe2f3;
-  border-top: 4px solid var(--mt-primary);
   border-radius: 10px;
   padding: 20px;
   text-decoration: none;
@@ -909,7 +907,6 @@ code, .alg-code, .code-tag {
 .info-card {
   background-color: #ffffff;
   border: 1px solid #d5e3f0;
-  border-top: 3px solid var(--mt-primary);
   border-radius: var(--radius-sm);
   padding: 18px 20px;
 }
@@ -936,7 +933,6 @@ code, .alg-code, .code-tag {
 .notation-card {
   background-color: #ffffff;
   border: 1px solid #cfe2f3;
-  border-top: 4px solid var(--mt-primary);
   border-radius: 10px;
   padding: 18px;
   display: flex;
@@ -1086,7 +1082,6 @@ code, .alg-code, .code-tag {
   padding: 16px 20px;
   margin: 18px 0;
   border: 1px solid #b8d8f0;
-  border-left: 4px solid var(--mt-primary);
   background-color: var(--mt-primary-bg);
   font-size: 0.94rem;
   line-height: 1.85;
@@ -1103,7 +1098,6 @@ code, .alg-code, .code-tag {
 .callout-important {
   background-color: #fffdf2;
   border-color: #f0dc99;
-  border-left-color: #d99b00;
 }
 .callout-important .callout-title {
   color: #8a5a00;
@@ -1112,7 +1106,6 @@ code, .alg-code, .code-tag {
 .callout-tip {
   background-color: var(--mt-teal-bg);
   border-color: #b7e3d8;
-  border-left-color: var(--mt-teal);
 }
 .callout-tip .callout-title {
   color: #146351;
@@ -1121,13 +1114,11 @@ code, .alg-code, .code-tag {
 .callout-note {
   background-color: var(--mt-primary-bg);
   border-color: #b8d8f0;
-  border-left-color: var(--mt-primary);
 }
 
 .callout-warning {
   background-color: #fdf4f3;
   border-color: #f1c4be;
-  border-left-color: var(--accent-red);
 }
 .callout-warning .callout-title {
   color: #a32618;
@@ -1148,7 +1139,6 @@ code, .alg-code, .code-tag {
   background-color: var(--mt-primary-bg);
   padding: 13px 20px;
   border-bottom: 1px solid #c9ddef;
-  border-left: 5px solid var(--mt-primary);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2085,7 +2075,7 @@ code, .alg-code, .code-tag {
 
 .slide-modal-card {
   background-color: #ffffff;
-  border-top: 4px solid var(--mt-primary);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   max-width: 680px;
   width: 100%;
