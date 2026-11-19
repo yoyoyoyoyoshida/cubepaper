@@ -442,9 +442,9 @@ document.addEventListener("DOMContentLoaded", () =>{
 });
 
 /* --------------------------------------------------------------------------
-   0. Cross-Page 3D Simulator Launcher & URL Query Router
+   0. Cross-Page & Inline 3D Simulator Launcher & URL Query Router
    -------------------------------------------------------------------------- */
-window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") =>{
+window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") => {
   if (typeof window.__internalLoadSimulator === "function") {
     const simViewport = document.getElementById("sim-cube-viewport");
     if (simViewport) {
@@ -453,17 +453,135 @@ window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") =>{
     const tab1 = document.querySelector("[data-app-target='app-panel-simulator']");
     if (tab1) tab1.click();
     window.__internalLoadSimulator(algStr, setupStr);
-    setTimeout(() =>{
+    setTimeout(() => {
       document.getElementById("sim-btn-play")?.click();
-    }, 350);
+    }, 300);
   } else {
-    // Navigate to dedicated apps.html with query parameters
-    const params = new URLSearchParams();
-    params.set("app", "simulator");
-    params.set("alg", algStr);
-    if (setupStr) params.set("setup", setupStr);
-    window.location.href = `apps.html?${params.toString()}`;
+    // Open an instant floating 3D Cube Simulator Modal right on the current page
+    window.openFloating3DSimulatorModal(algStr, setupStr);
   }
+};
+
+window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
+  let modal = document.getElementById("floating-3d-sim-modal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "floating-3d-sim-modal";
+    modal.className = "slide-modal-backdrop";
+    modal.innerHTML = `
+      <div class="slide-modal-card" style="max-width:560px;" role="dialog" aria-modal="true">
+        <div class="slide-modal-header">
+          <strong style="font-size:1.05rem;">3Dバーチャルキューブ手順再生</strong>
+          <div style="display:flex;gap:8px;">
+            <a id="floating-3d-open-full" href="apps.html" class="btn btn-sm">専用アプリ画面で開く</a>
+            <button class="btn btn-sm" id="floating-3d-close">閉じる</button>
+          </div>
+        </div>
+        <div class="slide-modal-body" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="background:#1d2833;border-radius:8px;padding:14px;width:100%;display:flex;flex-direction:column;align-items:center;">
+            <div id="floating-3d-viewport" class="cube-viewport" style="width:210px;height:210px;"></div>
+            <span style="font-size:0.75rem;color:#b0bec5;">マウスドラッグやスワイプで360度自由な角度から確認できます</span>
+          </div>
+          <div style="width:100%;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+              <code id="floating-3d-alg-label" style="font-size:0.9rem;"></code>
+              <div style="display:flex;gap:5px;">
+                <button class="alg-btn" id="floating-3d-prev">│◀</button>
+                <button class="alg-btn play-btn" id="floating-3d-play">▶ 再生</button>
+                <button class="alg-btn" id="floating-3d-next">▶│</button>
+                <button class="alg-btn" id="floating-3d-reset">↺</button>
+              </div>
+            </div>
+            <div id="floating-3d-pills" class="alg-step-pills"></div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById("floating-3d-close").addEventListener("click", () => {
+      if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+      modal.classList.remove("open");
+    });
+    modal.addEventListener("click", e => {
+      if (e.target === modal) {
+        if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+        modal.classList.remove("open");
+      }
+    });
+  }
+
+  if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+  modal.classList.add("open");
+
+  const viewport = document.getElementById("floating-3d-viewport");
+  const cube = new RubiksCubeState("yellowTop");
+  const renderer = new Cube3DRenderer(viewport, cube);
+  const tokens = RubiksCubeState.parseAlg(algStr);
+  const effectiveSetup = setupStr !== undefined ? setupStr : RubiksCubeState.invertAlg(algStr);
+  let curStep = 0;
+
+  document.getElementById("floating-3d-alg-label").textContent = algStr;
+  const fullLink = document.getElementById("floating-3d-open-full");
+  if (fullLink) {
+    const p = new URLSearchParams({ app: "simulator", alg: algStr, setup: effectiveSetup });
+    fullLink.href = `apps.html?${p.toString()}`;
+  }
+
+  const syncStep = (s) => {
+    curStep = Math.max(0, Math.min(tokens.length, s));
+    cube.reset("yellowTop");
+    if (effectiveSetup) cube.applyAlg(effectiveSetup);
+    for (let i = 0; i < curStep; i++) cube.applyMoveToken(tokens[i]);
+    renderer.render();
+    renderPills();
+  };
+
+  const pillsEl = document.getElementById("floating-3d-pills");
+  const renderPills = () => {
+    pillsEl.innerHTML = "";
+    const sp = document.createElement("span");
+    sp.className = `alg-move-pill ${curStep === 0 ? "active" : "done"}`;
+    sp.textContent = "START";
+    sp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0); };
+    pillsEl.appendChild(sp);
+
+    tokens.forEach((t, i) => {
+      const p = document.createElement("span");
+      const n = i + 1;
+      p.className = `alg-move-pill ${curStep === n ? "active" : curStep > n ? "done" : ""}`;
+      p.textContent = `${n}: ${t}`;
+      p.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(n); };
+      pillsEl.appendChild(p);
+    });
+
+    const gp = document.createElement("span");
+    gp.className = `alg-move-pill ${curStep === tokens.length ? "active" : ""}`;
+    gp.textContent = "GOAL";
+    gp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(tokens.length); };
+    pillsEl.appendChild(gp);
+  };
+
+  const startAuto = () => {
+    if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+    if (curStep >= tokens.length) syncStep(0);
+    window.__floatingSimTimer = setInterval(() => {
+      if (curStep >= tokens.length) {
+        clearInterval(window.__floatingSimTimer);
+        window.__floatingSimTimer = null;
+        return;
+      }
+      syncStep(curStep + 1);
+    }, 360);
+  };
+
+  document.getElementById("floating-3d-prev").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep - 1); };
+  document.getElementById("floating-3d-next").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep + 1); };
+  document.getElementById("floating-3d-reset").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0); };
+  document.getElementById("floating-3d-play").onclick = startAuto;
+
+  syncStep(0);
+  setTimeout(startAuto, 250);
 };
 
 function handleQueryRouting() {
@@ -487,7 +605,7 @@ function handleQueryRouting() {
 
   if (algParam && typeof window.__internalLoadSimulator === "function") {
     window.__internalLoadSimulator(algParam, setupParam);
-    setTimeout(() =>{
+    setTimeout(() => {
       document.getElementById("sim-btn-play")?.click();
     }, 450);
   }
@@ -511,8 +629,8 @@ function initHeroCube() {
   const renderer = new Cube3DRenderer(viewport, cube);
   const statusEl = document.getElementById("hero-alg-status");
 
-  document.querySelectorAll("[data-hero-alg]").forEach(btn =>{
-    btn.addEventListener("click", () =>{
+  document.querySelectorAll("[data-hero-alg]").forEach(btn => {
+    btn.addEventListener("click", () => {
       const alg = btn.getAttribute("data-hero-alg");
       const label = btn.getAttribute("data-hero-label") || alg;
       if (alg === "RESET") {
@@ -524,7 +642,7 @@ function initHeroCube() {
       const tokens = RubiksCubeState.parseAlg(alg);
       let idx = 0;
       if (statusEl) statusEl.textContent = `実行中: ${label} (${alg})`;
-      const timer = setInterval(() =>{
+      const timer = setInterval(() => {
         if (idx >= tokens.length) {
           clearInterval(timer);
           return;
@@ -538,44 +656,76 @@ function initHeroCube() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Inline Algorithm Step-by-Step Players (│◀ ▶ ▶│ ↺)
+   2. Inline Algorithm Step-by-Step Players with Embedded Mini 3D Cube
    -------------------------------------------------------------------------- */
 function initInlineStepPlayers() {
-  document.querySelectorAll(".inline-alg-player").forEach(playerEl =>{
+  document.querySelectorAll(".inline-alg-player").forEach(playerEl => {
     const algStr = playerEl.getAttribute("data-alg") || "U R U' R'";
     const setupStr = playerEl.getAttribute("data-setup") || RubiksCubeState.invertAlg(algStr);
     const tokens = RubiksCubeState.parseAlg(algStr);
     let currentStep = 0;
     let playInterval = null;
 
+    // Create an embedded mini 3D cube right inside each inline player so it ALWAYS animates in-place
+    const inlineCube = new RubiksCubeState("yellowTop");
+    let inlineRenderer = null;
+    if (!playerEl.querySelector(".inline-mini-3d-wrap")) {
+      const flexRow = document.createElement("div");
+      flexRow.className = "inline-player-flex";
+      const cubeStage = document.createElement("div");
+      cubeStage.className = "inline-mini-3d-wrap";
+      const vp = document.createElement("div");
+      vp.className = "cube-viewport inline-mini-viewport";
+      cubeStage.appendChild(vp);
+
+      const controlsCol = document.createElement("div");
+      controlsCol.className = "inline-controls-col";
+      while (playerEl.firstChild) {
+        controlsCol.appendChild(playerEl.firstChild);
+      }
+      flexRow.appendChild(cubeStage);
+      flexRow.appendChild(controlsCol);
+      playerEl.appendChild(flexRow);
+      inlineRenderer = new Cube3DRenderer(vp, inlineCube);
+    }
+
+    const syncInlineCube = (stepIdx) => {
+      inlineCube.reset("yellowTop");
+      if (setupStr) inlineCube.applyAlg(setupStr);
+      for (let i = 0; i < stepIdx; i++) {
+        inlineCube.applyMoveToken(tokens[i]);
+      }
+      if (inlineRenderer) inlineRenderer.render();
+    };
+
     const pillsContainer = playerEl.querySelector(".alg-step-pills");
     const statusText = playerEl.querySelector(".alg-step-counter");
 
-    const renderPills = () =>{
+    const renderPills = () => {
       if (!pillsContainer) return;
       pillsContainer.innerHTML = "";
       const startPill = document.createElement("span");
       startPill.className = `alg-move-pill ${currentStep === 0 ? "active" : "done"}`;
       startPill.textContent = "START";
-      startPill.addEventListener("click", () =>jumpToStep(0));
+      startPill.addEventListener("click", () => jumpToStep(0));
       pillsContainer.appendChild(startPill);
 
-      tokens.forEach((tok, i) =>{
+      tokens.forEach((tok, i) => {
         const pill = document.createElement("span");
         const stepNum = i + 1;
         let cls = "alg-move-pill";
         if (currentStep === stepNum) cls += " active";
-        else if (currentStep >stepNum) cls += " done";
+        else if (currentStep > stepNum) cls += " done";
         pill.className = cls;
         pill.textContent = `${stepNum}: ${tok}`;
-        pill.addEventListener("click", () =>jumpToStep(stepNum));
+        pill.addEventListener("click", () => jumpToStep(stepNum));
         pillsContainer.appendChild(pill);
       });
 
       const goalPill = document.createElement("span");
       goalPill.className = `alg-move-pill ${currentStep === tokens.length ? "active" : ""}`;
       goalPill.textContent = "GOAL";
-      goalPill.addEventListener("click", () =>jumpToStep(tokens.length));
+      goalPill.addEventListener("click", () => jumpToStep(tokens.length));
       pillsContainer.appendChild(goalPill);
 
       if (statusText) {
@@ -583,16 +733,17 @@ function initInlineStepPlayers() {
       }
     };
 
-    const jumpToStep = (targetStep) =>{
+    const jumpToStep = (targetStep) => {
       stopAutoPlay();
       currentStep = Math.max(0, Math.min(tokens.length, targetStep));
+      syncInlineCube(currentStep);
       renderPills();
       if (typeof window.__internalSyncSimStep === "function") {
         window.__internalSyncSimStep(algStr, setupStr, currentStep);
       }
     };
 
-    const stopAutoPlay = () =>{
+    const stopAutoPlay = () => {
       if (playInterval) {
         clearInterval(playInterval);
         playInterval = null;
@@ -605,39 +756,42 @@ function initInlineStepPlayers() {
     const btnReset = playerEl.querySelector("[data-act='reset']");
     const btnLoadSim = playerEl.querySelector("[data-act='load-sim']");
 
-    if (btnPrev) btnPrev.addEventListener("click", () =>jumpToStep(currentStep - 1));
-    if (btnNext) btnNext.addEventListener("click", () =>jumpToStep(currentStep + 1));
-    if (btnReset) btnReset.addEventListener("click", () =>jumpToStep(0));
-    if (btnPlay) {
-      btnPlay.addEventListener("click", () =>{
-        if (playInterval) {
+    const startInlineAutoPlay = () => {
+      if (playInterval) {
+        stopAutoPlay();
+        return;
+      }
+      if (currentStep >= tokens.length) currentStep = 0;
+      syncInlineCube(currentStep);
+      renderPills();
+      if (typeof window.__internalSyncSimStep === "function") {
+        window.__internalSyncSimStep(algStr, setupStr, currentStep);
+      }
+      playInterval = setInterval(() => {
+        if (currentStep >= tokens.length) {
           stopAutoPlay();
           return;
         }
-        if (currentStep >= tokens.length) currentStep = 0;
+        currentStep++;
+        syncInlineCube(currentStep);
         renderPills();
         if (typeof window.__internalSyncSimStep === "function") {
           window.__internalSyncSimStep(algStr, setupStr, currentStep);
         }
-        playInterval = setInterval(() =>{
-          if (currentStep >= tokens.length) {
-            stopAutoPlay();
-            return;
-          }
-          currentStep++;
-          renderPills();
-          if (typeof window.__internalSyncSimStep === "function") {
-            window.__internalSyncSimStep(algStr, setupStr, currentStep);
-          }
-        }, 420);
-      });
-    }
+      }, 420);
+    };
+
+    if (btnPrev) btnPrev.addEventListener("click", () => jumpToStep(currentStep - 1));
+    if (btnNext) btnNext.addEventListener("click", () => jumpToStep(currentStep + 1));
+    if (btnReset) btnReset.addEventListener("click", () => jumpToStep(0));
+    if (btnPlay) btnPlay.addEventListener("click", startInlineAutoPlay);
     if (btnLoadSim) {
-      btnLoadSim.addEventListener("click", () =>{
-        window.loadAlgorithmIntoMainSimulator(algStr, setupStr);
+      btnLoadSim.addEventListener("click", () => {
+        startInlineAutoPlay();
       });
     }
 
+    syncInlineCube(0);
     renderPills();
   });
 }

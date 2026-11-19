@@ -968,14 +968,55 @@ code, .alg-code, .code-tag {
   color: #ffffff;
 }
 
-/* Inline Algorithm Step Player */
+/* Inline Algorithm Step Player with Embedded Mini 3D Cube */
 .inline-alg-player {
   background-color: #f8fafc;
   color: var(--text-primary);
   border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
-  padding: 13px 15px;
+  padding: 14px;
   margin: 14px 0;
+}
+
+.inline-player-flex {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inline-mini-3d-wrap {
+  background-color: #1d2833;
+  border-radius: 6px;
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.inline-mini-viewport {
+  width: 120px !important;
+  height: 120px !important;
+  transform: scale(0.58);
+  transform-origin: center center;
+}
+
+.inline-controls-col {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .inline-player-flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .inline-mini-3d-wrap {
+    margin: 0 auto;
+  }
 }
 
 .alg-player-top {
