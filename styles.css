@@ -1246,6 +1246,92 @@ code, .alg-code, .code-tag {
   }
 }
 
+.card-grid-2 .inline-player-flex,
+.card-grid-3 .inline-player-flex {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.card-grid-2 .inline-mini-3d-wrap,
+.card-grid-3 .inline-mini-3d-wrap {
+  margin: 0 auto;
+}
+
+/* Beginner Page: Concise Goal Bar & Visual Pattern Cards */
+.beginner-goal-bar {
+  background-color: #f0f7fc;
+  border: 1px solid #c5ddf0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  color: #1e293b;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.beginner-pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.beginner-pattern-card {
+  background-color: #ffffff;
+  border: 1px solid #d5e3f0;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.beginner-svg-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 132px;
+}
+
+.beginner-svg-caption {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.beginner-pattern-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0a2540;
+  margin: 0;
+}
+
+.beginner-pattern-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+.beginner-alg-chip {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--mt-primary-dark);
+  background-color: #eef6fc;
+  border: 1px solid #c5ddf0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
 .alg-player-top {
   display: flex;
   align-items: center;

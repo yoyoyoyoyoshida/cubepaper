@@ -149,45 +149,58 @@
         <div class="step-card" id="step-1">
           <div class="step-card-header">
             <div class="step-badge">STEP 1 / 7</div>
-            <div class="step-title">下の面（D面＝白）にクロス（十字）を揃える</div>
+            <div class="step-title">下の面（白）にクロスを作る</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step1">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step1">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-1">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>黄色センターを真上（U面）、白センターを真下（D面）に持ちます。下の白いセンターの周りに<strong>「白を含んだ4つのエッジパーツ」</strong>を集めて白い十字（クロス）を作り、さらに<strong>十字の側面4色（青・赤・緑・オレンジ）がその面のセンターパーツの色とピタッと一致している状態</strong>を作ります。
-            </p>
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong>黄色センターを真上、白センターを真下に持ち、下の面に<strong>白い十字</strong>＋<strong>側面の色がセンターと一致</strong>した状態を作ります（角の色はまだ無視）。
+            </div>
 
-            <div class="card-grid-2">
-              <div class="info-card">
-                <div class="info-card-title">初心者におすすめ：「デイジー（ヒナギク）法」</div>
-                <ol style="padding-left:18px;font-size:0.9rem;color:var(--text-secondary);">
-                  <li>まず<strong>上の黄色センターの周り（U面）</strong>に、白いエッジパーツを4つ集めます（真ん中が黄色で周りが白い花びら＝デイジーの形）。</li>
-                  <li>上の段（U面）を回して、花びらの<strong>横の色（例：青）と正面のセンターの色（青）を一致</strong>させます。</li>
-                  <li>色が合ったら、その正面を<strong>180度（<code>F2</code>）回して真下（D面）へ落とします</strong>。これを4色分繰り返すだけで、側面の色まで完璧に合った白クロスが完成します！</li>
-                </ol>
+            <div class="beginner-pattern-grid">
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step1-daisy"></div>
+                  <div class="beginner-svg-caption">注目：白エッジ4個と横のセンター色</div>
+                </div>
+                <h4 class="beginner-pattern-title">① デイジー（花びら）を作る</h4>
+                <p class="beginner-pattern-desc">上の黄色センターの周りに白エッジを4つ集めます。次に横の色とセンターを合わせ、その面を180°（F2）回して下に落とします。</p>
               </div>
-              <div class="info-card">
-                <div class="info-card-title">よくある詰まりパターン：白が横を向いて反転しているとき</div>
-                <p style="font-size:0.9rem;">
-                  下の面に白エッジが入ったものの、<strong>白が真下ではなく正面（横）を向いてしまっている</strong>場合は、以下の4手で他のクロスを壊さずに正しい向きで入れ直せます。
-                </p>
-                <div class="inline-alg-player" data-alg="F' U' R' F2" data-setup="F2 R U F">
-                  <div class="alg-player-top">
-                    <span class="alg-title-tag">反転エッジの修正手順（F' U' R' F2）</span>
-                    <div class="alg-transport-btns">
-                      <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
-                      <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
-                      <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
-                      <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
-                      <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
-                    </div>
-                  </div>
-                  <div class="alg-step-pills"></div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step1-cross"></div>
+                  <div class="beginner-svg-caption">完成形：底面クロス＋側面色一致</div>
+                </div>
+                <h4 class="beginner-pattern-title">② 4本落として白クロス完成</h4>
+                <p class="beginner-pattern-desc">青・赤・緑・オレンジの4本すべてを下に落とせば完了。灰色のコーナーパーツはまだ気にしません。</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step1-flip"></div>
+                  <div class="beginner-svg-caption">注目：反転した手前下の白エッジ</div>
+                </div>
+                <h4 class="beginner-pattern-title">③ 白が正面を向いて反転している</h4>
+                <p class="beginner-pattern-desc">横を向いて入ってしまったときは、下の4手で他のクロスを壊さずに直せます。</p>
+                <div class="beginner-alg-chip">F' U' R' F2</div>
+              </div>
+            </div>
+
+            <div class="inline-alg-player" data-alg="F' U' R' F2" data-setup="F2 R U F">
+              <div class="alg-player-top">
+                <span class="alg-title-tag">反転エッジ修正：F' U' R' F2</span>
+                <div class="alg-transport-btns">
+                  <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
+                  <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
+                  <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
+                  <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
                 </div>
               </div>
+              <div class="alg-step-pills"></div>
             </div>
           </div>
         </div>
@@ -200,22 +213,24 @@
             <div class="step-badge">STEP 2 / 7</div>
             <div class="step-title">下の面（1段目）の4つの白コーナーを揃える</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step2">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step2">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-2">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>白クロスを下のまま、1段目の四隅（コーナーパーツ4個）を正しい位置に入れます。単に下面を真っ白にするだけでなく、<strong>1段目の側面の色もT字型にすべて揃った状態（完全な1面＋1段目完成）</strong>にします。
-            </p>
-            <p>
-              <strong>【基本手順】</strong>上の段（U層）から「白」を含むコーナーパーツ（例：<strong>白・青・赤</strong>）を探し、U面を回して<strong>これから入れたい目的地の真上（青センターと赤センターに挟まれた右手前・UFRの位置）</strong>にセットします。白ステッカーが向いている方向（3パターン）に合わせて以下のトリガーを回します。
-            </p>
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong>上段から「白」を含む角パーツを探し、入れたい場所の<strong>真上（右手前）</strong>に置いて、白シールの向き（3パターン）に合わせて入れます。
+            </div>
 
-            <div class="card-grid-3">
-              <div class="info-card">
-                <div class="info-card-title">① 白が「正面（手前）」を向いている</div>
-                <p style="font-size:0.86rem;">上を左に逃がし、右面を上げて迎えに行き、戻して下ろす基本4手です。</p>
+            <div class="beginner-pattern-grid">
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step2-front"></div>
+                  <div class="beginner-svg-caption">注目：白が「正面」を向いている</div>
+                </div>
+                <h4 class="beginner-pattern-title">① 白が正面</h4>
+                <p class="beginner-pattern-desc">上を左に逃がして、右を上げて入れます。</p>
+                <div class="beginner-alg-chip">U R U' R'</div>
                 <div class="inline-alg-player" data-alg="U R U' R'" data-setup="R U R' U'">
                   <div class="alg-player-top">
                     <span class="alg-title-tag">U R U' R'</span>
@@ -223,16 +238,20 @@
                       <button class="alg-btn" data-act="prev">│◀</button>
                       <button class="alg-btn play-btn" data-act="play">▶</button>
                       <button class="alg-btn" data-act="next">▶│</button>
-                      <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                     </div>
                   </div>
                   <div class="alg-step-pills"></div>
                 </div>
               </div>
 
-              <div class="info-card">
-                <div class="info-card-title">② 白が「右面（横）」を向いている</div>
-                <p style="font-size:0.86rem;">最も簡単な3手（右トリガー：<code>R U R'</code>）で一発で下段に収まります。</p>
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step2-right"></div>
+                  <div class="beginner-svg-caption">注目：白が「右面」を向いている</div>
+                </div>
+                <h4 class="beginner-pattern-title">② 白が右面</h4>
+                <p class="beginner-pattern-desc">右を上げて上を回し、右を下ろす3手。</p>
+                <div class="beginner-alg-chip">R U R'</div>
                 <div class="inline-alg-player" data-alg="R U R'" data-setup="R U' R'">
                   <div class="alg-player-top">
                     <span class="alg-title-tag">R U R'</span>
@@ -240,24 +259,27 @@
                       <button class="alg-btn" data-act="prev">│◀</button>
                       <button class="alg-btn play-btn" data-act="play">▶</button>
                       <button class="alg-btn" data-act="next">▶│</button>
-                      <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                     </div>
                   </div>
                   <div class="alg-step-pills"></div>
                 </div>
               </div>
 
-              <div class="info-card">
-                <div class="info-card-title">③ 白が「真上（U面）」を向いている</div>
-                <p style="font-size:0.86rem;">世界一有名な基本動作<strong>「セクシームーブ（<code>R U R' U'</code>）」を3回</strong>繰り返すとそのまま揃います。</p>
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step2-top"></div>
+                  <div class="beginner-svg-caption">注目：白が「真上」を向いている</div>
+                </div>
+                <h4 class="beginner-pattern-title">③ 白が真上</h4>
+                <p class="beginner-pattern-desc">基本4手（R U R' U'）を3回くり返します。</p>
+                <div class="beginner-alg-chip">(R U R' U') × 3回</div>
                 <div class="inline-alg-player" data-alg="R U R' U' R U R' U' R U R' U'" data-setup="U R U' R' U R U' R' U R U' R'">
                   <div class="alg-player-top">
-                    <span class="alg-title-tag">(R U R' U') × 3回</span>
+                    <span class="alg-title-tag">(R U R' U') × 3</span>
                     <div class="alg-transport-btns">
                       <button class="alg-btn" data-act="prev">│◀</button>
                       <button class="alg-btn play-btn" data-act="play">▶</button>
                       <button class="alg-btn" data-act="next">▶│</button>
-                      <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                     </div>
                   </div>
                   <div class="alg-step-pills"></div>
@@ -275,51 +297,52 @@
             <div class="step-badge">STEP 3 / 7</div>
             <div class="step-title">真ん中の段（2段目）の4つのエッジを揃える</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step3">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step3">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-3">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>下の2段（First Two Layers）をすべて完成させます。<br>
-              <strong>【探し方】</strong>上の面（U面）のセンターは黄色なので、<strong>「黄色を含まないエッジパーツ」</strong>を上段から探します。見つけたらU面を回して、そのエッジの<strong>手前の色と正面センターの色を一致させて「大きな逆T字」</strong>を作ります。そのエッジの上面の色を見て、<strong>「右隣の中段に入れるか」「左隣の中段に入れるか」</strong>を判断します。
-            </p>
-            <div class="callout callout-tip">
-              <span class="callout-title">絶対に忘れない覚え方：「目的地から一度遠ざけて → 迎えに行って → 持ち替えて戻す」</span>
-              右に入れたいときは最初に上を<strong>左（<code>U</code>＝目的地から遠ざける）</strong>へ回し、左に入れたいときは最初に上を<strong>右（<code>U'</code>＝目的地から遠ざける）</strong>へ回します。
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong>上段から「黄色を含まない辺パーツ」を探し、手前の色をセンターと合わせて<strong>逆T字</strong>を作ります。上の色を見て<strong>右へ入れるか左へ入れるか</strong>を選びます。
             </div>
 
             <div class="card-grid-2">
-              <div class="info-card">
-                <div class="info-card-title">パターンA：手前上から「右の中段スロット」へ入れる</div>
-                <p style="font-size:0.86rem;">前半4手で右の白コーナーを迎えに出し、後半4手で正面側から一緒に戻します。</p>
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step3-right"></div>
+                  <div class="beginner-svg-caption">注目：手前の色が一致→右の中段へ</div>
+                </div>
+                <h4 class="beginner-pattern-title">パターンA：右の中段へ入れる</h4>
+                <p class="beginner-pattern-desc">最初に上を<strong>左（U）＝目的地と反対</strong>へ逃がします。</p>
                 <div class="inline-alg-player" data-alg="U R U' R' U' F' U F" data-setup="F' U' F U R U R' U'">
                   <div class="alg-player-top">
-                    <span class="alg-title-tag">右入れ: (U R U' R') (U' F' U F)</span>
+                    <span class="alg-title-tag">右: (U R U' R') (U' F' U F)</span>
                     <div class="alg-transport-btns">
                       <button class="alg-btn" data-act="prev">│◀</button>
                       <button class="alg-btn play-btn" data-act="play">▶</button>
                       <button class="alg-btn" data-act="next">▶│</button>
                       <button class="alg-btn" data-act="reset">↺</button>
-                      <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                     </div>
                   </div>
                   <div class="alg-step-pills"></div>
                 </div>
               </div>
 
-              <div class="info-card">
-                <div class="info-card-title">パターンB：手前上から「左の中段スロット」へ入れる</div>
-                <p style="font-size:0.86rem;">パターンAと完全に左右対称の動きです。</p>
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step3-left"></div>
+                  <div class="beginner-svg-caption">注目：手前の色が一致→左の中段へ</div>
+                </div>
+                <h4 class="beginner-pattern-title">パターンB：左の中段へ入れる</h4>
+                <p class="beginner-pattern-desc">最初に上を<strong>右（U'）＝目的地と反対</strong>へ逃がします。</p>
                 <div class="inline-alg-player" data-alg="U' L' U L U F U' F'" data-setup="F U F' U' L' U' L U">
                   <div class="alg-player-top">
-                    <span class="alg-title-tag">左入れ: (U' L' U L) (U F U' F')</span>
+                    <span class="alg-title-tag">左: (U' L' U L) (U F U' F')</span>
                     <div class="alg-transport-btns">
                       <button class="alg-btn" data-act="prev">│◀</button>
                       <button class="alg-btn play-btn" data-act="play">▶</button>
                       <button class="alg-btn" data-act="next">▶│</button>
                       <button class="alg-btn" data-act="reset">↺</button>
-                      <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                     </div>
                   </div>
                   <div class="alg-step-pills"></div>
@@ -335,59 +358,66 @@
         <div class="step-card" id="step-4">
           <div class="step-card-header">
             <div class="step-badge">STEP 4 / 7</div>
-            <div class="step-title">上の面（U面＝黄色）にクロス（十字）を作る</div>
+            <div class="step-title">上の面（黄色）にクロスを作る</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step4">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step4">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-4">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>下2段が完成したら、いよいよ最上段（U層）です。まずは上面のコーナー（四隅）の黄色は無視して、<strong>中心と4つのエッジが黄色を向いた「黄色クロス」</strong>を作ります。<br>
-              上面の黄色エッジの状態は、必ず<strong>①ドット（点・0個） → ②L字（時計の9時と12時） → ③横棒（一文字・9時と3時） → ④黄色クロス完成</strong>の4段階のどれかになっています。<strong>覚える手順はたった1つ（6手）だけ</strong>です！
-            </p>
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong>四隅（灰色）は無視して、上の面に<strong>黄色の十字</strong>だけを作ります。使う手順は<strong><code>F (R U R' U') F'</code> の1つだけ</strong>です。
+            </div>
+
+            <div class="beginner-pattern-grid">
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step4-dot"></div>
+                  <div class="beginner-svg-caption">① ドット（点）</div>
+                </div>
+                <h4 class="beginner-pattern-title">① 点だけ黄色</h4>
+                <p class="beginner-pattern-desc">どの向きからでもOK。1回やると「② L字」になります。</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step4-l"></div>
+                  <div class="beginner-svg-caption">② L字（左と奥に置く）</div>
+                </div>
+                <h4 class="beginner-pattern-title">② L字（9時と12時）</h4>
+                <p class="beginner-pattern-desc">左と奥に向けて1回やると「③ 横棒」になります。</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step4-line"></div>
+                  <div class="beginner-svg-caption">③ 横棒（横一文字に置く）</div>
+                </div>
+                <h4 class="beginner-pattern-title">③ 横棒（9時と3時）</h4>
+                <p class="beginner-pattern-desc">横向きに構えて1回やると<strong>黄色クロス完成</strong>！</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step4-cross"></div>
+                  <div class="beginner-svg-caption">④ 黄色クロス完成</div>
+                </div>
+                <h4 class="beginner-pattern-title">④ ゴール</h4>
+                <p class="beginner-pattern-desc">十字が揃ったらSTEP 5へ進みます。</p>
+              </div>
+            </div>
 
             <div class="inline-alg-player" data-alg="F R U R' U' F'" data-setup="F U R U' R' F'">
               <div class="alg-player-top">
-                <span class="alg-title-tag">黄色クロス作成手順：F (R U R' U') F'</span>
+                <span class="alg-title-tag">共通手順：F (R U R' U') F'</span>
                 <div class="alg-transport-btns">
                   <button class="alg-btn" data-act="prev">│◀</button>
                   <button class="alg-btn play-btn" data-act="play">▶</button>
                   <button class="alg-btn" data-act="next">▶│</button>
                   <button class="alg-btn" data-act="reset">↺</button>
-                  <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                 </div>
               </div>
               <div class="alg-step-pills"></div>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>現在のU面（黄色エッジ）の形</th>
-                    <th>キューブを構える向き（U面の向き）</th>
-                    <th>どう変化するか</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>① 横棒（一文字）</strong></td>
-                    <td>黄色い線を<strong>「横向き（左右・9時〜3時）」</strong>に置いて構える（※縦に置かないこと）</td>
-                    <td><code>F (R U R' U') F'</code>を<strong>1回</strong>で<strong>黄色クロス完成！</strong></td>
-                  </tr>
-                  <tr>
-                    <td><strong>② L字（小文字のr・カギ型）</strong></td>
-                    <td>黄色エッジ2つを<strong>「左と奥（時計の9時と12時）」</strong>に置いて構える</td>
-                    <td><code>F (R U R' U') F'</code>を1回やると「横棒」になり、もう1回で<strong>黄色クロス完成！</strong>（2層回しの <code>f (R U R' U') f'</code>なら1発完成）</td>
-                  </tr>
-                  <tr>
-                    <td><strong>③ ドット（点・中心のみ黄色）</strong></td>
-                    <td>どの向きで構えてもOK</td>
-                    <td>1回やると「L字」になるので、9時と12時に構え直してあと2回回せば完成！</td>
-                  </tr>
-                </tbody>
-              </table>
             </div>
           </div>
         </div>
@@ -398,51 +428,57 @@
         <div class="step-card" id="step-5">
           <div class="step-card-header">
             <div class="step-badge">STEP 5 / 7</div>
-            <div class="step-title">上の面（U面）のコーナーの向きを揃えて全面を黄色にする</div>
+            <div class="step-title">上の面をすべて黄色にする</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step5">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step5">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-5">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>黄色クロスができた状態から、残る4つのコーナーの向き（CO）を揃えて<strong>上面9マスすべてを真っ黄色</strong>にします。<br>
-              本来は7種類のパターン（2-Look OLL）がありますが、初心者のうちはスピードキューブ界で最も愛される7手手順<strong>「スーン（Sune）：<code>R U R' U R U2' R'</code>」たった1つだけ</strong>で、構える向きを工夫してすべての形を突破できます！
-            </p>
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong><strong>スーン（<code>R U R' U R U2' R'</code>）</strong>の1手順だけで上面9マスを真っ黄色にします。<strong>赤丸の位置に黄色を置いて</strong>回すのがコツです。
+            </div>
+
+            <div class="beginner-pattern-grid">
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step5-fish"></div>
+                  <div class="beginner-svg-caption">注目：揃った角を「左手前」に</div>
+                </div>
+                <h4 class="beginner-pattern-title">① 魚の形（黄色角が1個）</h4>
+                <p class="beginner-pattern-desc">揃った1個を<strong>左手前</strong>に置いてスーン！1〜2回で全面黄色になります。</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step5-cross"></div>
+                  <div class="beginner-svg-caption">注目：左手前の「左横」に黄色</div>
+                </div>
+                <h4 class="beginner-pattern-title">② 十字の形（黄色角が0個）</h4>
+                <p class="beginner-pattern-desc">左手前の<strong>左側面</strong>に黄色が来る向きでスーン！必ず「①魚」になります。</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step5-two"></div>
+                  <div class="beginner-svg-caption">注目：左手前の「正面」に黄色</div>
+                </div>
+                <h4 class="beginner-pattern-title">③ 角が2個揃っている</h4>
+                <p class="beginner-pattern-desc">左手前の<strong>正面側</strong>に黄色が来る向きでスーンを回します。</p>
+              </div>
+            </div>
 
             <div class="inline-alg-player" data-alg="R U R' U R U2' R'" data-setup="R U2 R' U' R U' R'">
               <div class="alg-player-top">
-                <span class="alg-title-tag">万能7手手順「スーン (Sune)」：R U R' U R U2' R'</span>
+                <span class="alg-title-tag">万能手順「スーン」：R U R' U R U2' R'</span>
                 <div class="alg-transport-btns">
                   <button class="alg-btn" data-act="prev">│◀</button>
                   <button class="alg-btn play-btn" data-act="play">▶</button>
                   <button class="alg-btn" data-act="next">▶│</button>
                   <button class="alg-btn" data-act="reset">↺</button>
-                  <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                 </div>
               </div>
               <div class="alg-step-pills"></div>
-            </div>
-
-            <div class="card-grid-3">
-              <div class="info-card">
-                <div class="info-card-title">① 黄色コーナーが「1個だけ」揃っている（魚の形）</div>
-                <p style="font-size:0.88rem;">
-                  すでに黄色が上を向いている<strong>1個のコーナーを「左手前（UFL）」</strong>に置いてからスーンを1回（またはもう一度左手前に置いて計2回）回すと全面が黄色になります！
-                </p>
-              </div>
-              <div class="info-card">
-                <div class="info-card-title">② 黄色コーナーが「0個」（きれいな十字の形）</div>
-                <p style="font-size:0.88rem;">
-                  <strong>左手前（UFL）のコーナーの「左側面（L面側）」に黄色シールが来る</strong>ようにU面を回して構え、スーンを回すと必ず「①魚の形」に変身します！
-                </p>
-              </div>
-              <div class="info-card">
-                <div class="info-card-title">③ 黄色コーナーが「2個」揃っている（リボン・戦車）</div>
-                <p style="font-size:0.88rem;">
-                  <strong>左手前（UFL）のコーナーの「正面（F面側）」に黄色シールが来る</strong>ように構えてスーンを回すと、「①魚の形」または「②十字」を経て必ず揃います！
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -453,38 +489,49 @@
         <div class="step-card" id="step-6">
           <div class="step-card-header">
             <div class="step-badge">STEP 6 / 7</div>
-            <div class="step-title">上段4つのコーナーパーツの位置を揃える（ヘッドライト作り）</div>
+            <div class="step-title">上段4つのコーナーの位置を揃える</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step6">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step6">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-6">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>上面がすべて黄色になったら、次は最上段の<strong>四隅（コーナーパーツ4個）の場所</strong>を正しく揃えます。<br>
-              <strong>【見分け方】</strong>上段の側面（4面）をぐるっと観察し、<strong>「左右の角の色が同じ色になっている面（通称：ヘッドライト）」</strong>があるか探してください。
-            </p>
-            <ul style="padding-left:20px;margin-bottom:14px;color:var(--text-secondary);">
-              <li><strong>ヘッドライトが1面だけある場合：</strong>そのヘッドライトを<strong>「奥（B面）」</strong>に向けて持ち、下の手順を1回回すと4面すべての角が揃います！</li>
-              <li><strong>ヘッドライトがどこにもない（対角交換）場合：</strong>どの向きで持っても良いので下の手順を1回回すと、必ずどこかにヘッドライトが出現します。出現したヘッドライトを奥（B面）に置いてもう1回回せば完了です。</li>
-            </ul>
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong>上段側面の<strong>真ん中（灰色）は無視</strong>して、<strong>両端の角2つの色が同じ面（ヘッドライト）</strong>を探します。
+            </div>
+
+            <div class="card-grid-2">
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step6-headlight"></div>
+                  <div class="beginner-svg-caption">注目：赤枠の「同じ角2つ」を奥へ</div>
+                </div>
+                <h4 class="beginner-pattern-title">① ヘッドライトが1面ある</h4>
+                <p class="beginner-pattern-desc">同じ色が並んだ面を<strong>奥（B面）</strong>に向けて下の手順を1回やると、4面すべての角が揃います！</p>
+              </div>
+
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step6-noheadlight"></div>
+                  <div class="beginner-svg-caption">注目：どの面も両端が違う色</div>
+                </div>
+                <h4 class="beginner-pattern-title">② ヘッドライトがどこにもない</h4>
+                <p class="beginner-pattern-desc">どの向きからでも下の手順を1回やると、必ずどこかにヘッドライトが現れます。</p>
+              </div>
+            </div>
 
             <div class="inline-alg-player" data-alg="R' F R' B2 R F' R' B2 R2" data-setup="R2 B2 R F R' B2 R F' R">
               <div class="alg-player-top">
-                <span class="alg-title-tag">コーナー位置交換手順（Aa-Perm派生）：R' F R' B2 R F' R' B2 R2</span>
+                <span class="alg-title-tag">コーナー交換：R' F R' B2 R F' R' B2 R2</span>
                 <div class="alg-transport-btns">
                   <button class="alg-btn" data-act="prev">│◀</button>
                   <button class="alg-btn play-btn" data-act="play">▶</button>
                   <button class="alg-btn" data-act="next">▶│</button>
                   <button class="alg-btn" data-act="reset">↺</button>
-                  <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                 </div>
               </div>
               <div class="alg-step-pills"></div>
             </div>
-            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0;">
-              ※CFOP法への移行を見据えて最初から <strong>T-Perm（<code>R U R' U' R' F R2 U' R' U' R U R' F'</code>）</strong>を覚える方法も大変おすすめです（ヘッドライトを「左（L面）」に置いてT-Permを回すと一発で角が揃います）。
-            </p>
           </div>
         </div>
 
@@ -493,28 +540,37 @@
              ============================================================== -->
         <div class="step-card" id="step-7">
           <div class="step-card-header">
-            <div class="step-badge">STEP 7 / 7 (FINAL!)</div>
-            <div class="step-title">上段4つのエッジを移動させて6面完全制覇！</div>
+            <div class="step-badge">STEP 7 / 7</div>
+            <div class="step-title">上段4つのエッジを移動させて6面完成！</div>
             <div class="step-actions">
-              <button class="btn btn-sm" data-open-slide="step7">スライド解説を開く</button>
+              <button class="btn btn-sm" data-open-slide="step7">スライド解説</button>
               <button class="dekita-btn" data-step-id="step-7">できた！</button>
             </div>
           </div>
           <div class="step-card-body">
-            <p>
-              <strong>【ゴール】</strong>いよいよ最後のステップです！四隅がすべて揃い、残るは<strong>上段4面の真ん中（エッジパーツ）だけ</strong>になりました。<br>
-              <strong>【構え方】</strong>側面4面のうち、<strong>すでに1面だけ完全に揃っている面があれば、その完成面を「奥（B面）」</strong>に向けて持ちます（もし4面とも真ん中が違う場合はどの向きで持ってもOKです）。以下の <strong>Ua-Perm（<code>R</code>と<code>U</code>だけで回せる11手）</strong>を1回（または2回）回せば、<strong>6面すべてが完成します！おめでとうございます！</strong>
-            </p>
+            <div class="beginner-goal-bar">
+              <strong>ゴール：</strong>すでに3色すべて揃った1面があれば<strong>奥（B面）</strong>に置き、下の最終手順（Ua-Perm）を1〜2回回せば6面完成です！
+            </div>
+
+            <div class="beginner-pattern-grid">
+              <div class="beginner-pattern-card">
+                <div class="beginner-svg-box">
+                  <div data-beginner-svg="step7-ua"></div>
+                  <div class="beginner-svg-caption">注目：完成面を「奥」に置いて残り3辺を回す</div>
+                </div>
+                <h4 class="beginner-pattern-title">仕上げ：エッジ3点交換（Ua-Perm）</h4>
+                <p class="beginner-pattern-desc">奥の完成面は動かさず、手前・左・右の3つの辺パーツだけを入れ替えます（完成面がない場合はどの向きからでも1回回すと1面完成します）。</p>
+              </div>
+            </div>
 
             <div class="inline-alg-player" data-alg="R U' R U R U R U' R' U' R2" data-setup="R2 U R U R' U' R' U' R' U R'">
               <div class="alg-player-top">
-                <span class="alg-title-tag">最終エッジ3点交換手順（Ua-Perm）：R U' R U R U R U' R' U' R2</span>
+                <span class="alg-title-tag">最終手順（Ua-Perm）：R U' R U R U R U' R' U' R2</span>
                 <div class="alg-transport-btns">
                   <button class="alg-btn" data-act="prev">│◀</button>
                   <button class="alg-btn play-btn" data-act="play">▶</button>
                   <button class="alg-btn" data-act="next">▶│</button>
                   <button class="alg-btn" data-act="reset">↺</button>
-                  <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
                 </div>
               </div>
               <div class="alg-step-pills"></div>

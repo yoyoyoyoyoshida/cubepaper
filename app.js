@@ -591,6 +591,7 @@ document.addEventListener("DOMContentLoaded", () =>{
   initTimerAndAlgTrainerApp();
   initScrollSpyTOC();
   initHomeScrollPopAnimations();
+  initBeginnerPatternSvgs();
   handleQueryRouting();
 });
 
@@ -2625,5 +2626,242 @@ function initHomeScrollPopAnimations() {
   };
   window.addEventListener("scroll", checkAboveFold, { passive: true });
 }
+
+/* --------------------------------------------------------------------------
+   13. Beginner 7-Step Gray-Masked Pattern SVG Diagrams
+   -------------------------------------------------------------------------- */
+function createBeginnerStepSvg(key) {
+  const G = "#cbd5e1"; // Neutral gray for unhighlighted stickers
+  const W = "#ffffff";
+  const Y = "#facc15";
+  const B = "#2563eb";
+  const R = "#ef4444";
+  const O = "#f97316";
+  const GR = "#22c55e";
+  const S = "#334155";
+
+  // Helper: 3x3 top grid + optional side strips (for Steps 4, 5, 6, 7)
+  const drawTopGrid = (cells, sides = {}, extra = "") => {
+    let svg = `<svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="パターン図解">`;
+    // Outer frame
+    svg += `<rect x="22" y="22" width="76" height="76" rx="6" fill="#1e293b"/>`;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const idx = r * 3 + c;
+        const fill = cells[idx] || G;
+        svg += `<rect x="${26 + c * 23}" y="${26 + r * 23}" width="20" height="20" rx="3" fill="${fill}" stroke="${S}" stroke-width="1"/>`;
+      }
+    }
+    // Top side stickers (Back face: indices 0,1,2)
+    if (sides.top) {
+      sides.top.forEach((col, c) => {
+        if (col) svg += `<rect x="${26 + c * 23}" y="12" width="20" height="7" rx="2" fill="${col}" stroke="${S}" stroke-width="0.9"/>`;
+      });
+    }
+    // Bottom side stickers (Front face: indices 0,1,2)
+    if (sides.bottom) {
+      sides.bottom.forEach((col, c) => {
+        if (col) svg += `<rect x="${26 + c * 23}" y="101" width="20" height="7" rx="2" fill="${col}" stroke="${S}" stroke-width="0.9"/>`;
+      });
+    }
+    // Left side stickers (Left face: indices 0,1,2)
+    if (sides.left) {
+      sides.left.forEach((col, r) => {
+        if (col) svg += `<rect x="12" y="${26 + r * 23}" width="7" height="20" rx="2" fill="${col}" stroke="${S}" stroke-width="0.9"/>`;
+      });
+    }
+    // Right side stickers (Right face: indices 0,1,2)
+    if (sides.right) {
+      sides.right.forEach((col, r) => {
+        if (col) svg += `<rect x="101" y="${26 + r * 23}" width="7" height="20" rx="2" fill="${col}" stroke="${S}" stroke-width="0.9"/>`;
+      });
+    }
+    svg += extra + `</svg>`;
+    return svg;
+  };
+
+  // Helper: Front + Right + Top isometric-like 3-face view (9 stickers per face)
+  // Top face: U[0..8], Front face: F[0..8], Right face: R[0..8]
+  const drawIsoCube = (U, F, Rf, extra = "") => {
+    const ox = 56, oy = 46;
+    const ux = 13, uy = -7.5; // Right-up vector
+    const vx = -13, vy = -7.5; // Left-up vector
+    const dx = 0, dy = 14.5; // Down vector
+
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const poly = (p1, p2, p3, p4, fill) =>
+      `<polygon points="${pt(p1[0],p1[1])} ${pt(p2[0],p2[1])} ${pt(p3[0],p3[1])} ${pt(p4[0],p4[1])}" fill="${fill}" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>`;
+
+    let svg = `<svg viewBox="0 0 120 112" width="118" height="110" role="img" aria-label="立体パターン図解">`;
+
+    // Top face (row 0 = back, row 2 = front; col 0 = left, col 2 = right)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const backDist = 3 - r;
+        const leftDist = 3 - c;
+        const p0 = [ox + leftDist * vx + backDist * ux, oy + leftDist * vy + backDist * uy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0] - ux, p1[1] - uy];
+        const p3 = [p0[0] - ux, p0[1] - uy];
+        svg += poly(p0, p1, p2, p3, U[r * 3 + c] || G);
+      }
+    }
+
+    // Front face (left side of iso cube: row 0=top..2=bottom, col 0=left..2=right)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const leftDist = 3 - c;
+        const p0 = [ox + leftDist * vx, oy + leftDist * vy + r * dy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        svg += poly(p0, p1, p2, p3, F[r * 3 + c] || G);
+      }
+    }
+
+    // Right face (right side of iso cube: row 0=top..2=bottom, col 0=front..2=back)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const p0 = [ox + c * ux, oy + c * uy + r * dy];
+        const p1 = [p0[0] + ux, p0[1] + uy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        svg += poly(p0, p1, p2, p3, Rf[r * 3 + c] || G);
+      }
+    }
+
+    svg += extra + `</svg>`;
+    return svg;
+  };
+
+  switch (key) {
+    case "step1-daisy":
+      return drawTopGrid(
+        [G, W, G, W, Y, W, G, W, G],
+        { top: [G, O, G], bottom: [G, B, G], left: [G, GR, G], right: [G, R, G] },
+        `<path d="M96 96 L108 108" stroke="#2563eb" stroke-width="0"/>`
+      );
+    case "step1-cross":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, G, G],
+        [G, G, G, G, B, G, G, B, G],
+        [G, G, G, G, R, G, G, R, G],
+        `<text x="60" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">底面が白十字＋横色一致</text>`
+      );
+    case "step1-flip":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, G, G],
+        [G, G, G, G, B, G, G, W, G],
+        [G, G, G, G, R, G, G, R, G],
+        `<path d="M40 82 Q44 64 56 58" stroke="#dc2626" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+         <polygon points="56,58 50,56 53,63" fill="#dc2626"/>`
+      );
+    case "step2-front":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, G, R],
+        [G, G, W, G, B, G, G, B, G],
+        [B, G, G, G, R, G, G, R, G],
+        `<path d="M49 52 L49 77" stroke="#2563eb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+         <polygon points="49,81 45,74 53,74" fill="#2563eb"/>`
+      );
+    case "step2-right":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, G, B],
+        [G, G, R, G, B, G, G, B, G],
+        [W, G, G, G, R, G, G, R, G],
+        `<path d="M62 52 L62 77" stroke="#2563eb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+         <polygon points="62,81 58,74 66,74" fill="#2563eb"/>`
+      );
+    case "step2-top":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, G, W],
+        [G, G, R, G, B, G, G, B, G],
+        [B, G, G, G, R, G, G, R, G],
+        `<path d="M56 42 L56 76" stroke="#2563eb" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+         <polygon points="56,80 52,73 60,73" fill="#2563eb"/>`
+      );
+    case "step3-right":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, R, G],
+        [G, B, G, G, B, G, B, B, B],
+        [G, G, G, G, R, G, R, R, R],
+        `<path d="M40 50 Q55 54 62 66" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+         <polygon points="63,70 57,64 65,63" fill="#2563eb"/>`
+      );
+    case "step3-left":
+      return drawIsoCube(
+        [G, G, G, G, G, G, G, O, G],
+        [G, B, G, G, B, G, B, B, B],
+        [G, G, G, G, R, G, R, R, R],
+        `<path d="M36 52 Q24 58 24 72" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+         <polygon points="24,76 20,69 28,69" fill="#16a34a"/>`
+      );
+    case "step4-dot":
+      return drawTopGrid([G, G, G, G, Y, G, G, G, G]);
+    case "step4-l":
+      return drawTopGrid(
+        [G, Y, G, Y, Y, G, G, G, G],
+        {},
+        `<text x="36" y="16" font-size="8.5" font-weight="800" fill="#2563eb">9時と12時</text>`
+      );
+    case "step4-line":
+      return drawTopGrid(
+        [G, G, G, Y, Y, Y, G, G, G],
+        {},
+        `<text x="60" y="16" text-anchor="middle" font-size="8.5" font-weight="800" fill="#2563eb">横一文字</text>`
+      );
+    case "step4-cross":
+      return drawTopGrid([G, Y, G, Y, Y, Y, G, Y, G]);
+    case "step5-fish":
+      return drawTopGrid(
+        [G, Y, G, Y, Y, Y, Y, Y, G],
+        { top: [G, G, Y], right: [G, G, Y], bottom: [G, G, Y] },
+        `<circle cx="36" cy="82" r="7" fill="none" stroke="#dc2626" stroke-width="2"/>`
+      );
+    case "step5-cross":
+      return drawTopGrid(
+        [G, Y, G, Y, Y, Y, G, Y, G],
+        { left: [Y, G, Y], right: [Y, G, Y] },
+        `<circle cx="15" cy="82" r="5.5" fill="none" stroke="#dc2626" stroke-width="2"/>`
+      );
+    case "step5-two":
+      return drawTopGrid(
+        [Y, Y, Y, Y, Y, Y, G, Y, G],
+        { bottom: [Y, G, Y] },
+        `<circle cx="36" cy="104" r="5.5" fill="none" stroke="#dc2626" stroke-width="2"/>`
+      );
+    case "step6-headlight":
+      return drawTopGrid(
+        [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+        { top: [R, G, R], left: [B, G, GR], right: [GR, G, O], bottom: [O, G, B] },
+        `<rect x="22" y="9" width="76" height="12" rx="3" fill="none" stroke="#dc2626" stroke-width="2"/>`
+      );
+    case "step6-noheadlight":
+      return drawTopGrid(
+        [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+        { top: [R, G, O], left: [B, G, GR], right: [GR, G, B], bottom: [O, G, R] }
+      );
+    case "step7-ua":
+      return drawTopGrid(
+        [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+        { top: [R, R, R], left: [GR, B, GR], right: [B, O, B], bottom: [O, GR, O] },
+        `<path d="M58 98 L24 62 M24 62 L96 62 M96 62 L62 98" stroke="#dc2626" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+         <polygon points="24,62 30,66 25,70" fill="#dc2626"/>
+         <polygon points="96,62 89,58 89,66" fill="#dc2626"/>
+         <polygon points="62,98 63,91 69,95" fill="#dc2626"/>`
+      );
+    default:
+      return "";
+  }
+}
+
+function initBeginnerPatternSvgs() {
+  document.querySelectorAll("[data-beginner-svg]").forEach(el => {
+    const key = el.getAttribute("data-beginner-svg");
+    if (!key) return;
+    el.innerHTML = createBeginnerStepSvg(key);
+  });
+}
+
 
 
