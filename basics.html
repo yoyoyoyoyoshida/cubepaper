@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>揃える前の基礎知識（構造・配色・回転記号） | GACHI CUBE</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 6-Color Cube Top Accent Strip -->
+  <div class="cube-color-strip" aria-hidden="true">
+    <span class="c-red"></span>
+    <span class="c-orange"></span>
+    <span class="c-yellow"></span>
+    <span class="c-green"></span>
+    <span class="c-blue"></span>
+    <span class="c-white"></span>
+  </div>
+
+  <!-- Sticky Global Multi-Page Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="GACHI CUBE" class="brand-logo">
+        <div class="brand-title-group">
+          <span class="brand-name">GACHI CUBE</span>
+          <span class="brand-tagline">ルービックキューブの解き方・解法・手順表・用語解説</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="index.html" class="nav-link">ホーム</a>
+        <a href="basics.html" class="nav-link active">揃える前の基礎知識</a>
+        <a href="beginner.html" class="nav-link">初心者向け7ステップ</a>
+        <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
+        <a href="cfop.html" class="nav-link">手順表</a>
+        <a href="glossary.html" class="nav-link">用語</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+      <a href="index.html">トップ</a>
+      <span class="sep">›</span>
+      <span class="current">初心者用の7ステップで揃える前の基礎知識（構造・配色・回転記号）</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="page-layout">
+
+    <!-- Right Sidebar -->
+    <aside class="toc-sidebar" aria-label="基礎知識の目次">
+      <div class="toc-card">
+        <div class="toc-heading">コンテンツ一覧</div>
+        <ul class="toc-list">
+          <li><a href="basics.html" class="toc-link active">1. 揃える前の基礎知識</a></li>
+          <li><a href="basics.html#sec-notation" class="toc-link">2. 回転記号と手数基準</a></li>
+          <li><a href="beginner.html" class="toc-link">3. 初心者向け7ステップ</a></li>
+          <li><a href="methods.html" class="toc-link">4. 別解法と2×2と4×4</a></li>
+          <li><a href="cfop.html" class="toc-link">5. 手順表（CFOP・模様）</a></li>
+          <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+        </ul>
+
+        <div class="toc-heading" style="margin-top:16px;">このページの目次</div>
+        <ul class="toc-list">
+          <li><a href="#sec-structure" class="toc-link">1.1 3種類のパーツと構造</a></li>
+          <li><a href="#sec-colorscheme" class="toc-link">1.2 世界配色と日本配色の違い</a></li>
+          <li><a href="#sec-impossible" class="toc-link">1.3 揃わない状態（1/12の法則）</a></li>
+          <li><a href="#sec-notation" class="toc-link">1.4 回転記号の見方</a></li>
+          <li><a href="#sec-metrics" class="toc-link">1.5 手数の数え方（HTM/STM）とTPS</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main class="main-content">
+      <section id="chapter-foundation" class="chapter-section">
+        <div class="chapter-header">
+          <div class="chapter-title-block">
+            <h2>第1章：ルービックキューブの基礎構造・配色・回転記号・手数基準</h2>
+          </div>
+        </div>
+
+        <p>
+          ルービックキューブを自力で揃えるための第一歩は、<strong>「1面ずつバラバラの色シールを揃えるパズルではない」</strong>という構造の真実を知ることです。どんなに速い世界チャンプでも、必ず<strong>「3種類のパーツ（センター・エッジ・コーナー）の役割」</strong>と<strong>「世界共通の回転記号（Notation）」</strong>をベースにキューブを捉えています。まずはこの章で一生使える基礎知識を身につけましょう。
+        </p>
+
+        <!-- 1.1 パーツ構造 -->
+        <div class="sub-section" id="sec-structure">
+          <h3><span class="sub-title-badge">1.1</span>キューブを構成する「3種類のパーツ」と絶対ルール</h3>
+          <p>
+            3×3×3のルービックキューブは、外から見ると「9マス×6面＝54枚のシール（ステッカー）」に見えますが、内部の軸（コア）を中心に組み合わさった<strong>合計26個の立体パーツ（キュービー / Cubie）</strong>でできています。最も重要な鉄則は、<strong>「センターパーツは絶対に場所が入れ替わらない」「エッジがコーナーに化けたり、コーナーがエッジに移動したりすることは物理的に絶対にない」</strong>という点です。
+          </p>
+
+          <div class="card-grid-3">
+            <div class="info-card">
+              <div class="info-card-title">① センターパーツ（全6個）</div>
+              <p style="font-size:0.9rem;">
+                各面のど真ん中にある<strong>1色だけ</strong>を持ったパーツです。内部の十字軸（コア）にネジで直接固定されているため、どんなにキューブを回しても<strong>6色の相対的な位置関係（白の反対は必ず黄色、など）は絶対に変わりません</strong>。<br>
+                <strong>★重要：その面が最終的に何色に揃うかは、このセンターパーツの色で決まります。</strong>
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">② エッジパーツ（全12個）</div>
+              <p style="font-size:0.9rem;">
+                角と角の間（辺）にある<strong>2色</strong>を持ったパーツです（例：白-青、黄-赤など）。12個のエッジパーツは、どれだけ回転させてもエッジ同士の12箇所の間でしか移動しません。<br>
+                <strong>★重要：1つのパーツにつき「2通りの向き（正しい向き／反転した向き＝EO）」が存在します。</strong>
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">③ コーナーパーツ（全8個）</div>
+              <p style="font-size:0.9rem;">
+                立方体の8つの頂点（角）にある<strong>3色</strong>を持ったパーツです（例：白-青-赤など）。コーナーパーツも8箇所の角同士でしか場所を交換できません。<br>
+                <strong>★重要：1つのパーツにつき「3通りの向き（正常／時計回りねじれ／反時計回りねじれ＝CO）」が存在します。</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="callout callout-important">
+            <span class="callout-title">初心者が最初に陥りやすい最大の誤解：「1面だけ揃える」の罠</span>
+            初めてルービックキューブを触る人の多くは「まず白い面だけを9枚真っ白にし、次に隣の青い面を揃えよう」として、せっかく揃えた白面が崩れて挫折してしまいます。しかし、白い面の周囲にあるパーツは<strong>側面の色も同時に持っている立体パーツ</strong>です。そのため、<strong>「面のシールを揃える」のではなく「パーツを正しい位置（Permutation）に、正しい向き（Orientation）で1段ずつ積み上げる」</strong>と考えるのが、すべての解法に共通する大原則です。
+          </div>
+        </div>
+
+        <!-- 1.2 世界配色と日本配色 -->
+        <div class="sub-section" id="sec-colorscheme">
+          <h3><span class="sub-title-badge">1.2</span>「世界標準配色（Western）」と「日本配色（Japanese）」の見分け方</h3>
+          <p>
+            現在流通しているほぼすべての競技用スピードキューブおよび公式ルービックキューブ（2013年以降の現行モデル）は<strong>「世界標準配色（Western Color Scheme / BOY配色）」</strong>を採用しています。一方、昔から日本国内で販売されていた旧型ルービックキューブには「日本配色」が存在するため、手元のキューブがどちらかを確認しておきましょう。
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>世界標準配色（Western / 現在の標準）</th>
+                  <th>旧・日本配色（Japanese / 旧国内版）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>白（White）の反対面</strong></td>
+                  <td><strong>黄色（Yellow）</strong>※「白＋黄＝クリーム色」で覚える</td>
+                  <td><strong>青色（Blue）</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>青（Blue）の反対面</strong></td>
+                  <td><strong>緑色（Green）</strong>※「青＋緑＝エメラルド」</td>
+                  <td><strong>白色（White）</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>赤（Red）の反対面</strong></td>
+                  <td><strong>オレンジ（Orange）</strong>※暖色同士が対面</td>
+                  <td><strong>オレンジ（Orange）</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>覚え方（BOYの法則）</strong></td>
+                  <td>白を下（D面）に置いたとき、正面から時計回りに<strong>青(Blue) → 橙(Orange) → 緑(Green) → 赤(Red)</strong>と並ぶ</td>
+                  <td>現在WCA公式大会や解説サイト・アプリの標準はすべて左記の<strong>世界標準配色</strong>です</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.3 完成不可能な状態 -->
+        <div class="sub-section" id="sec-impossible">
+          <h3><span class="sub-title-badge">1.3</span>数学的に絶対に揃わない状態（物理的パリティと1/12の法則）</h3>
+          <p>
+            もし手元のキューブを落としてバラバラになった後に適当に組み立て直したり、角のパーツが1個だけクルッとねじれたり（コーナートイスト）、シールを貼り替えたりした場合、<strong>どんなに正しい手順を回しても絶対に6面が揃わない状態（完成不可能状態）</strong>に陥ることがあります。
+          </p>
+          <p>
+            ランダムにパーツを分解して組み立てた場合、通常の回転操作だけで6面完成できる確率は<strong>わずか12分の1（約8.3%）</strong>しかありません。残りの11/12は以下の3つの物理的パリティ（不変量違反）のいずれかに該当します。
+          </p>
+          <div class="card-grid-3">
+            <div class="info-card">
+              <div class="info-card-title">① 1エッジ単独反転（Edge Flip Parity）</div>
+              <p style="font-size:0.88rem;">
+                他のパーツがすべて揃っているのに、<strong>たった1つのエッジパーツだけが裏返っている</strong>状態（またはステップ4で上面の黄色エッジが奇数個＝1個や3個しか上を向かない状態）。通常の回転ではエッジは必ず「偶数個ずつ」しか反転しません。
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">② 1コーナー単独ねじれ（Corner Twist）</div>
+              <p style="font-size:0.88rem;">
+                スピードキューブを高速回転させた際によく起きる現象で、<strong>1つの角パーツだけがその場で時計回り・反時計回りにねじれてしまった</strong>状態。ステップ5でどうしても最後の1個の角の向きだけが合わない場合は、手でその角をひねって戻す必要があります。
+              </p>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">③ 2パーツ単独交換（Permutation Parity）</div>
+              <p style="font-size:0.88rem;">
+                他のすべてが揃っているのに、<strong>エッジ2個だけ、またはコーナー2個だけが入れ替わっている</strong>状態。3×3×3では「エッジ2個とコーナー2個の同時交換（T-Permなど）」や「3点交換（U-Permなど）」は可能ですが、2個だけの単独交換は不可能です。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 回転記号（Notation）完全図解 -->
+        <div class="sub-section" id="sec-notation">
+          <h3><span class="sub-title-badge">1.4</span>回転記号（Notation）完全マスター図解＆3Dアニメーション</h3>
+          <p>
+            世界中の解説サイト・手順表・スクランブルで使われる<strong>回転記号（Singmaster Notation）</strong>です。最初は難しく見えますが、<strong>英語の頭文字6つ（R・L・U・D・F・B）</strong>と<strong>「<code>'</code>（プライム＝反時計回り）」「<code>2</code>（180度回転）」</strong>のルールを知るだけで、すべての手順が楽譜のように読めるようになります。下の各カードでは<strong>回転方向のイラスト図解</strong>と<strong>リアルタイム3Dアニメーション（GIF風ループ＋手動ボタン）</strong>で視覚的に動きを確認できます。
+          </p>
+
+          <div class="callout callout-tip">
+            <span class="callout-title">回転の向きで迷わないための黄金ルール</span>
+            「時計回り（無印）」「反時計回り（<code>'</code>付き）」は、<strong>必ず「その回す面を正面からまっすぐ見つめたときの時計の針の向き」</strong>を指します。特に奥の面（<code>B</code>）や下の面（<code>D</code>）、左の面（<code>L</code>）は、手前（F面）から見た感覚と逆になりやすいので、各カードの図解矢印と3Dアニメーションで確認しましょう。
+          </div>
+
+          <h4 style="margin:18px 0 10px;font-size:1.05rem;">① 基本6面の回転記号（図解＆3Dループアニメーション）</h4>
+          <div class="notation-grid">
+            <div class="notation-card" data-notation-move="R">
+              <div class="notation-card-head">
+                <div class="notation-symbol">R / R' / R2</div>
+                <div class="notation-name">Right（右の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="R"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">R</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="R">R（奥へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="R'">R'（手前へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="R2">R2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>R</strong>：右面を奥（上）へ90°回す<br>
+                <strong>R'</strong>：右面を手前（下）へ90°回す<br>
+                <strong>R2</strong>：右面を180°（2回）回す
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="L">
+              <div class="notation-card-head">
+                <div class="notation-symbol">L / L' / L2</div>
+                <div class="notation-name">Left（左の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="L"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">L</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="L">L（手前へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="L'">L'（奥へ90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="L2">L2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>L</strong>：左面を手前（下）へ90°回す（※Rと逆！）<br>
+                <strong>L'</strong>：左面を奥（上）へ90°回す<br>
+                <strong>L2</strong>：左面を180°回す
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="U">
+              <div class="notation-card-head">
+                <div class="notation-symbol">U / U' / U2</div>
+                <div class="notation-name">Up（上の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="U"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">U</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="U">U（右→左90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="U'">U'（左→右90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="U2">U2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>U</strong>：上面を右から左へ90°回す（右手人差し指で弾く）<br>
+                <strong>U'</strong>：上面を左から右へ90°回す（左手人差し指で弾く）
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="D">
+              <div class="notation-card-head">
+                <div class="notation-symbol">D / D' / D2</div>
+                <div class="notation-name">Down（下の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="D"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">D</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="D">D（左→右90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="D'">D'（右→左90°）</button>
+                <button type="button" class="notation-try-btn" data-try-move="D2">D2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>D</strong>：下面を左から右へ90°回す（左手薬指で押す）<br>
+                <strong>D'</strong>：下面を右から左へ90°回す（右手薬指で押す）
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="F">
+              <div class="notation-card-head">
+                <div class="notation-symbol">F / F' / F2</div>
+                <div class="notation-name">Front（手前の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="F"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">F</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="F">F（時計回り）</button>
+                <button type="button" class="notation-try-btn" data-try-move="F'">F'（反時計回り）</button>
+                <button type="button" class="notation-try-btn" data-try-move="F2">F2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>F</strong>：正面のまま時計回りに90°回す<br>
+                <strong>F'</strong>：正面のまま反時計回りに90°回す<br>
+                <strong>F2</strong>：正面を180°回す
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="B">
+              <div class="notation-card-head">
+                <div class="notation-symbol">B / B' / B2</div>
+                <div class="notation-name">Back（奥の面）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="B"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">B</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="B">B（裏から時計）</button>
+                <button type="button" class="notation-try-btn" data-try-move="B'">B'（裏から反時計）</button>
+                <button type="button" class="notation-try-btn" data-try-move="B2">B2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>B</strong>：裏側から見て時計回り（正面から見ると反時計回り）に90°回す<br>
+                <strong>B'</strong>：裏側から見て反時計回りに90°回す
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin:22px 0 10px;font-size:1.05rem;">② 中層スライス回転（M / E / S）・2層同時回転（r / u）・持ち替え（x / y / z）の図解＆3Dアニメ</h4>
+          <div class="notation-grid">
+            <div class="notation-card" data-notation-move="M">
+              <div class="notation-card-head">
+                <div class="notation-symbol">M / M' / M2</div>
+                <div class="notation-name">Middle（縦の中列）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="M"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">M'</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn" data-try-move="M">M（手前下へ）</button>
+                <button type="button" class="notation-try-btn active" data-try-move="M'">M'（奥上へ）</button>
+                <button type="button" class="notation-try-btn" data-try-move="M2">M2（180°）</button>
+              </div>
+              <div class="notation-desc">
+                <strong>L（左面）と同じ回転方向</strong>。<code>M</code>は上から手前へ下ろす動き、<code>M'</code>は薬指・中指で下から奥へ跳ね上げる動き（Roux法やPLLで超頻出）。
+              </div>
+            </div>
+
+            <div class="notation-card" data-notation-move="r">
+              <div class="notation-card-head">
+                <div class="notation-symbol">r (Rw) / u (Uw)</div>
+                <div class="notation-name">Wide（2層同時回転）</div>
+              </div>
+              <div class="notation-visual-stage">
+                <div class="notation-svg-box" data-notation-svg="r"></div>
+                <div class="notation-3d-gif-box">
+                  <span class="notation-gif-badge">3D LOOP</span>
+                  <div class="cube-viewport notation-mini-3d-viewport"></div>
+                  <span class="notation-playing-move">r</span>
+                </div>
+              </div>
+              <div class="notation-try-btns">
+                <button type="button" class="notation-try-btn active" data-try-move="r">r（右2層奥へ）</button>
+                <button type="button" class="notation-try-btn" data-try-move="r'">r'（右2層手前）</button>
+                <button type="button" class="notation-try-btn" data-try-move="u">u（上2層左へ）</button>
+              </div>
+              <div class="notation-desc">
+                小文字（<code>r, l, u, d, f, b</code>）または<code>w</code>付き（<code>Rw, Uw</code>）は、<strong>外側の面＋真ん中の列の2層を同時に</strong>大文字と同じ向きへ回します。
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>分類</th>
+                  <th>記号</th>
+                  <th>回転する場所</th>
+                  <th>回転方向（どの基本面と同じ向きか）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3"><strong>中層回転<br>（Slice Moves）</strong></td>
+                  <td><code>M</code>/ <code>M'</code>/ <code>M2</code></td>
+                  <td><strong>Middle</strong>（左右の間の縦中列）</td>
+                  <td><strong><code>L</code>（左面）と同じ回転方向</strong>。<code>M</code>は上から手前へ下ろす動き、<code>M'</code>は下から奥へ跳ね上げる動き（Roux法やPLLで超頻出！）。</td>
+                </tr>
+                <tr>
+                  <td><code>E</code>/ <code>E'</code>/ <code>E2</code></td>
+                  <td><strong>Equator</strong>（上下の間の水平中段）</td>
+                  <td><strong><code>D</code>（下面）と同じ回転方向</strong>。<code>E</code>は左から右へ流れる向き。</td>
+                </tr>
+                <tr>
+                  <td><code>S</code>/ <code>S'</code>/ <code>S2</code></td>
+                  <td><strong>Standing</strong>（前後の間の中層）</td>
+                  <td><strong><code>F</code>（前面）と同じ回転方向</strong>。<code>S</code>は正面から見て時計回り。</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>2層同時回転<br>（Wide Moves）</strong></td>
+                  <td><code>r, l, u, d, f, b</code></td>
+                  <td rowspan="2">外側の面＋真ん中の列の<strong>2層を同時に</strong>回す</td>
+                  <td rowspan="2">それぞれ大文字の <code>R, L, U, D, F, B</code>とまったく同じ向きに2層まとめて回します（例：<code>r</code>＝ <code>Rw</code>＝ 右2層を奥へ90°）。</td>
+                </tr>
+                <tr>
+                  <td><code>Rw, Lw, Uw, Dw, Fw, Bw</code></td>
+                </tr>
+                <tr>
+                  <td rowspan="3"><strong>全体持ち替え<br>（Rotations）</strong></td>
+                  <td><code>x</code>/ <code>x'</code>/ <code>x2</code></td>
+                  <td>キューブ全体を縦軸回転</td>
+                  <td><strong><code>R</code>と同じ向き</strong>にキューブ全体を傾けて持ち替える（D面が手前に来る）。</td>
+                </tr>
+                <tr>
+                  <td><code>y</code>/ <code>y'</code>/ <code>y2</code></td>
+                  <td>キューブ全体を水平回転</td>
+                  <td><strong><code>U</code>と同じ向き</strong>にキューブ全体を水平に回して持ち替える（R面が正面に来る）。</td>
+                </tr>
+                <tr>
+                  <td><code>z</code>/ <code>z'</code>/ <code>z2</code></td>
+                  <td>キューブ全体を正面傾け回転</td>
+                  <td><strong><code>F</code>と同じ向き</strong>にキューブ全体を時計回りに傾けて持ち替える（L面が上に来る）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 1.5 手数の数え方（HTM / QTM / STM / ETM）と世界記録のTPS分析 -->
+        <div class="sub-section" id="sec-metrics">
+          <h3><span class="sub-title-badge">1.5</span>手数の数え方（Turn Metrics: HTM / QTM / STM）と世界記録のTPS分析</h3>
+          <p>
+            スピードキューブの理論や解法比較では、「この手順は何手か？」「1秒間に何回回しているか（TPS）」を正確に測るための<strong>手数基準（Turn Metric）</strong>が使われます。特にCFOP法とRoux法を比較する際は、中層回転（<code>M</code>）を1手と数えるか2手と数えるかで手数が変わるため、以下の違いを押さえておきましょう。
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>略称</th>
+                  <th>正式名称</th>
+                  <th>カウントの定義</th>
+                  <th>例：<code>R U2 M'</code>の手数</th>
+                  <th>主な用途・特徴</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HTM</strong><br>(OBTM)</td>
+                  <td><strong>Half Turn Metric</strong><br>（半回転基準）</td>
+                  <td>外層の90°回転も180°回転（<code>U2</code>など）も<strong>1手</strong>。ただし中層回転（<code>M, E, S</code>）は両外層の回転とみなすため<strong>2手</strong>と数える。</td>
+                  <td><code>R</code>(1) + <code>U2</code>(1) + <code>M'</code>(2)<br>＝ <strong>4 HTM</strong></td>
+                  <td>WCA公式最少手数競技（FMC）の公式基準。「神の数字（God's Number）＝20手」はこのHTM基準。</td>
+                </tr>
+                <tr>
+                  <td><strong>STM</strong><br>(RBTM)</td>
+                  <td><strong>Slice Turn Metric</strong><br>（スライス回転基準）</td>
+                  <td>外層回転（90°/180°）に加え、<strong>中層スライス回転（<code>M, E, S</code>）もすべて1手</strong>としてカウントする。</td>
+                  <td><code>R</code>(1) + <code>U2</code>(1) + <code>M'</code>(1)<br>＝ <strong>3 STM</strong></td>
+                  <td>実際の指の動作に最も近く、スピードキューブの解法比較やTPS計算で最も広く使われる実用基準。</td>
+                </tr>
+                <tr>
+                  <td><strong>QTM</strong></td>
+                  <td><strong>Quarter Turn Metric</strong><br>（90度回転基準）</td>
+                  <td>90°回転だけを1手とし、<strong>180°回転（<code>R2</code>など）は2手</strong>、中層90°は2手（<code>M2</code>は4手）と数える。</td>
+                  <td><code>R</code>(1) + <code>U2</code>(2) + <code>M'</code>(2)<br>＝ <strong>5 QTM</strong></td>
+                  <td>数学的な群論解析で用いられる基準（QTMでの神の数字は26手）。</td>
+                </tr>
+                <tr>
+                  <td><strong>ETM</strong></td>
+                  <td><strong>Execution Turn Metric</strong><br>（実行動作基準）</td>
+                  <td>実際に人間が指を動かしたアクション単位および持ち替えも含めてカウントする基準。</td>
+                  <td>指使い次第で3〜4 ETM</td>
+                  <td>スマートキューブやトップ選手の動画解析で実測TPSを出す際に使われる。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-note">
+            <span class="callout-title">TPS（Turns Per Second：秒間回転数）と世界トップ領域のリアル</span>
+            <strong>TPS ＝ 総手数（STM） ÷ タイム（秒）</strong>で計算されます。標準的なCFOP法の1ソルブ平均手数は<strong>約55〜60 STM</strong>（Roux法では約45〜48 STM）です。<br>
+            たとえば平均55手を<strong>10秒（Sub-10）</strong>で解くには <strong>5.5 TPS</strong>（1秒間に5.5回、淀みなく回し続ける速度）が必要になります。世界記録クラスのトップ選手（3秒〜4秒台）は、先読み（Lookahead）によって一時停止（ポーズ）をゼロにしたうえで、<strong>常時 11〜14 TPS 以上</strong>という超人的な回転速度と精度を両立させています。<br>
+             自分のタイムと手数からTPSを計算したい方は <a href="apps.html?app=timer" style="color:var(--accent-blue);font-weight:700;">「実践Webアプリ：スピードタイマー＆TPS計算機」</a>をお試しください！
+          </div>
+        </div>
+
+        <!-- Multi-Page Pagination Footer -->
+        <nav class="page-pager-nav" aria-label="ページ送りナビゲーション">
+          <a href="index.html" class="pager-card">
+            <span class="pager-dir">← HOME</span>
+            <span class="pager-title">ホーム（トップページ）へ戻る</span>
+          </a>
+          <a href="beginner.html" class="pager-card next">
+            <span class="pager-dir">NEXT STEP →</span>
+            <span class="pager-title">3×3 初心者向け「7ステップ完全解法」（3D連動）</span>
+          </a>
+        </nav>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="GACHI CUBE Logo">
+        <div>
+          <div style="font-weight:900;color:#ffffff;font-size:1.05rem;">GACHI CUBE（ガチキューブ）</div>
+          <div style="font-size:0.8rem;color:var(--text-muted-on-dark);">ルービックキューブ完全攻略＆スピードキューブ総合大百科</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">ホーム</a>
+        <a href="basics.html">揃える前の基礎知識</a>
+        <a href="beginner.html">初心者向け7ステップを学ぶ</a>
+        <a href="methods.html">別解法と2×2と4×4</a>
+        <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
+        <a href="glossary.html">用語</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

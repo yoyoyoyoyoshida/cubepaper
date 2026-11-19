@@ -2415,7 +2415,7 @@ function initScrollSpyTOC() {
   // Automatically inject an inline "目次" box at the top of the primary chapter-section
   // and add the ManabiTimes-style "レベル / 分野" metadata bar if not already present.
   const mainContent = document.querySelector(".main-content");
-  if (mainContent && !document.querySelector(".inline-article-toc")) {
+  if (mainContent && !document.querySelector(".inline-article-toc") && !document.body.classList.contains("home-page")) {
     const headings = mainContent.querySelectorAll(".sub-section[id] h3, .step-card[id] .step-title");
     if (headings.length > 0) {
       const tocBox = document.createElement("nav");
@@ -2446,10 +2446,11 @@ function initScrollSpyTOC() {
         const pagePath = window.location.pathname.split("/").pop() || "index.html";
         const levelMetaMap = {
           "index.html": { level: "★ 基本的な記事", cat: "基礎構造・配色・回転記号" },
+          "basics.html": { level: "★ 基本的な記事（基礎）", cat: "7ステップ前の基礎知識・配色・回転記号" },
           "beginner.html": { level: "★ 基本的な記事（入門）", cat: "3×3 初心者7ステップ解法" },
           "methods.html": { level: "★★ 中級〜上級理論", cat: "解法体系・Roux法・2×2・4×4" },
           "cfop.html": { level: "★★ 実戦スピード解法", cat: "CFOP法・F2L/OLL/PLL手順表" },
-          "apps.html": { level: "★ 実践トレーニングツール", cat: "3Dシミュ・6面ソルバー・タイマー" },
+          "apps.html": { level: "★ 実践トレーニングツール", cat: "3Dシミュ・クロストレーナー・タイマー" },
           "glossary.html": { level: "★ 全レベル対応リファレンス", cat: "スピードキューブ用語大辞典" }
         };
         const meta = levelMetaMap[pagePath] || levelMetaMap["index.html"];

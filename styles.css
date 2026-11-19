@@ -1807,6 +1807,135 @@ code, .alg-code, .code-tag {
   }
 }
 
+/* Home Page Clean 6-Card Thumbnail Directory */
+.home-directory-section {
+  padding-top: 8px;
+}
+
+.home-directory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.home-directory-head h2 {
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #0a2540;
+  margin: 0;
+}
+
+.home-directory-head span {
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.home-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-thumb-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(10, 37, 64, 0.05);
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+}
+
+.home-thumb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(10, 37, 64, 0.1);
+  border-color: #93c5fd;
+}
+
+.home-thumb-visual {
+  position: relative;
+  background-color: #0f2942;
+  height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-thumb-visual .portal-mini-cube-slot {
+  width: 92px;
+  height: 92px;
+}
+
+.home-thumb-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #ffffff;
+  background-color: #2563eb;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.home-thumb-tag.tag-orange { background-color: #ea580c; }
+.home-thumb-tag.tag-yellow { background-color: #ca8a04; }
+.home-thumb-tag.tag-green { background-color: #16a34a; }
+.home-thumb-tag.tag-blue { background-color: #2563eb; }
+.home-thumb-tag.tag-red { background-color: #dc2626; }
+.home-thumb-tag.tag-slate { background-color: #334155; }
+
+.home-thumb-body {
+  padding: 15px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.home-thumb-body h3 {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #0a2540;
+  margin: 0 0 6px;
+  line-height: 1.38;
+}
+
+.home-thumb-body p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #425466;
+  margin: 0 0 12px;
+  flex: 1;
+}
+
+.home-thumb-cta {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 1024px) {
+  .home-thumb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-thumb-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .portal-num-index {
   display: inline-flex;
   align-items: center;
