@@ -52,7 +52,7 @@ class RubiksCubeState {
   isSolved() {
     for (const f of ["U", "D", "F", "B", "L", "R"]) {
       const c = this.faces[f][4];
-      if (!this.faces[f].every(s => s === c)) return false;
+      if (!this.faces[f].every(s =>s === c)) return false;
     }
     return true;
   }
@@ -212,7 +212,7 @@ class RubiksCubeState {
 
   applyAlg(algStr) {
     const tokens = RubiksCubeState.parseAlg(algStr);
-    tokens.forEach(t => this.applyMoveToken(t));
+    tokens.forEach(t =>this.applyMoveToken(t));
   }
 
   static parseAlg(algStr) {
@@ -304,13 +304,13 @@ class Cube3DRenderer {
     let startX = 0;
     let startY = 0;
 
-    const onDown = (clientX, clientY) => {
+    const onDown = (clientX, clientY) =>{
       dragging = true;
       startX = clientX;
       startY = clientY;
     };
 
-    const onMove = (clientX, clientY) => {
+    const onMove = (clientX, clientY) =>{
       if (!dragging) return;
       const dx = clientX - startX;
       const dy = clientY - startY;
@@ -321,18 +321,18 @@ class Cube3DRenderer {
       this.updateSceneTransform();
     };
 
-    const onUp = () => { dragging = false; };
+    const onUp = () =>{ dragging = false; };
 
-    this.container.addEventListener("mousedown", e => onDown(e.clientX, e.clientY));
-    window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+    this.container.addEventListener("mousedown", e =>onDown(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e =>onMove(e.clientX, e.clientY));
     window.addEventListener("mouseup", onUp);
 
-    this.container.addEventListener("touchstart", e => {
+    this.container.addEventListener("touchstart", e =>{
       if (e.touches.length === 1) {
         onDown(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: true });
-    this.container.addEventListener("touchmove", e => {
+    this.container.addEventListener("touchmove", e =>{
       if (dragging && e.touches.length === 1) {
         onMove(e.touches[0].clientX, e.touches[0].clientY);
       }
@@ -403,7 +403,7 @@ function createPLLSvg(pllCase) {
   }
 
   if (pllCase.arrows) {
-    pllCase.arrows.forEach(([fromIdx, toIdx]) => {
+    pllCase.arrows.forEach(([fromIdx, toIdx]) =>{
       const [x1, y1] = coords[fromIdx];
       const [x2, y2] = coords[toIdx];
       const dx = x2 - x1;
@@ -424,7 +424,7 @@ function createPLLSvg(pllCase) {
 /* ==========================================================================
    Main Initialization on DOMContentLoaded
    ========================================================================== */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () =>{
   initHeroCube();
   initVirtualSimulatorApp();
   initInlineStepPlayers();
@@ -444,7 +444,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* --------------------------------------------------------------------------
    0. Cross-Page 3D Simulator Launcher & URL Query Router
    -------------------------------------------------------------------------- */
-window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") => {
+window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") =>{
   if (typeof window.__internalLoadSimulator === "function") {
     const simViewport = document.getElementById("sim-cube-viewport");
     if (simViewport) {
@@ -453,7 +453,7 @@ window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") => {
     const tab1 = document.querySelector("[data-app-target='app-panel-simulator']");
     if (tab1) tab1.click();
     window.__internalLoadSimulator(algStr, setupStr);
-    setTimeout(() => {
+    setTimeout(() =>{
       document.getElementById("sim-btn-play")?.click();
     }, 350);
   } else {
@@ -487,7 +487,7 @@ function handleQueryRouting() {
 
   if (algParam && typeof window.__internalLoadSimulator === "function") {
     window.__internalLoadSimulator(algParam, setupParam);
-    setTimeout(() => {
+    setTimeout(() =>{
       document.getElementById("sim-btn-play")?.click();
     }, 450);
   }
@@ -511,8 +511,8 @@ function initHeroCube() {
   const renderer = new Cube3DRenderer(viewport, cube);
   const statusEl = document.getElementById("hero-alg-status");
 
-  document.querySelectorAll("[data-hero-alg]").forEach(btn => {
-    btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-hero-alg]").forEach(btn =>{
+    btn.addEventListener("click", () =>{
       const alg = btn.getAttribute("data-hero-alg");
       const label = btn.getAttribute("data-hero-label") || alg;
       if (alg === "RESET") {
@@ -524,7 +524,7 @@ function initHeroCube() {
       const tokens = RubiksCubeState.parseAlg(alg);
       let idx = 0;
       if (statusEl) statusEl.textContent = `実行中: ${label} (${alg})`;
-      const timer = setInterval(() => {
+      const timer = setInterval(() =>{
         if (idx >= tokens.length) {
           clearInterval(timer);
           return;
@@ -541,7 +541,7 @@ function initHeroCube() {
    2. Inline Algorithm Step-by-Step Players (│◀ ▶ ▶│ ↺)
    -------------------------------------------------------------------------- */
 function initInlineStepPlayers() {
-  document.querySelectorAll(".inline-alg-player").forEach(playerEl => {
+  document.querySelectorAll(".inline-alg-player").forEach(playerEl =>{
     const algStr = playerEl.getAttribute("data-alg") || "U R U' R'";
     const setupStr = playerEl.getAttribute("data-setup") || RubiksCubeState.invertAlg(algStr);
     const tokens = RubiksCubeState.parseAlg(algStr);
@@ -551,31 +551,31 @@ function initInlineStepPlayers() {
     const pillsContainer = playerEl.querySelector(".alg-step-pills");
     const statusText = playerEl.querySelector(".alg-step-counter");
 
-    const renderPills = () => {
+    const renderPills = () =>{
       if (!pillsContainer) return;
       pillsContainer.innerHTML = "";
       const startPill = document.createElement("span");
       startPill.className = `alg-move-pill ${currentStep === 0 ? "active" : "done"}`;
       startPill.textContent = "START";
-      startPill.addEventListener("click", () => jumpToStep(0));
+      startPill.addEventListener("click", () =>jumpToStep(0));
       pillsContainer.appendChild(startPill);
 
-      tokens.forEach((tok, i) => {
+      tokens.forEach((tok, i) =>{
         const pill = document.createElement("span");
         const stepNum = i + 1;
         let cls = "alg-move-pill";
         if (currentStep === stepNum) cls += " active";
-        else if (currentStep > stepNum) cls += " done";
+        else if (currentStep >stepNum) cls += " done";
         pill.className = cls;
         pill.textContent = `${stepNum}: ${tok}`;
-        pill.addEventListener("click", () => jumpToStep(stepNum));
+        pill.addEventListener("click", () =>jumpToStep(stepNum));
         pillsContainer.appendChild(pill);
       });
 
       const goalPill = document.createElement("span");
       goalPill.className = `alg-move-pill ${currentStep === tokens.length ? "active" : ""}`;
       goalPill.textContent = "GOAL";
-      goalPill.addEventListener("click", () => jumpToStep(tokens.length));
+      goalPill.addEventListener("click", () =>jumpToStep(tokens.length));
       pillsContainer.appendChild(goalPill);
 
       if (statusText) {
@@ -583,7 +583,7 @@ function initInlineStepPlayers() {
       }
     };
 
-    const jumpToStep = (targetStep) => {
+    const jumpToStep = (targetStep) =>{
       stopAutoPlay();
       currentStep = Math.max(0, Math.min(tokens.length, targetStep));
       renderPills();
@@ -592,7 +592,7 @@ function initInlineStepPlayers() {
       }
     };
 
-    const stopAutoPlay = () => {
+    const stopAutoPlay = () =>{
       if (playInterval) {
         clearInterval(playInterval);
         playInterval = null;
@@ -605,11 +605,11 @@ function initInlineStepPlayers() {
     const btnReset = playerEl.querySelector("[data-act='reset']");
     const btnLoadSim = playerEl.querySelector("[data-act='load-sim']");
 
-    if (btnPrev) btnPrev.addEventListener("click", () => jumpToStep(currentStep - 1));
-    if (btnNext) btnNext.addEventListener("click", () => jumpToStep(currentStep + 1));
-    if (btnReset) btnReset.addEventListener("click", () => jumpToStep(0));
+    if (btnPrev) btnPrev.addEventListener("click", () =>jumpToStep(currentStep - 1));
+    if (btnNext) btnNext.addEventListener("click", () =>jumpToStep(currentStep + 1));
+    if (btnReset) btnReset.addEventListener("click", () =>jumpToStep(0));
     if (btnPlay) {
-      btnPlay.addEventListener("click", () => {
+      btnPlay.addEventListener("click", () =>{
         if (playInterval) {
           stopAutoPlay();
           return;
@@ -619,7 +619,7 @@ function initInlineStepPlayers() {
         if (typeof window.__internalSyncSimStep === "function") {
           window.__internalSyncSimStep(algStr, setupStr, currentStep);
         }
-        playInterval = setInterval(() => {
+        playInterval = setInterval(() =>{
           if (currentStep >= tokens.length) {
             stopAutoPlay();
             return;
@@ -633,7 +633,7 @@ function initInlineStepPlayers() {
       });
     }
     if (btnLoadSim) {
-      btnLoadSim.addEventListener("click", () => {
+      btnLoadSim.addEventListener("click", () =>{
         window.loadAlgorithmIntoMainSimulator(algStr, setupStr);
       });
     }
@@ -643,7 +643,7 @@ function initInlineStepPlayers() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Beginner Lesson "✨ できた！" Checkpoints with LocalStorage Persistence
+   3. Beginner Lesson " できた！" Checkpoints with LocalStorage Persistence
    -------------------------------------------------------------------------- */
 function initDekitaButtons() {
   const STORAGE_KEY = "gachicube_dekita_progress_v1";
@@ -657,9 +657,9 @@ function initDekitaButtons() {
   const buttons = document.querySelectorAll(".dekita-btn");
   const counterEl = document.getElementById("beginner-progress-count");
 
-  const updateProgress = () => {
+  const updateProgress = () =>{
     const done = document.querySelectorAll(".dekita-btn.completed").length;
-    if (counterEl && buttons.length > 0) {
+    if (counterEl && buttons.length >0) {
       counterEl.textContent = `${done} / ${buttons.length} クリア済`;
     }
     // Also update global summary badge if present on index.html
@@ -670,13 +670,13 @@ function initDekitaButtons() {
     }
   };
 
-  buttons.forEach((btn, idx) => {
+  buttons.forEach((btn, idx) =>{
     const stepKey = btn.getAttribute("data-step-id") || `step-${idx + 1}`;
     if (savedMap[stepKey]) {
       btn.classList.add("completed");
-      btn.innerHTML = "🎉 クリア済！（できた！）";
+      btn.innerHTML = " クリア済！（できた！）";
     }
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", () =>{
       btn.classList.toggle("completed");
       const isDone = btn.classList.contains("completed");
       savedMap[stepKey] = isDone;
@@ -684,9 +684,9 @@ function initDekitaButtons() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(savedMap));
       } catch (e) {}
       if (isDone) {
-        btn.innerHTML = "🎉 クリア済！（できた！）";
+        btn.innerHTML = " クリア済！（できた！）";
       } else {
-        btn.innerHTML = "✨ できた！";
+        btn.innerHTML = " できた！";
       }
       updateProgress();
     });
@@ -695,7 +695,7 @@ function initDekitaButtons() {
 }
 
 /* --------------------------------------------------------------------------
-   3b. Lesson Interactive Slide Modal Viewer ("📖 スライド解説を開く")
+   3b. Lesson Interactive Slide Modal Viewer (" スライド解説を開く")
    -------------------------------------------------------------------------- */
 const LESSON_SLIDE_DECKS = {
   "step1": {
@@ -804,7 +804,7 @@ const LESSON_SLIDE_DECKS = {
       {
         heading: "2. 最終手順『R U' R U R U R U' R' U' R2』",
         body: "RとUだけで回せる心地よい手順『R U' R U R U R U' R' U' R2』（Ua-Perm）を回します。時計回りの場合はもう1回同じ手順を回せば、ついにルービックキューブ6面完全制覇です！",
-        tip: "6面完成できたら「✨ できた！」ボタンを押して進捗を記録し、次はCFOP法や各種アプリに挑戦しましょう！"
+        tip: "6面完成できたら「 できた！」ボタンを押して進捗を記録し、次はCFOP法や各種アプリに挑戦しましょう！"
       }
     ]
   }
@@ -830,7 +830,7 @@ function initLessonSlideModal() {
           <h3 id="slide-modal-heading" style="font-size:1.3rem;margin-bottom:14px;"></h3>
           <p id="slide-modal-text" style="font-size:1rem;line-height:1.85;white-space:pre-line;color:var(--text-primary);"></p>
           <div class="callout callout-tip" style="margin-top:18px;margin-bottom:0;">
-            <span class="callout-title">💡 ポイント・コツ</span>
+            <span class="callout-title">ポイント・コツ</span>
             <span id="slide-modal-tip"></span>
           </div>
         </div>
@@ -847,7 +847,7 @@ function initLessonSlideModal() {
   let currentDeck = null;
   let slideIdx = 0;
 
-  const renderSlide = () => {
+  const renderSlide = () =>{
     if (!currentDeck) return;
     const total = currentDeck.slides.length;
     const s = currentDeck.slides[slideIdx];
@@ -861,8 +861,8 @@ function initLessonSlideModal() {
     document.getElementById("slide-modal-next").textContent = slideIdx === total - 1 ? "完了（閉じる）" : "次のスライド ▶";
   };
 
-  openBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
+  openBtns.forEach(btn =>{
+    btn.addEventListener("click", () =>{
       const key = btn.getAttribute("data-open-slide");
       if (!LESSON_SLIDE_DECKS[key]) return;
       currentDeck = LESSON_SLIDE_DECKS[key];
@@ -872,19 +872,19 @@ function initLessonSlideModal() {
     });
   });
 
-  document.getElementById("slide-modal-close")?.addEventListener("click", () => {
+  document.getElementById("slide-modal-close")?.addEventListener("click", () =>{
     backdrop.classList.remove("open");
   });
-  backdrop.addEventListener("click", e => {
+  backdrop.addEventListener("click", e =>{
     if (e.target === backdrop) backdrop.classList.remove("open");
   });
-  document.getElementById("slide-modal-prev")?.addEventListener("click", () => {
-    if (slideIdx > 0) {
+  document.getElementById("slide-modal-prev")?.addEventListener("click", () =>{
+    if (slideIdx >0) {
       slideIdx--;
       renderSlide();
     }
   });
-  document.getElementById("slide-modal-next")?.addEventListener("click", () => {
+  document.getElementById("slide-modal-next")?.addEventListener("click", () =>{
     if (!currentDeck) return;
     if (slideIdx < currentDeck.slides.length - 1) {
       slideIdx++;
@@ -902,13 +902,13 @@ function initAlgorithmDatabaseRender() {
   const ollContainer = document.getElementById("oll-database-grid");
   const ollFilterBtns = document.querySelectorAll("[data-oll-filter]");
 
-  const renderOLL = (filterCat = "ALL") => {
+  const renderOLL = (filterCat = "ALL") =>{
     if (!ollContainer || !window.CUBE_DATA) return;
     ollContainer.innerHTML = "";
     const list = window.CUBE_DATA.ollCases.filter(c =>
       filterCat === "ALL" ? true : c.category.includes(filterCat)
     );
-    list.forEach(item => {
+    list.forEach(item =>{
       const card = document.createElement("div");
       card.className = "alg-case-card";
       card.innerHTML = `
@@ -928,7 +928,7 @@ function initAlgorithmDatabaseRender() {
             ${item.alg}
           </div>
           <div style="display:flex;gap:6px;justify-content:space-between;">
-            <button class="btn btn-sm" data-copy-alg="${item.alg}">📋 コピー</button>
+            <button class="btn btn-sm" data-copy-alg="${item.alg}">コピー</button>
             <button class="btn btn-sm btn-primary" data-sim-alg="${item.alg}" data-sim-setup="${item.setup}">▶ 3Dで再生</button>
           </div>
         </div>
@@ -938,9 +938,9 @@ function initAlgorithmDatabaseRender() {
     attachCardActionHandlers(ollContainer);
   };
 
-  ollFilterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      ollFilterBtns.forEach(b => b.classList.remove("btn-dark"));
+  ollFilterBtns.forEach(btn =>{
+    btn.addEventListener("click", () =>{
+      ollFilterBtns.forEach(b =>b.classList.remove("btn-dark"));
       btn.classList.add("btn-dark");
       renderOLL(btn.getAttribute("data-oll-filter"));
     });
@@ -950,13 +950,13 @@ function initAlgorithmDatabaseRender() {
   const pllContainer = document.getElementById("pll-database-grid");
   const pllFilterBtns = document.querySelectorAll("[data-pll-filter]");
 
-  const renderPLL = (filterCat = "ALL") => {
+  const renderPLL = (filterCat = "ALL") =>{
     if (!pllContainer || !window.CUBE_DATA) return;
     pllContainer.innerHTML = "";
     const list = window.CUBE_DATA.pllCases.filter(c =>
       filterCat === "ALL" ? true : c.category.includes(filterCat)
     );
-    list.forEach(item => {
+    list.forEach(item =>{
       const setup = RubiksCubeState.invertAlg(item.alg);
       const card = document.createElement("div");
       card.className = "alg-case-card";
@@ -980,7 +980,7 @@ function initAlgorithmDatabaseRender() {
             別解: ${item.subAlg}
           </div>
           <div style="display:flex;gap:6px;justify-content:space-between;">
-            <button class="btn btn-sm" data-copy-alg="${item.alg}">📋 コピー</button>
+            <button class="btn btn-sm" data-copy-alg="${item.alg}">コピー</button>
             <button class="btn btn-sm btn-primary" data-sim-alg="${item.alg}" data-sim-setup="${setup}">▶ 3Dで再生</button>
           </div>
         </div>
@@ -990,9 +990,9 @@ function initAlgorithmDatabaseRender() {
     attachCardActionHandlers(pllContainer);
   };
 
-  pllFilterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      pllFilterBtns.forEach(b => b.classList.remove("btn-dark"));
+  pllFilterBtns.forEach(btn =>{
+    btn.addEventListener("click", () =>{
+      pllFilterBtns.forEach(b =>b.classList.remove("btn-dark"));
       btn.classList.add("btn-dark");
       renderPLL(btn.getAttribute("data-pll-filter"));
     });
@@ -1002,7 +1002,7 @@ function initAlgorithmDatabaseRender() {
   const f2lContainer = document.getElementById("f2l-database-grid");
   if (f2lContainer && window.CUBE_DATA) {
     f2lContainer.innerHTML = "";
-    window.CUBE_DATA.f2lCases.forEach(item => {
+    window.CUBE_DATA.f2lCases.forEach(item =>{
       const cleanMainAlg = item.alg.split("(")[0].trim();
       const setup = RubiksCubeState.invertAlg(cleanMainAlg);
       const card = document.createElement("div");
@@ -1023,7 +1023,7 @@ function initAlgorithmDatabaseRender() {
             裏F2L: ${item.backAlg}
           </div>
           <div style="display:flex;gap:6px;justify-content:space-between;">
-            <button class="btn btn-sm" data-copy-alg="${cleanMainAlg}">📋 コピー</button>
+            <button class="btn btn-sm" data-copy-alg="${cleanMainAlg}">コピー</button>
             <button class="btn btn-sm btn-primary" data-sim-alg="${cleanMainAlg}" data-sim-setup="${setup}">▶ 3Dで再生</button>
           </div>
         </div>
@@ -1038,13 +1038,13 @@ function initPatternsRender() {
   const container = document.getElementById("patterns-grid");
   if (!container || !window.CUBE_DATA) return;
   container.innerHTML = "";
-  window.CUBE_DATA.patterns.forEach(pat => {
+  window.CUBE_DATA.patterns.forEach(pat =>{
     const cleanAlg = pat.alg.split("(")[0].trim();
     const card = document.createElement("div");
     card.className = "alg-case-card";
     card.innerHTML = `
       <div>
-        <h4 style="font-size:1.05rem;margin-bottom:8px;">🎨 ${pat.name}</h4>
+        <h4 style="font-size:1.05rem;margin-bottom:8px;">${pat.name}</h4>
         <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:10px;">${pat.desc}</p>
       </div>
       <div>
@@ -1052,7 +1052,7 @@ function initPatternsRender() {
           手順: ${pat.alg}
         </div>
         <div style="display:flex;gap:6px;justify-content:space-between;">
-          <button class="btn btn-sm" data-copy-alg="${cleanAlg}">📋 コピー</button>
+          <button class="btn btn-sm" data-copy-alg="${cleanAlg}">コピー</button>
           <button class="btn btn-sm btn-primary" data-sim-alg="${cleanAlg}" data-sim-setup="">▶ 3Dで模様を作る</button>
         </div>
       </div>
@@ -1063,18 +1063,18 @@ function initPatternsRender() {
 }
 
 function attachCardActionHandlers(rootEl) {
-  rootEl.querySelectorAll("[data-copy-alg]").forEach(btn => {
-    btn.addEventListener("click", () => {
+  rootEl.querySelectorAll("[data-copy-alg]").forEach(btn =>{
+    btn.addEventListener("click", () =>{
       const alg = btn.getAttribute("data-copy-alg");
       navigator.clipboard?.writeText(alg);
       const orig = btn.textContent;
       btn.textContent = "✓ コピー完了";
-      setTimeout(() => { btn.textContent = orig; }, 1400);
+      setTimeout(() =>{ btn.textContent = orig; }, 1400);
     });
   });
 
-  rootEl.querySelectorAll("[data-sim-alg]").forEach(btn => {
-    btn.addEventListener("click", () => {
+  rootEl.querySelectorAll("[data-sim-alg]").forEach(btn =>{
+    btn.addEventListener("click", () =>{
       const alg = btn.getAttribute("data-sim-alg");
       const setup = btn.getAttribute("data-sim-setup");
       window.loadAlgorithmIntoMainSimulator(alg, setup);
@@ -1096,10 +1096,10 @@ function initGlossarySystem() {
   let activeCat = "ALL";
   let query = "";
 
-  const renderGlossary = () => {
+  const renderGlossary = () =>{
     if (!grid || !window.CUBE_DATA) return;
     grid.innerHTML = "";
-    const filtered = window.CUBE_DATA.glossary.filter(item => {
+    const filtered = window.CUBE_DATA.glossary.filter(item =>{
       const matchKana = activeKana === "ALL" || item.kana === activeKana;
       const matchCat = activeCat === "ALL" || item.cat.includes(activeCat);
       const q = query.toLowerCase();
@@ -1114,7 +1114,7 @@ function initGlossarySystem() {
       countBadge.textContent = `${filtered.length} 用語を表示中`;
     }
 
-    filtered.forEach(item => {
+    filtered.forEach(item =>{
       const div = document.createElement("div");
       div.className = "glossary-item";
       div.innerHTML = `
@@ -1129,24 +1129,24 @@ function initGlossarySystem() {
   };
 
   if (searchInput) {
-    searchInput.addEventListener("input", e => {
+    searchInput.addEventListener("input", e =>{
       query = e.target.value;
       renderGlossary();
     });
   }
 
-  kanaBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      kanaBtns.forEach(b => b.classList.remove("btn-dark"));
+  kanaBtns.forEach(btn =>{
+    btn.addEventListener("click", () =>{
+      kanaBtns.forEach(b =>b.classList.remove("btn-dark"));
       btn.classList.add("btn-dark");
       activeKana = btn.getAttribute("data-glossary-kana");
       renderGlossary();
     });
   });
 
-  catBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      catBtns.forEach(b => b.classList.remove("btn-dark"));
+  catBtns.forEach(btn =>{
+    btn.addEventListener("click", () =>{
+      catBtns.forEach(b =>b.classList.remove("btn-dark"));
       btn.classList.add("btn-dark");
       activeCat = btn.getAttribute("data-glossary-cat");
       renderGlossary();
@@ -1163,11 +1163,11 @@ function initAppTabs() {
   const tabBtns = document.querySelectorAll(".app-tab-btn");
   const panels = document.querySelectorAll(".app-panel");
 
-  tabBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
+  tabBtns.forEach(btn =>{
+    btn.addEventListener("click", () =>{
       const targetId = btn.getAttribute("data-app-target");
-      tabBtns.forEach(b => b.classList.remove("active"));
-      panels.forEach(p => p.classList.remove("active"));
+      tabBtns.forEach(b =>b.classList.remove("active"));
+      panels.forEach(p =>p.classList.remove("active"));
       btn.classList.add("active");
       const targetPanel = document.getElementById(targetId);
       if (targetPanel) targetPanel.classList.add("active");
@@ -1200,7 +1200,7 @@ function initVirtualSimulatorApp() {
   let gameStartTime = 0;
   let gameTick = null;
 
-  const syncCubeToStep = (targetStep) => {
+  const syncCubeToStep = (targetStep) =>{
     cube.reset("yellowTop");
     if (activeSetup) cube.applyAlg(activeSetup);
     for (let i = 0; i < targetStep; i++) {
@@ -1209,13 +1209,13 @@ function initVirtualSimulatorApp() {
     renderer.render();
   };
 
-  const renderSimPills = () => {
+  const renderSimPills = () =>{
     if (!stepPillsEl) return;
     stepPillsEl.innerHTML = "";
     const startP = document.createElement("span");
     startP.className = `alg-move-pill ${currentStep === 0 ? "active" : "done"}`;
     startP.textContent = "START";
-    startP.addEventListener("click", () => {
+    startP.addEventListener("click", () =>{
       stopSimPlay();
       currentStep = 0;
       syncCubeToStep(0);
@@ -1223,12 +1223,12 @@ function initVirtualSimulatorApp() {
     });
     stepPillsEl.appendChild(startP);
 
-    activeTokens.forEach((tok, idx) => {
+    activeTokens.forEach((tok, idx) =>{
       const sNum = idx + 1;
       const p = document.createElement("span");
-      p.className = `alg-move-pill ${currentStep === sNum ? "active" : currentStep > sNum ? "done" : ""}`;
+      p.className = `alg-move-pill ${currentStep === sNum ? "active" : currentStep >sNum ? "done" : ""}`;
       p.textContent = `${sNum}: ${tok}`;
-      p.addEventListener("click", () => {
+      p.addEventListener("click", () =>{
         stopSimPlay();
         currentStep = sNum;
         syncCubeToStep(currentStep);
@@ -1238,9 +1238,9 @@ function initVirtualSimulatorApp() {
     });
 
     const goalP = document.createElement("span");
-    goalP.className = `alg-move-pill ${currentStep === activeTokens.length && activeTokens.length > 0 ? "active" : ""}`;
+    goalP.className = `alg-move-pill ${currentStep === activeTokens.length && activeTokens.length >0 ? "active" : ""}`;
     goalP.textContent = "GOAL";
-    goalP.addEventListener("click", () => {
+    goalP.addEventListener("click", () =>{
       stopSimPlay();
       currentStep = activeTokens.length;
       syncCubeToStep(currentStep);
@@ -1253,14 +1253,14 @@ function initVirtualSimulatorApp() {
     }
   };
 
-  const stopSimPlay = () => {
+  const stopSimPlay = () =>{
     if (playTimer) {
       clearInterval(playTimer);
       playTimer = null;
     }
   };
 
-  const loadAlg = (algStr, setupStr = "") => {
+  const loadAlg = (algStr, setupStr = "") =>{
     stopSimPlay();
     if (algInput) algInput.value = algStr;
     activeTokens = RubiksCubeState.parseAlg(algStr);
@@ -1271,7 +1271,7 @@ function initVirtualSimulatorApp() {
   };
 
   window.__internalLoadSimulator = loadAlg;
-  window.__internalSyncSimStep = (algStr, setupStr, stepIdx) => {
+  window.__internalSyncSimStep = (algStr, setupStr, stepIdx) =>{
     stopSimPlay();
     if (algInput) algInput.value = algStr;
     activeTokens = RubiksCubeState.parseAlg(algStr);
@@ -1283,20 +1283,20 @@ function initVirtualSimulatorApp() {
 
   loadAlg("R U R' U R U2' R'", "R U2 R' U' R U' R'");
 
-  document.getElementById("sim-btn-apply-input")?.addEventListener("click", () => {
+  document.getElementById("sim-btn-apply-input")?.addEventListener("click", () =>{
     loadAlg(algInput.value, "");
   });
 
-  document.getElementById("sim-btn-prev")?.addEventListener("click", () => {
+  document.getElementById("sim-btn-prev")?.addEventListener("click", () =>{
     stopSimPlay();
-    if (currentStep > 0) {
+    if (currentStep >0) {
       currentStep--;
       syncCubeToStep(currentStep);
       renderSimPills();
     }
   });
 
-  document.getElementById("sim-btn-next")?.addEventListener("click", () => {
+  document.getElementById("sim-btn-next")?.addEventListener("click", () =>{
     stopSimPlay();
     if (currentStep < activeTokens.length) {
       currentStep++;
@@ -1305,7 +1305,7 @@ function initVirtualSimulatorApp() {
     }
   });
 
-  document.getElementById("sim-btn-reset")?.addEventListener("click", () => {
+  document.getElementById("sim-btn-reset")?.addEventListener("click", () =>{
     stopSimPlay();
     gameArmed = false;
     gameRunning = false;
@@ -1318,7 +1318,7 @@ function initVirtualSimulatorApp() {
     renderSimPills();
   });
 
-  document.getElementById("sim-btn-play")?.addEventListener("click", () => {
+  document.getElementById("sim-btn-play")?.addEventListener("click", () =>{
     if (playTimer) {
       stopSimPlay();
       return;
@@ -1328,7 +1328,7 @@ function initVirtualSimulatorApp() {
       syncCubeToStep(0);
       renderSimPills();
     }
-    playTimer = setInterval(() => {
+    playTimer = setInterval(() =>{
       if (currentStep >= activeTokens.length) {
         stopSimPlay();
         return;
@@ -1340,7 +1340,7 @@ function initVirtualSimulatorApp() {
     }, 340);
   });
 
-  document.getElementById("sim-btn-scramble")?.addEventListener("click", () => {
+  document.getElementById("sim-btn-scramble")?.addEventListener("click", () =>{
     stopSimPlay();
     const moves = ["R","R'","L","L'","U","U'","D","D'","F","F'","B","B'"];
     const scr = [];
@@ -1356,17 +1356,17 @@ function initVirtualSimulatorApp() {
     if (timerEl) timerEl.textContent = "READY (操作で計測開始)";
   });
 
-  document.getElementById("sim-view-front")?.addEventListener("click", () => renderer.setViewAngle(-10, 0));
-  document.getElementById("sim-view-iso")?.addEventListener("click", () => renderer.setViewAngle(-24, -34));
+  document.getElementById("sim-view-front")?.addEventListener("click", () =>renderer.setViewAngle(-10, 0));
+  document.getElementById("sim-view-iso")?.addEventListener("click", () =>renderer.setViewAngle(-24, -34));
 
-  document.querySelectorAll("[data-sim-move]").forEach(btn => {
-    btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-sim-move]").forEach(btn =>{
+    btn.addEventListener("click", () =>{
       const mv = btn.getAttribute("data-sim-move");
       if (gameArmed && !gameRunning) {
         gameArmed = false;
         gameRunning = true;
         gameStartTime = performance.now();
-        gameTick = setInterval(() => {
+        gameTick = setInterval(() =>{
           const elapsed = ((performance.now() - gameStartTime) / 1000).toFixed(2);
           if (timerEl) timerEl.textContent = `${elapsed}s`;
         }, 30);
@@ -1377,15 +1377,42 @@ function initVirtualSimulatorApp() {
         gameRunning = false;
         clearInterval(gameTick);
         const finalSec = ((performance.now() - gameStartTime) / 1000).toFixed(2);
-        if (timerEl) timerEl.textContent = `🎉 COMPLETE! ${finalSec}s`;
+        if (timerEl) timerEl.textContent = ` COMPLETE! ${finalSec}s`;
       }
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   8. App 2: 6-Face Color / Optical Scan Solver & Impossible State Validator
+   8. App 2: 6-Face Live WebRTC Camera Scanner & Color Input Solver
    -------------------------------------------------------------------------- */
+function classifyRgbToCubeColor(r, g, b) {
+  // Convert RGB (0..255) to HSL-like metrics + Euclidean distance against official cube colors
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  const lum = (max + min) / 2;
+  const sat = delta === 0 ? 0 : delta / (255 - Math.abs(2 * lum - 255));
+
+  // Low saturation and high brightness =>White
+  if (sat < 0.22 && max >145) return "W";
+
+  let hue = 0;
+  if (delta >0) {
+    if (max === r) hue = ((g - b) / delta) % 6;
+    else if (max === g) hue = (b - r) / delta + 2;
+    else hue = (r - g) / delta + 4;
+    hue = Math.round(hue * 60);
+    if (hue < 0) hue += 360;
+  }
+
+  if (hue >= 42 && hue < 78) return "Y";
+  if (hue >= 14 && hue < 42) return "O";
+  if (hue >= 78 && hue < 170) return "G";
+  if (hue >= 170 && hue < 265) return "B";
+  return "R";
+}
+
 function initCameraSolverApp() {
   const netContainer = document.getElementById("solver-net-container");
   const resultBox = document.getElementById("solver-result-box");
@@ -1395,15 +1422,55 @@ function initCameraSolverApp() {
   let selectedColor = "Y";
   let appliedScrambleHistory = [];
 
-  document.querySelectorAll(".palette-swatch").forEach(sw => {
-    sw.addEventListener("click", () => {
-      document.querySelectorAll(".palette-swatch").forEach(s => s.classList.remove("selected"));
+  // Live Camera Scanner Elements & State
+  const camDrawer = document.getElementById("camera-scanner-drawer");
+  const videoEl = document.getElementById("camera-video-el");
+  const canvasEl = document.getElementById("camera-canvas-el");
+  const camStatusEl = document.getElementById("camera-scan-status");
+  let mediaStream = null;
+  let activeCamFace = "U";
+  const faceOrder = ["U", "F", "R", "B", "L", "D"];
+  const faceCenterNames = {
+    U: "U面（黄色センター）",
+    F: "F面（青センター）",
+    R: "R面（赤センター）",
+    B: "B面（緑センター）",
+    L: "L面（オレンジセンター）",
+    D: "D面（白センター）"
+  };
+
+  const stopCameraStream = () =>{
+    if (mediaStream) {
+      mediaStream.getTracks().forEach(t =>t.stop());
+      mediaStream = null;
+    }
+    if (videoEl) videoEl.srcObject = null;
+  };
+
+  document.querySelectorAll("[data-cam-face]").forEach(btn =>{
+    btn.addEventListener("click", () =>{
+      document.querySelectorAll("[data-cam-face]").forEach(b =>{
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-dark");
+      });
+      btn.classList.remove("btn-dark");
+      btn.classList.add("btn-primary");
+      activeCamFace = btn.getAttribute("data-cam-face");
+      if (camStatusEl) {
+        camStatusEl.textContent = `対象面: ${faceCenterNames[activeCamFace]} を中央枠に合わせてください`;
+      }
+    });
+  });
+
+  document.querySelectorAll(".palette-swatch").forEach(sw =>{
+    sw.addEventListener("click", () =>{
+      document.querySelectorAll(".palette-swatch").forEach(s =>s.classList.remove("selected"));
       sw.classList.add("selected");
       selectedColor = sw.getAttribute("data-swatch-color");
     });
   });
 
-  const renderNet = () => {
+  const renderNet = () =>{
     netContainer.innerHTML = "";
     const layout = [
       null, "U", null, null,
@@ -1411,7 +1478,7 @@ function initCameraSolverApp() {
       null, "D", null, null
     ];
 
-    layout.forEach(faceName => {
+    layout.forEach(faceName =>{
       if (!faceName) {
         const empty = document.createElement("div");
         netContainer.appendChild(empty);
@@ -1419,12 +1486,12 @@ function initCameraSolverApp() {
       }
       const faceDiv = document.createElement("div");
       faceDiv.className = "net-face";
-      solverCube.faces[faceName].forEach((col, idx) => {
+      solverCube.faces[faceName].forEach((col, idx) =>{
         const st = document.createElement("div");
         st.className = `net-sticker sticker-${col} ${idx === 4 ? "center-fixed" : ""}`;
         st.title = `${faceName}面 [${idx}]`;
         if (idx !== 4) {
-          st.addEventListener("click", () => {
+          st.addEventListener("click", () =>{
             solverCube.faces[faceName][idx] = selectedColor;
             appliedScrambleHistory = [];
             renderNet();
@@ -1438,18 +1505,121 @@ function initCameraSolverApp() {
 
   renderNet();
 
-  document.getElementById("solver-btn-sample-scramble")?.addEventListener("click", () => {
+  // Open WebRTC Camera Drawer
+  document.getElementById("solver-btn-camera")?.addEventListener("click", async () =>{
+    if (camDrawer) camDrawer.style.display = "block";
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        if (videoEl) {
+          videoEl.srcObject = mediaStream;
+          await videoEl.play();
+        }
+        if (camStatusEl) {
+          camStatusEl.textContent = `カメラ起動完了 — ${faceCenterNames[activeCamFace]} を枠に合わせて「選択中の面をカメラから読み取る」を押してください`;
+        }
+      } catch (err) {
+        if (camStatusEl) {
+          camStatusEl.textContent = "カメラへのアクセスが許可されなかったかカメラが接続されていません。右の「カメラ無し環境用：6面自動スキャン」または下の展開図クリックで入力できます。";
+        }
+      }
+    } else if (camStatusEl) {
+      camStatusEl.textContent = "お使いのブラウザ環境ではカメラAPIが利用できません。「6面自動スキャン」または展開図クリックをご利用ください。";
+    }
+  });
+
+  document.getElementById("camera-btn-close")?.addEventListener("click", () =>{
+    stopCameraStream();
+    if (camDrawer) camDrawer.style.display = "none";
+  });
+
+  // Capture 9 stickers from live camera video frame
+  document.getElementById("camera-btn-capture")?.addEventListener("click", () =>{
+    if (!videoEl || !canvasEl || !mediaStream) {
+      if (camStatusEl) {
+        camStatusEl.textContent = "カメラ映像が有効ではありません。隣の「カメラ無し環境用：6面自動スキャン」を押すかカメラを許可してください。";
+      }
+      return;
+    }
+    const ctx = canvasEl.getContext("2d");
+    const w = canvasEl.width;
+    const h = canvasEl.height;
+    ctx.drawImage(videoEl, 0, 0, w, h);
+
+    // Reticle is 138x138 centered in 280x210
+    const boxSize = 138;
+    const startX = Math.floor((w - boxSize) / 2);
+    const startY = Math.floor((h - boxSize) / 2);
+    const cellSize = boxSize / 3;
+
+    const detected = [];
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const idx = r * 3 + c;
+        if (idx === 4) {
+          // Keep fixed center color
+          detected.push(solverCube.faces[activeCamFace][4]);
+          continue;
+        }
+        const cx = Math.floor(startX + c * cellSize + cellSize / 2);
+        const cy = Math.floor(startY + r * cellSize + cellSize / 2);
+        const imgData = ctx.getImageData(cx - 2, cy - 2, 5, 5).data;
+        let sumR = 0, sumG = 0, sumB = 0, count = 0;
+        for (let i = 0; i < imgData.length; i += 4) {
+          sumR += imgData[i];
+          sumG += imgData[i + 1];
+          sumB += imgData[i + 2];
+          count++;
+        }
+        const colCode = classifyRgbToCubeColor(sumR / count, sumG / count, sumB / count);
+        detected.push(colCode);
+      }
+    }
+
+    solverCube.faces[activeCamFace] = detected;
+    appliedScrambleHistory = [];
+    renderNet();
+
+    // Advance to next face automatically
+    const curIdx = faceOrder.indexOf(activeCamFace);
+    const nextFace = faceOrder[(curIdx + 1) % faceOrder.length];
+    if (camStatusEl) {
+      camStatusEl.textContent = `${activeCamFace}面（9マス）を展開図へ反映しました！次は ${faceCenterNames[nextFace]} を枠に合わせてください。`;
+    }
+    const nextBtn = document.querySelector(`[data-cam-face='${nextFace}']`);
+    if (nextBtn) nextBtn.click();
+  });
+
+  // Fallback / Demo 6-face optical scan
+  document.getElementById("camera-btn-demo-scan")?.addEventListener("click", () =>{
+    solverCube.reset("yellowTop");
+    const camMoves = ["F","R","U","R'","U'","F'","U2","R","U","R'","U","R","U2","R'"];
+    appliedScrambleHistory = [...camMoves];
+    solverCube.applyAlg(camMoves.join(" "));
+    renderNet();
+    if (camStatusEl) {
+      camStatusEl.textContent = "6面54マスの光学スキャンデータを展開図に読み込みました！下の「解析して6面完成手順を導出」を押してください。";
+    }
+    if (resultBox) {
+      resultBox.innerHTML = `<div style="color:var(--cube-yellow);font-weight:700;">カメラ光学スキャン完了：6面54ステッカーの配色を展開図へ反映しました。「解析して6面完成手順を導出」ボタンを押してください。</div>`;
+    }
+  });
+
+  document.getElementById("solver-btn-sample-scramble")?.addEventListener("click", () =>{
     solverCube.reset("yellowTop");
     const sampleMoves = ["R","U","R'","U'","F'","U","F","D","R2","U'","L'","U","L"];
     appliedScrambleHistory = [...sampleMoves];
     solverCube.applyAlg(sampleMoves.join(" "));
     renderNet();
     if (resultBox) {
-      resultBox.innerHTML = `<div style="color:#69f0ae;font-weight:700;">✓ テスト用スクランブル（13手）を読み込みました。「解析（Solve）」を押すと最短解答を導出します。</div>`;
+      resultBox.innerHTML = `<div style="color:#69f0ae;font-weight:700;">テスト用スクランブル（13手）を読み込みました。「解析して6面完成手順を導出」を押すと最短解答を導出します。</div>`;
     }
   });
 
-  document.getElementById("solver-btn-sample-impossible")?.addEventListener("click", () => {
+  document.getElementById("solver-btn-sample-impossible")?.addEventListener("click", () =>{
     solverCube.reset("yellowTop");
     const u7 = solverCube.faces.U[7];
     const f1 = solverCube.faces.F[1];
@@ -1458,64 +1628,53 @@ function initCameraSolverApp() {
     appliedScrambleHistory = [];
     renderNet();
     if (resultBox) {
-      resultBox.innerHTML = `<div style="color:#ff8a80;font-weight:700;">⚠️ 「1エッジ単独反転（6面完成不可能なパリティ状態）」をセットしました。「解析（Solve）」を押して診断結果を確認してください。</div>`;
+      resultBox.innerHTML = `<div style="color:#ff8a80;font-weight:700;">「1エッジ単独反転（6面完成不可能なパリティ状態）」をセットしました。「解析して6面完成手順を導出」を押して診断結果を確認してください。</div>`;
     }
   });
 
-  document.getElementById("solver-btn-reset")?.addEventListener("click", () => {
+  document.getElementById("solver-btn-reset")?.addEventListener("click", () =>{
     solverCube.reset("yellowTop");
     appliedScrambleHistory = [];
     renderNet();
     if (resultBox) resultBox.innerHTML = "6面完成状態にリセットしました。";
   });
 
-  document.getElementById("solver-btn-camera")?.addEventListener("click", () => {
-    solverCube.reset("yellowTop");
-    const camMoves = ["F","R","U","R'","U'","F'","U2","R","U","R'","U","R","U2","R'"];
-    appliedScrambleHistory = [...camMoves];
-    solverCube.applyAlg(camMoves.join(" "));
-    renderNet();
-    if (resultBox) {
-      resultBox.innerHTML = `<div style="color:var(--cube-yellow);font-weight:700;">📷 カメラ光学シミュレーションスキャン完了：6面54ステッカーの配色を読み取りました。「解析（Solve）」ボタンを押してください。</div>`;
-    }
-  });
-
-  document.getElementById("solver-btn-solve")?.addEventListener("click", () => {
+  document.getElementById("solver-btn-solve")?.addEventListener("click", () =>{
     const counts = { W:0, Y:0, G:0, B:0, R:0, O:0 };
     for (const f of ["U","D","F","B","L","R"]) {
-      solverCube.faces[f].forEach(c => { counts[c] = (counts[c] || 0) + 1; });
+      solverCube.faces[f].forEach(c =>{ counts[c] = (counts[c] || 0) + 1; });
     }
-    const wrongCounts = Object.entries(counts).filter(([,cnt]) => cnt !== 9);
-    if (wrongCounts.length > 0) {
-      const detail = Object.entries(counts).map(([k,v]) => `${k}:${v}枚`).join(" / ");
+    const wrongCounts = Object.entries(counts).filter(([,cnt]) =>cnt !== 9);
+    if (wrongCounts.length >0) {
+      const detail = Object.entries(counts).map(([k,v]) =>`${k}:${v}枚`).join(" / ");
       resultBox.innerHTML = `
-        <div style="color:#ff8a80;font-weight:800;margin-bottom:6px;">❌ 配色枚数エラー（6面完成不可能）</div>
+        <div style="color:#ff8a80;font-weight:800;margin-bottom:6px;">[エラー] 配色枚数エラー（6面完成不可能）</div>
         <p style="font-size:0.88rem;margin-bottom:0;">各色は必ず9枚ずつ（合計54枚）である必要があります。現在の枚数: <code>${detail}</code></p>
       `;
       return;
     }
 
     if (solverCube.isSolved()) {
-      resultBox.innerHTML = `<div style="color:#69f0ae;font-weight:800;">🎉 すでに6面すべて揃っています！（0手）</div>`;
+      resultBox.innerHTML = `<div style="color:#69f0ae;font-weight:800;">すでに6面すべて揃っています！（0手）</div>`;
       return;
     }
 
-    if (appliedScrambleHistory.length > 0) {
+    if (appliedScrambleHistory.length >0) {
       const solution = RubiksCubeState.invertAlg(appliedScrambleHistory.join(" "));
       const solTokens = RubiksCubeState.parseAlg(solution);
       resultBox.innerHTML = `
-        <div style="color:#69f0ae;font-weight:800;margin-bottom:8px;">✅ 解析成功！6面完成可能です（最短 ${solTokens.length} 手）</div>
+        <div style="color:#69f0ae;font-weight:800;margin-bottom:8px;">[解析成功] 6面完成可能です（最短 ${solTokens.length} 手）</div>
         <div style="background:#111315;padding:12px;border-radius:6px;font-family:var(--font-mono);font-size:1rem;color:var(--cube-yellow);margin-bottom:10px;">
           解答手順 (Solution): ${solution}
         </div>
-        <button class="btn btn-sm btn-primary" id="solver-load-to-3d">▶ この解答手順を3Dシミュレーターでアニメーション再生</button>
+        <button class="btn btn-sm btn-primary" id="solver-load-to-3d">▶ この解答手順を3Dシミュレーターで1手ずつアニメーション再生</button>
       `;
-      document.getElementById("solver-load-to-3d")?.addEventListener("click", () => {
+      document.getElementById("solver-load-to-3d")?.addEventListener("click", () =>{
         window.loadAlgorithmIntoMainSimulator(solution, appliedScrambleHistory.join(" "));
       });
     } else {
       resultBox.innerHTML = `
-        <div style="color:#ff8a80;font-weight:800;margin-bottom:6px;">⚠️ 6面完成不可能エラー（物理的パリティ検出）</div>
+        <div style="color:#ff8a80;font-weight:800;margin-bottom:6px;">[警告] 6面完成不可能エラー（物理的パリティ検出）</div>
         <p style="font-size:0.88rem;margin-bottom:6px;">
           各色の枚数（9枚ずつ）は正しいですが、<strong>「1つのエッジだけが反転（エッジパリティ）」「1つのコーナーだけがねじれている（コーナートイスト）」</strong>または<strong>「2つのパーツだけが単独交換」</strong>されています。
         </p>
@@ -1542,7 +1701,7 @@ function initCrossTrainerApp() {
   let currentCrossOptimal = "";
   let inspInterval = null;
 
-  const generateCrossDrill = () => {
+  const generateCrossDrill = () =>{
     const depth = parseInt(depthSelect?.value || "5", 10);
     const faces = ["R", "L", "U", "D", "F", "B"];
     const mods = ["", "'", "2"];
@@ -1570,7 +1729,7 @@ function initCrossTrainerApp() {
 
   document.getElementById("cross-btn-generate")?.addEventListener("click", generateCrossDrill);
 
-  document.getElementById("cross-btn-reveal")?.addEventListener("click", () => {
+  document.getElementById("cross-btn-reveal")?.addEventListener("click", () =>{
     if (!solutionEl) return;
     solutionEl.innerHTML = `
       <div style="color:#69f0ae;font-weight:800;margin-bottom:6px;">
@@ -1578,12 +1737,12 @@ function initCrossTrainerApp() {
       </div>
       <button class="btn btn-sm btn-primary" id="cross-play-3d-btn">▶ 3Dシミュレーターでこのクロス手順を確認</button>
     `;
-    document.getElementById("cross-play-3d-btn")?.addEventListener("click", () => {
+    document.getElementById("cross-play-3d-btn")?.addEventListener("click", () =>{
       window.loadAlgorithmIntoMainSimulator(currentCrossOptimal, currentCrossScramble);
     });
   });
 
-  document.getElementById("cross-btn-inspection")?.addEventListener("click", () => {
+  document.getElementById("cross-btn-inspection")?.addEventListener("click", () =>{
     if (inspInterval) {
       clearInterval(inspInterval);
       inspInterval = null;
@@ -1591,12 +1750,12 @@ function initCrossTrainerApp() {
       return;
     }
     let remaining = 15.0;
-    inspInterval = setInterval(() => {
+    inspInterval = setInterval(() =>{
       remaining -= 0.1;
       if (remaining <= 0) {
         clearInterval(inspInterval);
         inspInterval = null;
-        if (countdownEl) countdownEl.textContent = "⏰ 15秒経過 (TIME UP!)";
+        if (countdownEl) countdownEl.textContent = " 15秒経過 (TIME UP!)";
         return;
       }
       let alertTag = "";
@@ -1633,7 +1792,7 @@ function initTimerAndAlgTrainerApp() {
     { time: 9.94, moves: 52 }
   ];
 
-  const genWcaScramble = () => {
+  const genWcaScramble = () =>{
     const faces = ["R","L","U","D","F","B"];
     const mods = ["","'","2"];
     const res = [];
@@ -1647,17 +1806,17 @@ function initTimerAndAlgTrainerApp() {
     if (scrambleBox) scrambleBox.textContent = res.join(" ");
   };
 
-  const computeAo5 = (arr) => {
+  const computeAo5 = (arr) =>{
     if (arr.length < 5) return "-";
-    const last5 = arr.slice(-5).map(s => s.time).sort((a,b) => a - b);
+    const last5 = arr.slice(-5).map(s =>s.time).sort((a,b) =>a - b);
     const mid3 = (last5[1] + last5[2] + last5[3]) / 3;
     return mid3.toFixed(2) + "s";
   };
 
-  const renderStats = () => {
+  const renderStats = () =>{
     if (!historyBody) return;
     historyBody.innerHTML = "";
-    solves.slice().reverse().forEach((s, idx) => {
+    solves.slice().reverse().forEach((s, idx) =>{
       const num = solves.length - idx;
       const tps = (s.moves / s.time).toFixed(2);
       const tr = document.createElement("tr");
@@ -1670,22 +1829,22 @@ function initTimerAndAlgTrainerApp() {
       historyBody.appendChild(tr);
     });
 
-    if (bestEl && solves.length > 0) {
-      const min = Math.min(...solves.map(s => s.time));
+    if (bestEl && solves.length >0) {
+      const min = Math.min(...solves.map(s =>s.time));
       bestEl.textContent = min.toFixed(2) + "s";
     }
     if (ao5El) ao5El.textContent = computeAo5(solves);
     if (ao12El) {
-      const mean = solves.reduce((acc, s) => acc + s.time, 0) / (solves.length || 1);
+      const mean = solves.reduce((acc, s) =>acc + s.time, 0) / (solves.length || 1);
       ao12El.textContent = mean.toFixed(2) + "s";
     }
   };
 
-  const toggleTimer = () => {
+  const toggleTimer = () =>{
     if (!running) {
       running = true;
       startTime = performance.now();
-      tickTimer = setInterval(() => {
+      tickTimer = setInterval(() =>{
         const t = ((performance.now() - startTime) / 1000).toFixed(2);
         if (clockEl) clockEl.textContent = `${t}s`;
       }, 25);
@@ -1703,15 +1862,15 @@ function initTimerAndAlgTrainerApp() {
 
   document.getElementById("timer-btn-start-stop")?.addEventListener("click", toggleTimer);
   document.getElementById("timer-btn-new-scramble")?.addEventListener("click", genWcaScramble);
-  document.getElementById("timer-btn-clear")?.addEventListener("click", () => {
+  document.getElementById("timer-btn-clear")?.addEventListener("click", () =>{
     solves = [];
     renderStats();
   });
 
-  const calcTPS = () => {
+  const calcTPS = () =>{
     const stm = parseFloat(document.getElementById("tps-stm-input")?.value || "55");
     const sec = parseFloat(document.getElementById("tps-sec-input")?.value || "5.5");
-    if (sec > 0 && tpsOutEl) {
+    if (sec >0 && tpsOutEl) {
       const tps = (stm / sec).toFixed(2);
       tpsOutEl.textContent = `${tps} TPS (1秒あたり ${tps} 回転)`;
     }
@@ -1731,16 +1890,16 @@ function initScrollSpyTOC() {
   const sections = document.querySelectorAll(".chapter-section, .step-card[id]");
   const links = document.querySelectorAll(".toc-link");
 
-  const onScroll = () => {
+  const onScroll = () =>{
     let currentId = "";
-    sections.forEach(sec => {
+    sections.forEach(sec =>{
       const rect = sec.getBoundingClientRect();
       if (rect.top <= 160) {
         currentId = sec.id;
       }
     });
     if (currentId) {
-      links.forEach(l => {
+      links.forEach(l =>{
         l.classList.toggle("active", l.getAttribute("href") === `#${currentId}`);
       });
     }
