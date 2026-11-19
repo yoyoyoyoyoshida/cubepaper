@@ -1884,22 +1884,101 @@ function initTimerAndAlgTrainerApp() {
 }
 
 /* --------------------------------------------------------------------------
-   11. Sticky Sidebar TOC ScrollSpy
+   11. ManabiTimes-Style Inline Article TOC Box ("目次") & ScrollSpy
    -------------------------------------------------------------------------- */
 function initScrollSpyTOC() {
-  const sections = document.querySelectorAll(".chapter-section, .step-card[id]");
+  // Automatically inject an inline "目次" box at the top of the primary chapter-section
+  // and add the ManabiTimes-style "レベル / 分野" metadata bar if not already present.
+  const mainContent = document.querySelector(".main-content");
+  if (mainContent && !document.querySelector(".inline-article-toc")) {
+    const headings = mainContent.querySelectorAll(".sub-section[id] h3, .step-card[id] .step-title");
+    if (headings.length > 0) {
+      const tocBox = document.createElement("nav");
+      tocBox.className = "inline-article-toc";
+      tocBox.setAttribute("aria-label", "記事内の目次");
+
+      const itemsHtml = Array.from(headings).map(h => {
+        const parentWithId = h.closest("[id]");
+        const targetId = parentWithId ? parentWithId.id : "";
+        const cleanTitle = h.textContent.trim();
+        return `<li><a href="#${targetId}">${cleanTitle}</a></li>`;
+      }).join("");
+
+      tocBox.innerHTML = `
+        <div class="inline-toc-header">
+          <span>目次</span>
+          <button type="button" class="inline-toc-toggle" id="inline-toc-toggle-btn">非表示</button>
+        </div>
+        <ul class="inline-toc-list" id="inline-toc-list-el">
+          ${itemsHtml}
+        </ul>
+      `;
+
+      // Insert right after the first chapter-header + intro paragraph
+      const firstHeader = mainContent.querySelector(".chapter-header");
+      if (firstHeader) {
+        // Also insert ManabiTimes-style Level & Category bar right below chapter-header
+        const pagePath = window.location.pathname.split("/").pop() || "index.html";
+        const levelMetaMap = {
+          "index.html": { level: "★ 基本的な記事", cat: "基礎構造・配色・回転記号" },
+          "beginner.html": { level: "★ 基本的な記事（入門）", cat: "3×3 初心者7ステップ解法" },
+          "methods.html": { level: "★★ 中級〜上級理論", cat: "解法体系・Roux法・2×2・4×4" },
+          "cfop.html": { level: "★★ 実戦スピード解法", cat: "CFOP法・F2L/OLL/PLL手順表" },
+          "apps.html": { level: "★ 実践トレーニングツール", cat: "3Dシミュ・6面ソルバー・タイマー" },
+          "glossary.html": { level: "★ 全レベル対応リファレンス", cat: "スピードキューブ用語大辞典" }
+        };
+        const meta = levelMetaMap[pagePath] || levelMetaMap["index.html"];
+        const metaBar = document.createElement("div");
+        metaBar.className = "article-meta-bar";
+        metaBar.innerHTML = `
+          <span class="level-tag">レベル: ${meta.level}</span>
+          <span class="cat-tag">分野: ${meta.cat}</span>
+        `;
+        firstHeader.insertAdjacentElement("afterend", metaBar);
+
+        // Find the first paragraph or dock after metaBar to place the inline TOC box
+        const firstP = metaBar.nextElementSibling;
+        if (firstP && firstP.tagName === "P") {
+          firstP.insertAdjacentElement("afterend", tocBox);
+        } else {
+          metaBar.insertAdjacentElement("afterend", tocBox);
+        }
+      }
+
+      const toggleBtn = document.getElementById("inline-toc-toggle-btn");
+      const listEl = document.getElementById("inline-toc-list-el");
+      if (toggleBtn && listEl) {
+        toggleBtn.addEventListener("click", () => {
+          const hidden = listEl.style.display === "none";
+          listEl.style.display = hidden ? "flex" : "none";
+          toggleBtn.textContent = hidden ? "非表示" : "表示";
+        });
+      }
+    }
+  }
+
+  // Upgrade Right Sidebar headings to ManabiTimes "分野別に記事を探す / レベル別に探す" style
+  const tocHeadings = document.querySelectorAll(".toc-heading");
+  if (tocHeadings.length >= 1) {
+    tocHeadings[0].textContent = "分野・ページ別に記事を探す";
+  }
+  if (tocHeadings.length >= 2) {
+    tocHeadings[1].textContent = "この記事の目次・セクション";
+  }
+
+  const sections = document.querySelectorAll(".chapter-section, .sub-section[id], .step-card[id]");
   const links = document.querySelectorAll(".toc-link");
 
-  const onScroll = () =>{
+  const onScroll = () => {
     let currentId = "";
-    sections.forEach(sec =>{
+    sections.forEach(sec => {
       const rect = sec.getBoundingClientRect();
       if (rect.top <= 160) {
         currentId = sec.id;
       }
     });
     if (currentId) {
-      links.forEach(l =>{
+      links.forEach(l => {
         l.classList.toggle("active", l.getAttribute("href") === `#${currentId}`);
       });
     }
@@ -1907,3 +1986,4 @@ function initScrollSpyTOC() {
 
   window.addEventListener("scroll", onScroll, { passive: true });
 }
+
