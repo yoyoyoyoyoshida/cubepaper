@@ -590,6 +590,7 @@ document.addEventListener("DOMContentLoaded", () =>{
   initCrossTrainerApp();
   initTimerAndAlgTrainerApp();
   initScrollSpyTOC();
+  initHomeScrollPopAnimations();
   handleQueryRouting();
 });
 
@@ -2510,4 +2511,73 @@ function initScrollSpyTOC() {
 
   window.addEventListener("scroll", onScroll, { passive: true });
 }
+
+/* --------------------------------------------------------------------------
+   12. Home Page Only: Dynamic Scroll Pop-In Animations
+   -------------------------------------------------------------------------- */
+function initHomeScrollPopAnimations() {
+  if (!document.body.classList.contains("home-page")) return;
+
+  // Also apply reveal class to lower home-page subsections so the whole home scroll feels cohesive
+  document.querySelectorAll("#chapter-foundation .sub-section, #chapter-foundation .page-pager-nav").forEach((el, idx) => {
+    if (!el.classList.contains("home-pop-reveal")) {
+      el.classList.add("home-pop-reveal");
+      el.setAttribute("data-reveal-delay", String((idx % 3) * 60));
+    }
+  });
+
+  const targets = Array.from(document.querySelectorAll(".home-pop-reveal"));
+  if (!targets.length) return;
+
+  const revealEl = (el) => {
+    if (el.classList.contains("is-visible")) return;
+    const delay = Number(el.getAttribute("data-reveal-delay") || 0);
+    el.style.transitionDelay = `${delay}ms`;
+    el.classList.add("is-visible");
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(revealEl);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          revealEl(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.08,
+      rootMargin: "0px 0px -24px 0px"
+    }
+  );
+
+  targets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      revealEl(el);
+    } else {
+      observer.observe(el);
+    }
+  });
+
+  // Safety fallback: reveal any elements above or within viewport on scroll
+  const checkAboveFold = () => {
+    targets.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          revealEl(el);
+          observer.unobserve(el);
+        }
+      }
+    });
+  };
+  window.addEventListener("scroll", checkAboveFold, { passive: true });
+}
+
 

@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- 6-Color Cube Top Accent Strip -->
   <div class="cube-color-strip" aria-hidden="true">
@@ -34,8 +34,7 @@
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="index.html" class="nav-link active">ホーム</a>
-        <a href="apps.html?app=solver" class="nav-link">揃える</a>
-        <a href="beginner.html" class="nav-link">初心者向け7ステップを学ぶ</a>
+        <a href="beginner.html" class="nav-link">初心者向け7ステップ</a>
         <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
         <a href="cfop.html" class="nav-link">手順表</a>
         <a href="glossary.html" class="nav-link">用語</a>
@@ -51,9 +50,8 @@
       <div class="toc-card">
         <div class="toc-heading">コンテンツ一覧</div>
         <ul class="toc-list">
-          <li><a href="apps.html?app=solver" class="toc-link">0. アプリで揃える</a></li>
-          <li><a href="index.html#chapter-foundation" class="toc-link">1. 揃え方を学ぶ（基礎・記号）</a></li>
-          <li><a href="beginner.html" class="toc-link">2. 初心者向け7ステップ</a></li>
+          <li><a href="beginner.html" class="toc-link">1. 初心者向け7ステップを学ぶ</a></li>
+          <li><a href="index.html#chapter-foundation" class="toc-link">2. 基礎構造・配色・回転記号</a></li>
           <li><a href="methods.html" class="toc-link">3. 別解法と2×2と4×4</a></li>
           <li><a href="cfop.html" class="toc-link">4. 手順表（CFOP・模様）</a></li>
           <li><a href="glossary.html" class="toc-link">5. 用語（スピードキューブ辞典）</a></li>
@@ -61,7 +59,7 @@
 
         <div class="toc-heading" style="margin-top:16px;">このページの目次</div>
         <ul class="toc-list">
-          <li><a href="#sec-portal" class="toc-link">目的別メニュー</a></li>
+          <li><a href="#sec-portal" class="toc-link">学習メニュー</a></li>
           <li><a href="#sec-structure" class="toc-link">1.1 3種類のパーツと構造</a></li>
           <li><a href="#sec-colorscheme" class="toc-link">1.2 世界配色と日本配色の違い</a></li>
           <li><a href="#sec-impossible" class="toc-link">1.3 揃わない状態（1/12の法則）</a></li>
@@ -81,108 +79,63 @@
         </h1>
         <p class="philosophy-message-lead">
           ルービックキューブは、決して一部の天才だけができる特別な曲芸ではありません。26個の立体パーツが動く仕組み（構造）を知り、目で見て手が動く「視覚的なイメージ」を掴めば、誰でも必ず自力で6面を揃えられるようになります。<br>
-          <strong>GACHI CUBE（ガチキューブ）</strong>は、「手元の崩れたキューブを今すぐ揃えたい人」から「初めて自力で6面完成を目指す初心者」、そして「1秒でも速く解くためにCFOP・Roux・先読み理論を極めたい競技志向のプレイヤー」まで、<strong>文字だけの丸暗記ではなく、実際に回っている3Dキューブの途中経過を目で追いながら直感的に理解できる日本語の総合プラットフォーム</strong>を目指して作られました。
+          <strong>GACHI CUBE（ガチキューブ）</strong>は、「初めて自力で6面完成を目指す初心者」から「1秒でも速く解くためにCFOP・Roux・先読み理論を極めたい競技志向のプレイヤー」まで、<strong>文字だけの丸暗記ではなく、実際に回っている3Dキューブの途中経過を目で追いながら直感的に理解できる日本語の総合プラットフォーム</strong>を目指して作られました。
         </p>
         <div class="philosophy-pillars-grid">
           <div class="philosophy-pillar-box">
-            <div class="philosophy-pillar-num">OUR VISION 01</div>
+            <div class="philosophy-pillar-num">VISION 01</div>
             <div class="philosophy-pillar-title">丸暗記ではなく「動きの理由」を視覚化</div>
             <p class="philosophy-pillar-desc">
               静止画や記号の羅列だけでは伝わりにくい回転の途中経過を、全ページ連動の3Dバーチャルキューブと図解で直感的に体感できます。
             </p>
           </div>
           <div class="philosophy-pillar-box">
-            <div class="philosophy-pillar-num">OUR VISION 02</div>
+            <div class="philosophy-pillar-num">VISION 02</div>
             <div class="philosophy-pillar-title">最初の1面から世界水準の競技理論まで</div>
             <p class="philosophy-pillar-desc">
               初心者向け7ステップから、CFOP全119手順、Roux・ZZ・2×2・4×4まで、段階を飛ばさず体系的にステップアップできる構成を貫いています。
             </p>
           </div>
           <div class="philosophy-pillar-box">
-            <div class="philosophy-pillar-num">OUR VISION 03</div>
+            <div class="philosophy-pillar-num">VISION 03</div>
             <div class="philosophy-pillar-title">読むだけでなく「その場で試せる」実践環境</div>
             <p class="philosophy-pillar-desc">
-              カメラ読み取り＆展開図ソルバー、15秒インスペクショントレーナー、TPS計測タイマーをブラウザひとつでシームレスに利用できます。
+              記事内の手順プレイヤー、15秒インスペクショントレーナー、TPS計測タイマーをブラウザひとつでシームレスに利用できます。
             </p>
           </div>
+        </div>
+        <div class="home-scroll-cue">
+          <a href="#sec-portal" class="home-scroll-btn">スクロールして学習メニューを見る ↓</a>
         </div>
       </section>
 
       <!-- Clean Top Directory & Interactive 3D Cube Section -->
-      <section id="sec-portal" class="chapter-section" style="padding-top:26px;">
+      <section id="sec-portal" class="chapter-section home-pop-reveal" style="padding-top:26px;">
         <div class="chapter-header">
           <div class="chapter-title-block">
-            <h2>目的別メニュー（0〜5のステップから選ぶ）</h2>
+            <h2>学習メニュー（目的に合わせてステップを選ぶ）</h2>
           </div>
         </div>
 
         <p>
-          手元の崩れたキューブを今すぐアプリで揃えたい方、基礎から順番に揃え方を学びたい方、別解法や手順表・用語を調べたい方は、以下の <strong>0〜5 の目的別メニュー</strong>から選んでください（各カードの3Dキューブが実際の回転の途中経過を伴ってリアルタイムに動いています）。
+          まずは<strong>「初心者向け7ステップを学ぶ」</strong>から始めて、自力で6面を揃える楽しさを体験しましょう。すでに揃えられる方は、別解法やCFOP手順表・用語辞典へ進むことができます。
         </p>
 
-        <!-- Primary Branching Cards (0 to 5) with Live Animated 3D Cubes -->
+        <!-- Primary Branching Cards starting with Beginner 7 Steps -->
         <div class="portal-cards-grid">
-          <!-- 0. アプリで揃える -->
-          <a href="apps.html?app=solver" class="portal-page-card" data-portal-alg="R U R' U' F' U' F U" data-portal-caption="SOLVER">
+          <!-- 1. 初心者向け解き方を学ぶ -->
+          <a href="beginner.html" class="portal-page-card home-pop-reveal" data-reveal-delay="40" data-portal-alg="R U R' U'" data-portal-caption="7 STEPS">
             <div class="portal-card-body-flex">
               <div class="portal-live-visual">
                 <div class="cube-viewport portal-mini-cube-slot"></div>
-                <span class="portal-visual-caption">0. SOLVER</span>
-              </div>
-              <div class="portal-card-text-col">
-                <div class="portal-card-tag-row">
-                  <span class="portal-num-index">0</span>
-                  <span class="portal-badge-pill">カメラ読取＆展開図ソルバー</span>
-                </div>
-                <h3>0. アプリで揃える</h3>
-                <p>
-                  手元の崩れたキューブをWebカメラで光学スキャンするか、展開図に色を入力して、6面完成までの最短手順を即座に導出します。
-                </p>
-              </div>
-            </div>
-            <div class="card-cta">
-              <span>カメラ読取・ソルバー・3Dアプリ</span>
-              <span class="portal-cta-arrow">アプリを開く →</span>
-            </div>
-          </a>
-
-          <!-- 1. 揃え方を学ぶ -->
-          <a href="#chapter-foundation" class="portal-page-card" data-portal-alg="R U R2 F' U' F" data-portal-caption="FOUNDATION">
-            <div class="portal-card-body-flex">
-              <div class="portal-live-visual">
-                <div class="cube-viewport portal-mini-cube-slot"></div>
-                <span class="portal-visual-caption">1. BASICS</span>
+                <span class="portal-visual-caption">1. 7 STEPS</span>
               </div>
               <div class="portal-card-text-col">
                 <div class="portal-card-tag-row">
                   <span class="portal-num-index">1</span>
-                  <span class="portal-badge-pill">構造・配色・回転記号の図解</span>
+                  <span class="portal-badge-pill">最初に学ぶ・3D連動解説</span>
                 </div>
-                <h3>1. 揃え方を学ぶ</h3>
-                <p>
-                  なぜ1面ずつ揃えると崩れるのか？3種類のパーツの絶対ルール、世界標準配色、そして回転記号（R・U・F・Mなど）をイラストと3Dアニメで学びます。
-                </p>
-              </div>
-            </div>
-            <div class="card-cta">
-              <span>基礎構造と回転記号マスターへ（このページ下部）</span>
-              <span class="portal-cta-arrow">基礎を学ぶ ↓</span>
-            </div>
-          </a>
-
-          <!-- 2. 初心者向け7ステップ -->
-          <a href="beginner.html" class="portal-page-card" data-portal-alg="R U R' U'" data-portal-caption="7 STEPS">
-            <div class="portal-card-body-flex">
-              <div class="portal-live-visual">
-                <div class="cube-viewport portal-mini-cube-slot"></div>
-                <span class="portal-visual-caption">2. 7 STEPS</span>
-              </div>
-              <div class="portal-card-text-col">
-                <div class="portal-card-tag-row">
-                  <span class="portal-num-index">2</span>
-                  <span class="portal-badge-pill">3D連動・初心者向け完全解法</span>
-                </div>
-                <h3>2. 初心者向け7ステップ</h3>
+                <h3>初心者向け解き方を学ぶ（7ステップ）</h3>
                 <p>
                   下の白クロスから最後の6面完成までを7つのステップに分解。各手順の横にある3Dキューブを1手ずつ滑らかに動かしながら確実に揃えられます。
                 </p>
@@ -194,8 +147,32 @@
             </div>
           </a>
 
+          <!-- 2. 基礎知識・回転記号 -->
+          <a href="#chapter-foundation" class="portal-page-card home-pop-reveal" data-reveal-delay="120" data-portal-alg="R U R2 F' U' F" data-portal-caption="BASICS">
+            <div class="portal-card-body-flex">
+              <div class="portal-live-visual">
+                <div class="cube-viewport portal-mini-cube-slot"></div>
+                <span class="portal-visual-caption">2. BASICS</span>
+              </div>
+              <div class="portal-card-text-col">
+                <div class="portal-card-tag-row">
+                  <span class="portal-num-index">2</span>
+                  <span class="portal-badge-pill">構造・配色・回転記号の図解</span>
+                </div>
+                <h3>基礎構造・配色・回転記号を学ぶ</h3>
+                <p>
+                  なぜ1面ずつ揃えると崩れるのか？3種類のパーツの絶対ルール、世界標準配色、そして回転記号（R・U・F・Mなど）をイラストと3Dアニメで学びます。
+                </p>
+              </div>
+            </div>
+            <div class="card-cta">
+              <span>このページ下部の基礎解説へ</span>
+              <span class="portal-cta-arrow">基礎を読む ↓</span>
+            </div>
+          </a>
+
           <!-- 3. 別解法と2×2と4×4 -->
-          <a href="methods.html" class="portal-page-card" data-portal-alg="M' U M U2 M' U M" data-portal-caption="ROUX / 4x4">
+          <a href="methods.html" class="portal-page-card home-pop-reveal" data-reveal-delay="200" data-portal-alg="M' U M U2 M' U M" data-portal-caption="ROUX / 4x4">
             <div class="portal-card-body-flex">
               <div class="portal-live-visual">
                 <div class="cube-viewport portal-mini-cube-slot"></div>
@@ -206,7 +183,7 @@
                   <span class="portal-num-index">3</span>
                   <span class="portal-badge-pill">Roux・ZZ・2×2・4×4</span>
                 </div>
-                <h3>3. 別解法と2×2と4×4</h3>
+                <h3>別解法と2×2と4×4</h3>
                 <p>
                   解法の5大技術、CFOP・Roux・ZZ・Petrus・APBの比較、Roux法4ステップ、2×2（オルテガ法）と4×4（Yau法・パリティ手順）を網羅。
                 </p>
@@ -219,7 +196,7 @@
           </a>
 
           <!-- 4. 手順表 -->
-          <a href="cfop.html" class="portal-page-card" data-portal-alg="R U R' U' R' F R2 U' R' U' R U R' F'" data-portal-caption="CFOP 119">
+          <a href="cfop.html" class="portal-page-card home-pop-reveal" data-reveal-delay="280" data-portal-alg="R U R' U' R' F R2 U' R' U' R U R' F'" data-portal-caption="CFOP 119">
             <div class="portal-card-body-flex">
               <div class="portal-live-visual">
                 <div class="cube-viewport portal-mini-cube-slot"></div>
@@ -230,7 +207,7 @@
                   <span class="portal-num-index">4</span>
                   <span class="portal-badge-pill">CFOP全119手順＋模様12種</span>
                 </div>
-                <h3>4. 手順表</h3>
+                <h3>手順表</h3>
                 <p>
                   CFOP実戦理論（IT化・裏F2L・透視）と、ワンクリックで3D再生できるF2L 41・OLL 57・PLL 21の全手順表、面白い模様の作り方を収録。
                 </p>
@@ -243,7 +220,7 @@
           </a>
 
           <!-- 5. 用語 -->
-          <a href="glossary.html" class="portal-page-card" data-portal-alg="M2 E2 S2" data-portal-caption="GLOSSARY">
+          <a href="glossary.html" class="portal-page-card home-pop-reveal" data-reveal-delay="360" data-portal-alg="M2 E2 S2" data-portal-caption="GLOSSARY">
             <div class="portal-card-body-flex">
               <div class="portal-live-visual">
                 <div class="cube-viewport portal-mini-cube-slot"></div>
@@ -254,7 +231,7 @@
                   <span class="portal-num-index">5</span>
                   <span class="portal-badge-pill">検索フィルター付き用語辞典</span>
                 </div>
-                <h3>5. 用語</h3>
+                <h3>用語</h3>
                 <p>
                   「IT化」「裏F2L」「空スロット」「鍵穴」「透視」「AUF」「EO」「セクシームーブ」「スレッジハンマー」「パリティ」「TPS / HTM / STM」など75語以上を解説。
                 </p>
@@ -268,7 +245,7 @@
         </div>
 
         <!-- Compact 3D Virtual Cube Preview Box inside Top Page -->
-        <div style="margin-top:22px;background:#f7fbff;border:1px solid #c5ddf0;border-radius:8px;padding:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+        <div class="home-pop-reveal" data-reveal-delay="120" style="margin-top:22px;background:#f7fbff;border:1px solid #c5ddf0;border-radius:8px;padding:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
           <div class="hero-cube-stage" style="padding:14px;min-width:240px;">
             <div id="hero-cube-viewport" class="cube-viewport" style="width:185px;height:185px;" title="ドラッグで角度を変えられます"></div>
             <div id="hero-alg-status" style="font-family:var(--font-mono);font-size:0.76rem;color:#69f0ae;text-align:center;">
@@ -413,9 +390,6 @@
                 他のすべてが揃っているのに、<strong>エッジ2個だけ、またはコーナー2個だけが入れ替わっている</strong>状態。3×3×3では「エッジ2個とコーナー2個の同時交換（T-Permなど）」や「3点交換（U-Permなど）」は可能ですが、2個だけの単独交換は不可能です。
               </p>
             </div>
-          </div>
-          <div style="margin-top:12px;">
-            <a href="apps.html?app=solver" class="btn btn-sm btn-primary">手元のキューブが揃う状態か「6面ソルバー＆パリティ診断アプリ」でチェックする →</a>
           </div>
         </div>
 
@@ -774,7 +748,6 @@
       </div>
       <div class="footer-links">
         <a href="index.html">ホーム</a>
-        <a href="apps.html?app=solver">揃える（3D・カメラ・展開図）</a>
         <a href="beginner.html">初心者向け7ステップを学ぶ</a>
         <a href="methods.html">別解法と2×2と4×4</a>
         <a href="cfop.html">手順表（F2L・OLL・PLL）</a>

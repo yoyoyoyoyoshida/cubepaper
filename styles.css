@@ -1574,37 +1574,49 @@ code, .alg-code, .code-tag {
    ========================================================================== */
 .philosophy-hero-card {
   position: relative;
-  background-color: #1e4b75;
+  background-color: #183b5c;
   color: #ffffff;
-  border-radius: 10px;
-  padding: 28px 32px;
-  margin-bottom: 26px;
+  border-radius: 14px;
+  padding: 40px 38px 34px;
+  margin-bottom: 32px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(15, 41, 66, 0.12);
-  border: 1px solid #163a5c;
+  box-shadow: 0 12px 32px rgba(15, 41, 66, 0.14);
+  border: 1px solid #13304b;
+  animation: homeHeroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes homeHeroEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .philosophy-headline {
-  font-size: clamp(1.36rem, 2.3vw, 1.75rem);
+  font-size: clamp(1.48rem, 2.5vw, 1.92rem);
   font-weight: 900;
-  line-height: 1.45;
+  line-height: 1.48;
   color: #ffffff;
-  margin-bottom: 14px;
-  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+  letter-spacing: -0.015em;
 }
 
 .philosophy-headline span {
   color: #93c5fd;
   text-decoration: underline;
-  text-decoration-color: rgba(147, 197, 253, 0.55);
-  text-underline-offset: 6px;
+  text-decoration-color: rgba(147, 197, 253, 0.5);
+  text-underline-offset: 7px;
 }
 
 .philosophy-message-lead {
-  font-size: 0.96rem;
-  line-height: 1.9;
+  font-size: 0.98rem;
+  line-height: 1.95;
   color: #f1f5f9;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .philosophy-pillars-grid {
@@ -1614,16 +1626,16 @@ code, .alg-code, .code-tag {
 }
 
 .philosophy-pillar-box {
-  background-color: #163a5c;
-  border: 1px solid #2b5c8a;
-  border-radius: 8px;
-  padding: 15px 16px;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  background-color: #13304b;
+  border: 1px solid #265078;
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s ease;
 }
 
 .philosophy-pillar-box:hover {
-  transform: translateY(-2px);
-  background-color: #12314f;
+  transform: translateY(-3px);
+  background-color: #10283f;
 }
 
 .philosophy-pillar-num {
@@ -1631,7 +1643,7 @@ code, .alg-code, .code-tag {
   font-size: 0.74rem;
   font-weight: 800;
   color: #93c5fd;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   letter-spacing: 0.05em;
 }
 
@@ -1643,10 +1655,36 @@ code, .alg-code, .code-tag {
 }
 
 .philosophy-pillar-desc {
-  font-size: 0.82rem;
-  line-height: 1.65;
+  font-size: 0.83rem;
+  line-height: 1.68;
   color: #e2e8f0;
   margin: 0;
+}
+
+.home-scroll-cue {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.home-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  background-color: #ffffff;
+  color: #183b5c;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 10px 22px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: transform 0.22s cubic-bezier(0.34, 1.5, 0.64, 1), background-color 0.2s ease;
+}
+
+.home-scroll-btn:hover {
+  transform: translateY(2px) scale(1.03);
+  background-color: #f0f7fc;
 }
 
 .portal-num-index {
@@ -1662,12 +1700,42 @@ code, .alg-code, .code-tag {
   border-radius: 6px;
 }
 
+/* Home Page ONLY: Springy Pop-in Reveal on Scroll ("ポワン"と動的に表示) */
+.home-page .home-pop-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.94);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.34, 1.45, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.home-page .home-pop-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.home-page .home-pop-reveal .btn,
+.home-page .home-pop-reveal .card-cta {
+  transition:
+    opacity 0.45s ease 0.12s,
+    transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-pop-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 768px) {
   .philosophy-pillars-grid {
     grid-template-columns: 1fr;
   }
   .philosophy-hero-card {
-    padding: 22px 18px;
+    padding: 24px 18px;
   }
 }
 
