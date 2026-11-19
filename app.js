@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CubePaper Interactive Engine & Web Apps Suite (Multi-Page Architecture)
+   GACHI CUBE Interactive Engine & Web Apps Suite (Multi-Page Architecture)
    - Full 3x3x3 State Model & Move Parser (R, L, U, D, F, B, M, E, S, r, l, u, d, f, b, x, y, z)
    - Interactive 3D CSS Cube Renderer & Drag Orbit Controller
    - Algorithm Step-by-Step Player (START / 1..N / GOAL)
@@ -646,7 +646,7 @@ function initInlineStepPlayers() {
    3. Beginner Lesson "✨ できた！" Checkpoints with LocalStorage Persistence
    -------------------------------------------------------------------------- */
 function initDekitaButtons() {
-  const STORAGE_KEY = "cubepaper_dekita_progress_v1";
+  const STORAGE_KEY = "gachicube_dekita_progress_v1";
   let savedMap = {};
   try {
     savedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");

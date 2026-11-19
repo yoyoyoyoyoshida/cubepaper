@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CubePaper Data Store (Algorithms, OLL 57, PLL 21, F2L 41, Patterns, Glossary)
+   GACHI CUBE Data Store (Algorithms, OLL 57, PLL 21, F2L 41, Patterns, Glossary)
    ========================================================================== */
 
 window.CUBE_DATA = {
