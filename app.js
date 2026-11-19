@@ -625,10 +625,7 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
       <div class="slide-modal-card" style="max-width:560px;" role="dialog" aria-modal="true">
         <div class="slide-modal-header">
           <strong style="font-size:1.05rem;">3Dバーチャルキューブ手順再生</strong>
-          <div style="display:flex;gap:8px;">
-            <a id="floating-3d-open-full" href="apps.html" class="btn btn-sm">専用アプリ画面で開く</a>
-            <button class="btn btn-sm" id="floating-3d-close">閉じる</button>
-          </div>
+          <button class="btn btn-sm" id="floating-3d-close">閉じる</button>
         </div>
         <div class="slide-modal-body" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
           <div style="background:#1d2833;border-radius:8px;padding:14px;width:100%;display:flex;flex-direction:column;align-items:center;">
@@ -639,10 +636,19 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
               <code id="floating-3d-alg-label" style="font-size:0.9rem;"></code>
               <div style="display:flex;gap:5px;">
-                <button class="alg-btn" id="floating-3d-prev">│◀</button>
+                <button class="alg-btn" id="floating-3d-prev" title="1手戻る">│◀</button>
                 <button class="alg-btn play-btn" id="floating-3d-play">▶ 再生</button>
-                <button class="alg-btn" id="floating-3d-next">▶│</button>
-                <button class="alg-btn" id="floating-3d-reset">↺</button>
+                <button class="alg-btn" id="floating-3d-next" title="1手進む">▶│</button>
+                <button class="alg-btn" id="floating-3d-reset" title="最初に戻す">↺</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--text-secondary);">再生スピード:</span>
+              <div id="floating-3d-speed-group" style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-sm" data-sim-speed="0.5">0.5x ゆっくり</button>
+                <button type="button" class="btn btn-sm btn-primary" data-sim-speed="1">1.0x 標準</button>
+                <button type="button" class="btn btn-sm" data-sim-speed="1.5">1.5x 速い</button>
+                <button type="button" class="btn btn-sm" data-sim-speed="2">2.0x 高速</button>
               </div>
             </div>
             <div id="floating-3d-pills" class="alg-step-pills"></div>
@@ -653,18 +659,27 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     document.body.appendChild(modal);
 
     document.getElementById("floating-3d-close").addEventListener("click", () => {
-      if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+      if (window.__floatingSimTimer) {
+        clearInterval(window.__floatingSimTimer);
+        window.__floatingSimTimer = null;
+      }
       modal.classList.remove("open");
     });
     modal.addEventListener("click", e => {
       if (e.target === modal) {
-        if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+        if (window.__floatingSimTimer) {
+          clearInterval(window.__floatingSimTimer);
+          window.__floatingSimTimer = null;
+        }
         modal.classList.remove("open");
       }
     });
   }
 
-  if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+  if (window.__floatingSimTimer) {
+    clearInterval(window.__floatingSimTimer);
+    window.__floatingSimTimer = null;
+  }
   modal.classList.add("open");
 
   const viewport = document.getElementById("floating-3d-viewport");
@@ -674,23 +689,38 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
   const effectiveSetup = setupStr !== undefined ? setupStr : RubiksCubeState.invertAlg(algStr);
   let curStep = 0;
 
+  const speedMap = {
+    "0.5": { animMs: 460, stepMs: 700 },
+    "1": { animMs: 240, stepMs: 360 },
+    "1.5": { animMs: 150, stepMs: 230 },
+    "2": { animMs: 100, stepMs: 150 }
+  };
+  let activeSpeedKey = window.__floatingSimSpeed || "1";
+
+  const speedBtns = modal.querySelectorAll("[data-sim-speed]");
+  const updateSpeedUi = () => {
+    speedBtns.forEach(b => {
+      const isAct = b.getAttribute("data-sim-speed") === activeSpeedKey;
+      b.classList.toggle("btn-primary", isAct);
+    });
+  };
+  updateSpeedUi();
+
   document.getElementById("floating-3d-alg-label").textContent = algStr;
-  const fullLink = document.getElementById("floating-3d-open-full");
-  if (fullLink) {
-    const p = new URLSearchParams({ app: "simulator", alg: algStr, setup: effectiveSetup });
-    fullLink.href = `apps.html?${p.toString()}`;
-  }
+
+  const getTiming = () => speedMap[activeSpeedKey] || speedMap["1"];
 
   const syncStep = (s, useAnim = false) => {
     const prevStep = curStep;
     curStep = Math.max(0, Math.min(tokens.length, s));
     renderPills();
+    const { animMs } = getTiming();
     if (useAnim && curStep === prevStep + 1) {
-      renderer.animateMoveToken(tokens[prevStep], 240);
+      renderer.animateMoveToken(tokens[prevStep], animMs);
       return;
     }
     if (useAnim && curStep === prevStep - 1) {
-      renderer.animateMoveToken(RubiksCubeState.invertToken(tokens[curStep]), 240);
+      renderer.animateMoveToken(RubiksCubeState.invertToken(tokens[curStep]), animMs);
       return;
     }
     cube.reset("yellowTop");
@@ -705,7 +735,7 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     const sp = document.createElement("span");
     sp.className = `alg-move-pill ${curStep === 0 ? "active" : "done"}`;
     sp.textContent = "START";
-    sp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0, false); };
+    sp.onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(0, false); };
     pillsEl.appendChild(sp);
 
     tokens.forEach((t, i) => {
@@ -713,20 +743,24 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
       const n = i + 1;
       p.className = `alg-move-pill ${curStep === n ? "active" : curStep > n ? "done" : ""}`;
       p.textContent = `${n}: ${t}`;
-      p.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(n, Math.abs(n - curStep) === 1); };
+      p.onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(n, Math.abs(n - curStep) === 1); };
       pillsEl.appendChild(p);
     });
 
     const gp = document.createElement("span");
     gp.className = `alg-move-pill ${curStep === tokens.length ? "active" : ""}`;
     gp.textContent = "GOAL";
-    gp.onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(tokens.length, false); };
+    gp.onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(tokens.length, false); };
     pillsEl.appendChild(gp);
   };
 
   const startAuto = () => {
-    if (window.__floatingSimTimer) clearInterval(window.__floatingSimTimer);
+    if (window.__floatingSimTimer) {
+      clearInterval(window.__floatingSimTimer);
+      window.__floatingSimTimer = null;
+    }
     if (curStep >= tokens.length) syncStep(0, false);
+    const { stepMs } = getTiming();
     window.__floatingSimTimer = setInterval(() => {
       if (curStep >= tokens.length) {
         clearInterval(window.__floatingSimTimer);
@@ -734,12 +768,23 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
         return;
       }
       syncStep(curStep + 1, true);
-    }, 360);
+    }, stepMs);
   };
 
-  document.getElementById("floating-3d-prev").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep - 1, true); };
-  document.getElementById("floating-3d-next").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(curStep + 1, true); };
-  document.getElementById("floating-3d-reset").onclick = () => { clearInterval(window.__floatingSimTimer); syncStep(0, false); };
+  speedBtns.forEach(btn => {
+    btn.onclick = () => {
+      activeSpeedKey = btn.getAttribute("data-sim-speed") || "1";
+      window.__floatingSimSpeed = activeSpeedKey;
+      updateSpeedUi();
+      if (window.__floatingSimTimer) {
+        startAuto();
+      }
+    };
+  });
+
+  document.getElementById("floating-3d-prev").onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(curStep - 1, true); };
+  document.getElementById("floating-3d-next").onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(curStep + 1, true); };
+  document.getElementById("floating-3d-reset").onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(0, false); };
   document.getElementById("floating-3d-play").onclick = startAuto;
 
   syncStep(0, false);

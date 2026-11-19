@@ -519,7 +519,6 @@ code, .alg-code, .code-tag {
   background-color: var(--mt-primary-bg);
   color: var(--mt-primary-dark);
   font-weight: 700;
-  border-left: 3px solid var(--mt-primary);
 }
 
 /* ==========================================================================
@@ -2186,7 +2185,6 @@ code, .alg-code, .code-tag {
 .alg-case-card {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--mt-primary);
   border-radius: var(--radius-sm);
   padding: 15px;
   display: flex;
@@ -2251,7 +2249,6 @@ code, .alg-code, .code-tag {
 .glossary-item {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--mt-primary);
   border-radius: var(--radius-sm);
   padding: 15px;
 }
@@ -2328,7 +2325,6 @@ code, .alg-code, .code-tag {
 .site-footer {
   background-color: #263238;
   color: #eceff1;
-  border-top: 3px solid var(--mt-primary);
   padding: 28px 0;
 }
 
