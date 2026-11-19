@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>実践Webアプリスイート（3Dバーチャルキューブ・6面ソルバー・クロストレーナー・競技タイマー） — CubePaper</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 6-Color Cube Top Accent Strip -->
+  <div class="cube-color-strip" aria-hidden="true">
+    <span class="c-red"></span>
+    <span class="c-orange"></span>
+    <span class="c-yellow"></span>
+    <span class="c-green"></span>
+    <span class="c-blue"></span>
+    <span class="c-white"></span>
+  </div>
+
+  <!-- Sticky Global Multi-Page Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="CubePaper Logo" class="brand-logo">
+        <div class="brand-title-group">
+          <span class="brand-name">CubePaper</span>
+          <span class="brand-tagline">RUBIK'S CUBE &amp; SPEEDCUBING ENCYCLOPEDIA</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="index.html" class="nav-pill">🏠 トップ &amp; 基礎</a>
+        <a href="beginner.html" class="nav-pill">🔰 初心者7ステップ</a>
+        <a href="methods.html" class="nav-pill">🧭 解法体系・Roux・2x2・4x4</a>
+        <a href="cfop.html" class="nav-pill">⚡ CFOP・手順表・選び方</a>
+        <a href="apps.html" class="nav-pill nav-pill-cta active">🎮 Webアプリ (4種)</a>
+        <a href="glossary.html" class="nav-pill">📖 用語大辞典</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb-inner">
+      <a href="index.html">🏠 トップ</a>
+      <span class="sep">›</span>
+      <span class="current">PAGE 05: 実践Webアプリスイート（3Dバーチャルキューブ・6面ソルバー・クロストレーナー・競技タイマー）</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <div class="page-layout">
+
+    <!-- Left Sticky Navigation -->
+    <aside class="toc-sidebar" aria-label="Webアプリ選択メニュー">
+      <div class="toc-card">
+        <div class="toc-heading">📂 全6ページ画面遷移メニュー</div>
+        <ul class="toc-list">
+          <li><a href="index.html" class="toc-link">1. トップ＆基礎知識・回転記号</a></li>
+          <li><a href="beginner.html" class="toc-link">2. 3×3初心者解法（7ステップ図解）</a></li>
+          <li><a href="methods.html" class="toc-link">3. 解法体系・Roux・2×2・4×4攻略</a></li>
+          <li><a href="cfop.html" class="toc-link">4. CFOP完全攻略・手順表・選び方</a></li>
+          <li><a href="apps.html" class="toc-link active">5. 実践Webアプリスイート（全4種）</a></li>
+          <li><a href="glossary.html" class="toc-link">6. スピードキューブ用語大辞典</a></li>
+        </ul>
+
+        <div class="toc-heading" style="margin-top:16px;">🎮 搭載アプリ切替</div>
+        <ul class="toc-list">
+          <li><a href="apps.html?app=simulator" class="toc-link">・App 1: 3Dバーチャル＆1手再生</a></li>
+          <li><a href="apps.html?app=solver" class="toc-link">・App 2: 6面色入力ソルバー＆診断</a></li>
+          <li><a href="apps.html?app=cross" class="toc-link">・App 3: クロス＆15秒トレーナー</a></li>
+          <li><a href="apps.html?app=timer" class="toc-link">・App 4: 競技タイマー＆TPS計算機</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Primary Content Area -->
+    <main class="main-content">
+
+      <section id="section-apps" class="chapter-section" style="padding-top:24px;">
+        <div class="chapter-header">
+          <div class="chapter-num-badge">05</div>
+          <div class="chapter-title-block">
+            <span class="chapter-kicker">CHAPTER 05 • INTERACTIVE SPEEDCUBING WEB APPS SUITE</span>
+            <h2>実践Webアプリスイート（ブラウザでそのまま動く4大専用ツール）</h2>
+          </div>
+        </div>
+
+        <p>
+          手順の1手ずつの動きを360度自由な角度から確認できる<strong>「3Dバーチャルキューブ＆ステップシミュレーター」</strong>、手元の崩れたキューブの配色を入力して最短解答や物理的パリティ（組立ミス）を診断できる<strong>「6面ソルバー＆パリティ診断機」</strong>、8手以内のD面クロスと15秒インスペクションを鍛える<strong>「クロストレーナー」</strong>、そして<strong>「競技スピードタイマー（ao5計測）＆TPS計算機」</strong>の4つのアプリを搭載しています。
+        </p>
+
+        <div class="app-shell">
+          <!-- App Switcher Tabs -->
+          <div class="app-header-bar">
+            <div class="app-tabs-nav" role="tablist">
+              <button class="app-tab-btn active" data-app-target="app-panel-simulator">🧊 App 1: 3Dバーチャルキューブ＆手順再生</button>
+              <button class="app-tab-btn" data-app-target="app-panel-solver">📷 App 2: 6面色入力ソルバー＆パリティ診断</button>
+              <button class="app-tab-btn" data-app-target="app-panel-cross">🎯 App 3: D面クロス＆15秒先読みトレーナー</button>
+              <button class="app-tab-btn" data-app-target="app-panel-timer">⏱️ App 4: 競技スピードタイマー＆TPS計算機</button>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               APP 1: 3D Virtual Cube & Algorithm Step Simulator
+               ============================================================ -->
+          <div id="app-panel-simulator" class="app-panel active">
+            <div class="sim-layout">
+              <!-- Left: 3D Stage -->
+              <div class="sim-stage-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                  <span id="sim-status-label" style="font-family:var(--font-mono);font-size:0.82rem;color:var(--cube-yellow);">ステップ: 0 / 7</span>
+                  <span id="sim-live-timer" style="font-family:var(--font-mono);font-size:0.95rem;font-weight:800;color:#69f0ae;">0.00s</span>
+                </div>
+
+                <div id="sim-cube-viewport" class="cube-viewport" title="ドラッグで360度回転できます"></div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                  <button class="btn btn-sm btn-dark" id="sim-view-iso">📐 斜め視点</button>
+                  <button class="btn btn-sm btn-dark" id="sim-view-front">👁️ 正面視点</button>
+                  <button class="btn btn-sm btn-yellow" id="sim-btn-scramble">🔀 シャッフルしてタイム計測ゲーム開始</button>
+                  <button class="btn btn-sm btn-primary" id="sim-btn-reset">↺ リセット</button>
+                </div>
+              </div>
+
+              <!-- Right: Step Player & Pro Move Pad -->
+              <div>
+                <h3 style="color:#ffffff;font-size:1.15rem;margin-bottom:6px;">① アルゴリズム1手送りプレーヤー（START / 1..N / GOAL）</h3>
+                <p style="font-size:0.84rem;color:var(--text-muted-on-dark);margin-bottom:10px;">
+                  好きな回転記号を入力して「手順を反映」を押すか、各解説ページの「▶ 3Dで再生」ボタンから呼び出すと、1手ずつ立体キューブの動きを確認できます。
+                </p>
+
+                <div style="display:flex;gap:8px;margin-bottom:12px;">
+                  <input type="text" id="sim-alg-input" value="R U R' U R U2' R'" style="flex:1;background:#111315;border:1px solid #343a40;color:#fff;padding:10px 12px;border-radius:6px;font-family:var(--font-mono);font-size:0.95rem;">
+                  <button class="btn btn-sm btn-yellow" id="sim-btn-apply-input">手順を反映</button>
+                </div>
+
+                <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:14px;margin-bottom:18px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                    <span style="font-size:0.82rem;font-weight:700;color:var(--cube-yellow);">⏯ コマ送りコントロール（番号ピルをクリックでその手数へ直接ジャンプ）</span>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-sm btn-dark" id="sim-btn-prev">│◀ 1手戻る</button>
+                      <button class="btn btn-sm btn-primary" id="sim-btn-play">▶ 自動再生 / 停止</button>
+                      <button class="btn btn-sm btn-dark" id="sim-btn-next">1手進む ▶│</button>
+                    </div>
+                  </div>
+                  <div id="sim-step-pills" class="alg-step-pills"></div>
+                </div>
+
+                <h3 style="color:#ffffff;font-size:1.05rem;margin-bottom:8px;">② バーチャルキューブ Proコントローラー（直接回転パッド）</h3>
+                <p style="font-size:0.8rem;color:var(--text-muted-on-dark);margin-bottom:8px;">
+                  「🔀 シャッフル」を押したあと、下の回転ボタンを押した瞬間に自動でタイマーがスタートし、6面が揃うと自動でストップします。
+                </p>
+                <div class="move-pad-grid">
+                  <button class="move-pad-btn" data-sim-move="R">R</button>
+                  <button class="move-pad-btn" data-sim-move="R'">R'</button>
+                  <button class="move-pad-btn" data-sim-move="U">U</button>
+                  <button class="move-pad-btn" data-sim-move="U'">U'</button>
+                  <button class="move-pad-btn" data-sim-move="F">F</button>
+                  <button class="move-pad-btn" data-sim-move="F'">F'</button>
+                  <button class="move-pad-btn" data-sim-move="L">L</button>
+                  <button class="move-pad-btn" data-sim-move="L'">L'</button>
+                  <button class="move-pad-btn" data-sim-move="D">D</button>
+                  <button class="move-pad-btn" data-sim-move="D'">D'</button>
+                  <button class="move-pad-btn" data-sim-move="B">B</button>
+                  <button class="move-pad-btn" data-sim-move="B'">B'</button>
+                  <button class="move-pad-btn" data-sim-move="M">M</button>
+                  <button class="move-pad-btn" data-sim-move="M'">M'</button>
+                  <button class="move-pad-btn" data-sim-move="M2">M2</button>
+                  <button class="move-pad-btn" data-sim-move="r">r (Rw)</button>
+                  <button class="move-pad-btn" data-sim-move="r'">r'</button>
+                  <button class="move-pad-btn" data-sim-move="x">x (持替)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               APP 2: 6-Face Color Input / Optical Scan Solver & Validator
+               ============================================================ -->
+          <div id="app-panel-solver" class="app-panel">
+            <h3 style="color:#ffffff;font-size:1.25rem;margin-bottom:6px;">📷 6面展開図カラー入力＆光学スキャンソルバー（完成不可能パリティ診断機能付き）</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted-on-dark);margin-bottom:16px;">
+              下の6色パレットから色を選んで展開図のマスをクリックして手元のキューブの配色を入力するか、「📷 カメラ光学スキャン（デモ）」「🎲 テスト用崩し状態を読込」を押してから<strong>「🔍 解析して最短手順を導出（Solve）」</strong>を押してください。パーツが1個だけ裏返っている等の<strong>物理的パリティ（6面完成不可能な組立エラー）</strong>も自動診断します。
+            </p>
+
+            <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;">
+              <div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--cube-yellow);margin-bottom:8px;">① 塗りたい色を選択（センターマスは固定です）</div>
+                <div class="color-palette-bar" style="margin-bottom:14px;">
+                  <div class="palette-swatch selected" data-swatch-color="Y" style="background:var(--cube-yellow);" title="黄色 (U面)"></div>
+                  <div class="palette-swatch" data-swatch-color="W" style="background:var(--cube-white);" title="白 (D面)"></div>
+                  <div class="palette-swatch" data-swatch-color="B" style="background:var(--cube-blue);" title="青 (F面)"></div>
+                  <div class="palette-swatch" data-swatch-color="G" style="background:var(--cube-green);" title="緑 (B面)"></div>
+                  <div class="palette-swatch" data-swatch-color="O" style="background:var(--cube-orange);" title="オレンジ (L面)"></div>
+                  <div class="palette-swatch" data-swatch-color="R" style="background:var(--cube-red);" title="赤 (R面)"></div>
+                </div>
+
+                <div id="solver-net-container" class="net-grid-2d"></div>
+              </div>
+
+              <div style="flex:1;min-width:290px;">
+                <div style="font-size:0.82rem;font-weight:700;color:var(--cube-yellow);margin-bottom:8px;">② スキャン・プリセット読込・解析アクション</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+                  <button class="btn btn-sm btn-yellow" id="solver-btn-camera">📷 カメラ光学スキャン読込</button>
+                  <button class="btn btn-sm btn-dark" id="solver-btn-sample-scramble">🎲 テスト用崩し状態（13手）</button>
+                  <button class="btn btn-sm btn-dark" id="solver-btn-sample-impossible">⚠️ 完成不可能なパリティ状態をセット</button>
+                  <button class="btn btn-sm btn-dark" id="solver-btn-reset">↺ 6面完成にリセット</button>
+                </div>
+
+                <button class="btn btn-primary" id="solver-btn-solve" style="width:100%;justify-content:center;padding:13px;font-size:1rem;margin-bottom:16px;">
+                  🔍 解析して最短手順を導出（Solve &amp; Parity Check）
+                </button>
+
+                <div id="solver-result-box" style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;min-height:110px;">
+                  上の展開図を編集するかプリセットボタンを押して、「解析（Solve）」を実行してください。導出された解答手順はワンクリックでApp 1の3Dシミュレーターへ転送してアニメーション再生できます。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               APP 3: D-Cross & 15s Inspection Trainer
+               ============================================================ -->
+          <div id="app-panel-cross" class="app-panel">
+            <h3 style="color:#ffffff;font-size:1.25rem;margin-bottom:6px;">🎯 D面クロス手数指定ドリル ＆ WCA公式15秒インスペクショントレーナー</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted-on-dark);margin-bottom:16px;">
+              CFOP法でSub-20〜Sub-10を達成するための最重要課題「インスペクション15秒以内にD面クロスを完全に読み切る練習」ができる専用トレーナーです。最初は<strong>3手〜4手</strong>から始め、頭の中でクロスが揃うイメージができてから「最適解を表示」で答え合わせしましょう。
+            </p>
+
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px;">
+              <label style="font-size:0.9rem;font-weight:700;">クロスの難易度（最短手数）：</label>
+              <select id="cross-depth-select" style="background:#111315;color:#fff;border:1px solid #343a40;padding:8px 12px;border-radius:6px;font-family:var(--font-mono);">
+                <option value="3">入門：3手で揃うクロス</option>
+                <option value="4">初級：4手で揃うクロス</option>
+                <option value="5" selected>中級：5手で揃うクロス</option>
+                <option value="6">上級：6手で揃うクロス（実戦平均）</option>
+                <option value="7">超上級：7手で揃うクロス</option>
+                <option value="8">極限：8手で揃うクロス（数学的最大手数）</option>
+              </select>
+              <button class="btn btn-sm btn-yellow" id="cross-btn-generate">🔄 新しいクロス問題を生成</button>
+              <button class="btn btn-sm btn-primary" id="cross-btn-reveal">💡 最適解（最短手順）を表示</button>
+            </div>
+
+            <div id="cross-scramble-display" style="background:#111315;border-left:4px solid var(--cube-yellow);padding:16px;border-radius:6px;font-family:var(--font-mono);font-size:1.12rem;font-weight:700;margin-bottom:16px;"></div>
+
+            <div id="cross-solution-display" style="background:#111315;border:1px solid #2b3035;padding:16px;border-radius:6px;margin-bottom:20px;"></div>
+
+            <div style="background:#111315;border:1px solid #2b3035;padding:18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+              <div>
+                <div style="font-weight:800;color:#ffffff;font-size:1.05rem;">⏰ WCA公式 15秒インスペクション・カウントダウン（8秒・12秒コール表示付き）</div>
+                <div style="font-size:0.84rem;color:var(--text-muted-on-dark);">公式大会と同じく残り7秒（8秒経過）と残り3秒（12秒経過）で警告表示が出ます。</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;">
+                <span id="cross-inspection-timer" style="font-family:var(--font-mono);font-size:2rem;font-weight:900;color:var(--cube-yellow);">15.0s</span>
+                <button class="btn btn-primary" id="cross-btn-inspection">▶ 15秒カウント開始 / リセット</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               APP 4: Pro Speed Timer (ao5/Mean) & TPS Calculator
+               ============================================================ -->
+          <div id="app-panel-timer" class="app-panel">
+            <h3 style="color:#ffffff;font-size:1.25rem;margin-bottom:6px;">⏱️ 競技スピードタイマー（WCAスクランブル・ao5自動集計）＆ TPS計算機</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted-on-dark);margin-bottom:14px;">
+              20手のWCA標準ランダムスクランブル生成、タイム計測、直近5回の最高・最低を除いた平均（<strong>ao5: Average of 5</strong>）、および総手数（STM）からの<strong>TPS（秒間回転数）自動算出</strong>を行えます。
+            </p>
+
+            <div style="background:#111315;border:1px solid #2b3035;padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <span style="font-size:0.75rem;color:var(--cube-yellow);font-weight:700;display:block;">WCA 3x3x3 SCRAMBLE (20 MOVES)</span>
+                <span id="timer-scramble-text" style="font-family:var(--font-mono);font-size:1.05rem;font-weight:700;color:#ffffff;"></span>
+              </div>
+              <button class="btn btn-sm btn-dark" id="timer-btn-new-scramble">🔄 新規スクランブル</button>
+            </div>
+
+            <div id="timer-main-clock" class="timer-big-display">0.00s</div>
+
+            <div style="display:flex;justify-content:center;gap:12px;margin-bottom:24px;">
+              <button class="btn btn-primary" id="timer-btn-start-stop" style="padding:14px 34px;font-size:1.1rem;">⏱️ 計測スタート / ストップ</button>
+              <button class="btn btn-dark" id="timer-btn-clear">🗑️ 履歴クリア</button>
+            </div>
+
+            <div class="card-grid-2">
+              <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+                  <div><span style="font-size:0.78rem;color:var(--text-muted-on-dark);">シングル自己ベスト</span><div id="stat-best" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:#69f0ae;">-</div></div>
+                  <div><span style="font-size:0.78rem;color:var(--text-muted-on-dark);">ao5 (直近5回平均)</span><div id="stat-ao5" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:var(--cube-yellow);">-</div></div>
+                  <div><span style="font-size:0.78rem;color:var(--text-muted-on-dark);">全体平均 (Mean)</span><div id="stat-ao12" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:#ffffff;">-</div></div>
+                </div>
+                <table class="data-table" style="min-width:100%;background:#181b20;color:#fff;">
+                  <thead>
+                    <tr>
+                      <th style="background:#212529;color:#adb5bd;">回</th>
+                      <th style="background:#212529;color:#adb5bd;">タイム</th>
+                      <th style="background:#212529;color:#adb5bd;">想定手数</th>
+                      <th style="background:#212529;color:#adb5bd;">実測TPS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="timer-history-tbody"></tbody>
+                </table>
+              </div>
+
+              <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;">
+                <h4 style="color:var(--cube-yellow);margin-bottom:8px;">⚡ STM / TPS（秒間回転数）シミュレーター</h4>
+                <p style="font-size:0.84rem;color:var(--text-muted-on-dark);margin-bottom:12px;">
+                  あなたの解法のおおよその総手数（CFOP平均: 55〜60 STM / Roux平均: 45〜48 STM）と目標タイムを入力すると、必要な秒間回転数（TPS）をリアルタイム計算します。
+                </p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+                  <div>
+                    <label style="font-size:0.78rem;color:var(--text-muted-on-dark);display:block;margin-bottom:4px;">1ソルブの総手数 (STM)</label>
+                    <input type="number" id="tps-stm-input" value="55" min="15" max="150" style="width:100%;background:#181b20;border:1px solid #343a40;color:#fff;padding:8px 10px;border-radius:6px;font-family:var(--font-mono);">
+                  </div>
+                  <div>
+                    <label style="font-size:0.78rem;color:var(--text-muted-on-dark);display:block;margin-bottom:4px;">完了タイム (秒)</label>
+                    <input type="number" id="tps-sec-input" value="10.0" step="0.1" min="1" max="300" style="width:100%;background:#181b20;border:1px solid #343a40;color:#fff;padding:8px 10px;border-radius:6px;font-family:var(--font-mono);">
+                  </div>
+                </div>
+                <div style="background:#181b20;padding:12px;border-radius:6px;border-left:4px solid #69f0ae;">
+                  <span style="font-size:0.78rem;color:var(--text-muted-on-dark);display:block;">必要回転スピード (Turns Per Second)</span>
+                  <strong id="tps-calc-result" style="font-family:var(--font-mono);font-size:1.25rem;color:#69f0ae;">5.50 TPS</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Page Pagination Footer -->
+        <nav class="page-pager-nav" aria-label="ページ送りナビゲーション">
+          <a href="cfop.html" class="pager-card">
+            <span class="pager-dir">← PREV PAGE (04 / 06)</span>
+            <span class="pager-title">⚡ CFOP完全攻略・F2L/OLL/PLL手順表・選び方</span>
+          </a>
+          <a href="glossary.html" class="pager-card next">
+            <span class="pager-dir">NEXT PAGE (06 / 06) →</span>
+            <span class="pager-title">📖 スピードキューブ用語大辞典（75語以上）</span>
+          </a>
+        </nav>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="CubePaper Logo">
+        <div>
+          <div style="font-weight:900;color:#ffffff;font-size:1.05rem;">CubePaper（キューブペーパー）</div>
+          <div style="font-size:0.8rem;color:var(--text-muted-on-dark);">ルービックキューブ完全攻略＆スピードキューブ総合大百科</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">🏠 トップ＆基礎</a>
+        <a href="beginner.html">🔰 初心者7ステップ</a>
+        <a href="methods.html">🧭 解法体系・Roux・2x2・4x4</a>
+        <a href="cfop.html">⚡ CFOP・手順表・選び方</a>
+        <a href="apps.html">🎮 Webアプリ(4種)</a>
+        <a href="glossary.html">📖 用語大辞典</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

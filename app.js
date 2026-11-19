@@ -1,12 +1,14 @@
 /* ==========================================================================
-   CubePaper Interactive Engine & Web Apps Suite
+   CubePaper Interactive Engine & Web Apps Suite (Multi-Page Architecture)
    - Full 3x3x3 State Model & Move Parser (R, L, U, D, F, B, M, E, S, r, l, u, d, f, b, x, y, z)
    - Interactive 3D CSS Cube Renderer & Drag Orbit Controller
    - Algorithm Step-by-Step Player (START / 1..N / GOAL)
+   - Cross-Page 3D Simulator Launcher & URL Query Parameter Router
+   - Interactive Lesson Slide Modal Viewer & LocalStorage Progress Tracker
    - App 1: 3D Virtual Cube & Step Simulator
-   - App 2: AI Camera / Color Input 6-Face Solver & Impossible State Validator
+   - App 2: 6-Face Color / Optical Scan Solver & Impossible State Validator
    - App 3: Cross & X-Cross Inspection Trainer (15s Countdown + Optimal Move Solver)
-   - App 4: Algorithm & Recognition Trainer + Pro Speed Timer (ao5/ao12/TPS)
+   - App 4: Pro Speed Timer (ao5/Mean/TPS Calculator)
    - Dynamic OLL/PLL SVG Generator & Glossary Search Filter
    ========================================================================== */
 
@@ -18,8 +20,6 @@ class RubiksCubeState {
 
   reset(scheme = this.scheme) {
     this.scheme = scheme;
-    // Standard speedcubing tutorial orientation: U=Yellow, D=White, F=Blue, B=Green, L=Orange, R=Red
-    // Or WCA standard scramble orientation: U=White, D=Yellow, F=Green, B=Blue, L=Orange, R=Red
     if (scheme === "whiteTop") {
       this.faces = {
         U: Array(9).fill("W"),
@@ -66,7 +66,6 @@ class RubiksCubeState {
     ];
   }
 
-  // Basic clockwise 90-degree moves
   moveU() {
     this.rotateFaceCW("U");
     const { F, R, B, L } = this.faces;
@@ -127,7 +126,6 @@ class RubiksCubeState {
     [L[6], L[3], L[0]] = tmp;
   }
 
-  // Slice Moves: M (follows L), E (follows D), S (follows F)
   moveM() {
     const { U, F, D, B } = this.faces;
     const tmp = [U[1], U[4], U[7]];
@@ -200,7 +198,6 @@ class RubiksCubeState {
     if (!token) return;
     const clean = token.trim();
     if (!clean) return;
-    // Match base (Rw, Lw, Uw, Dw, Fw, Bw or single letter) + modifier (2, 2', ')
     const m = clean.match(/^([RLUDFBMSrludfbxyz]w?)(2'?|'|3)?$/);
     if (!m) return;
     const base = m[1];
@@ -353,7 +350,6 @@ function createOLLSvg(ollCase) {
   const DARK = "#343a40";
   let svg = `<svg viewBox="0 0 100 100" width="64" height="64" aria-label="${ollCase.name}">`;
 
-  // Center 3x3 grid (from x=18..82, y=18..82, cell=20, gap=2)
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
       const idx = r * 3 + c;
@@ -364,7 +360,6 @@ function createOLLSvg(ollCase) {
     }
   }
 
-  // Side indicators (top, bottom, left, right)
   for (let i = 0; i < 3; i++) {
     const pos = 18 + i * 22;
     if (sides.top[i]) {
@@ -411,7 +406,6 @@ function createPLLSvg(pllCase) {
     pllCase.arrows.forEach(([fromIdx, toIdx]) => {
       const [x1, y1] = coords[fromIdx];
       const [x2, y2] = coords[toIdx];
-      // Shorten line ends slightly so arrowhead sits cleanly
       const dx = x2 - x1;
       const dy = y2 - y1;
       const len = Math.hypot(dx, dy) || 1;
@@ -432,18 +426,80 @@ function createPLLSvg(pllCase) {
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
   initHeroCube();
+  initVirtualSimulatorApp();
   initInlineStepPlayers();
   initDekitaButtons();
+  initLessonSlideModal();
   initAlgorithmDatabaseRender();
   initPatternsRender();
   initGlossarySystem();
   initAppTabs();
-  initVirtualSimulatorApp();
   initCameraSolverApp();
   initCrossTrainerApp();
   initTimerAndAlgTrainerApp();
   initScrollSpyTOC();
+  handleQueryRouting();
 });
+
+/* --------------------------------------------------------------------------
+   0. Cross-Page 3D Simulator Launcher & URL Query Router
+   -------------------------------------------------------------------------- */
+window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") => {
+  if (typeof window.__internalLoadSimulator === "function") {
+    const simViewport = document.getElementById("sim-cube-viewport");
+    if (simViewport) {
+      simViewport.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    const tab1 = document.querySelector("[data-app-target='app-panel-simulator']");
+    if (tab1) tab1.click();
+    window.__internalLoadSimulator(algStr, setupStr);
+    setTimeout(() => {
+      document.getElementById("sim-btn-play")?.click();
+    }, 350);
+  } else {
+    // Navigate to dedicated apps.html with query parameters
+    const params = new URLSearchParams();
+    params.set("app", "simulator");
+    params.set("alg", algStr);
+    if (setupStr) params.set("setup", setupStr);
+    window.location.href = `apps.html?${params.toString()}`;
+  }
+};
+
+function handleQueryRouting() {
+  const params = new URLSearchParams(window.location.search);
+  const appParam = params.get("app");
+  const algParam = params.get("alg");
+  const setupParam = params.get("setup") || "";
+  const qParam = params.get("q");
+
+  if (appParam) {
+    const map = {
+      simulator: "app-panel-simulator",
+      solver: "app-panel-solver",
+      cross: "app-panel-cross",
+      timer: "app-panel-timer"
+    };
+    const targetId = map[appParam] || appParam;
+    const tabBtn = document.querySelector(`[data-app-target='${targetId}']`);
+    if (tabBtn) tabBtn.click();
+  }
+
+  if (algParam && typeof window.__internalLoadSimulator === "function") {
+    window.__internalLoadSimulator(algParam, setupParam);
+    setTimeout(() => {
+      document.getElementById("sim-btn-play")?.click();
+    }, 450);
+  }
+
+  if (qParam) {
+    const searchInput = document.getElementById("glossary-search");
+    if (searchInput) {
+      searchInput.value = qParam;
+      searchInput.dispatchEvent(new Event("input"));
+    }
+  }
+}
 
 /* --------------------------------------------------------------------------
    1. Hero Interactive Cube
@@ -482,7 +538,7 @@ function initHeroCube() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Inline Algorithm Step-by-Step Players (daaoka style: │◀ ▶ ▶│ ↺)
+   2. Inline Algorithm Step-by-Step Players (│◀ ▶ ▶│ ↺)
    -------------------------------------------------------------------------- */
 function initInlineStepPlayers() {
   document.querySelectorAll(".inline-alg-player").forEach(playerEl => {
@@ -531,7 +587,9 @@ function initInlineStepPlayers() {
       stopAutoPlay();
       currentStep = Math.max(0, Math.min(tokens.length, targetStep));
       renderPills();
-      // Also sync with main simulator if button clicked
+      if (typeof window.__internalSyncSimStep === "function") {
+        window.__internalSyncSimStep(algStr, setupStr, currentStep);
+      }
     };
 
     const stopAutoPlay = () => {
@@ -558,6 +616,9 @@ function initInlineStepPlayers() {
         }
         if (currentStep >= tokens.length) currentStep = 0;
         renderPills();
+        if (typeof window.__internalSyncSimStep === "function") {
+          window.__internalSyncSimStep(algStr, setupStr, currentStep);
+        }
         playInterval = setInterval(() => {
           if (currentStep >= tokens.length) {
             stopAutoPlay();
@@ -565,6 +626,9 @@ function initInlineStepPlayers() {
           }
           currentStep++;
           renderPills();
+          if (typeof window.__internalSyncSimStep === "function") {
+            window.__internalSyncSimStep(algStr, setupStr, currentStep);
+          }
         }, 420);
       });
     }
@@ -579,23 +643,47 @@ function initInlineStepPlayers() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Beginner Lesson "✨ できた！" Checkpoints Progress Tracker
+   3. Beginner Lesson "✨ できた！" Checkpoints with LocalStorage Persistence
    -------------------------------------------------------------------------- */
 function initDekitaButtons() {
+  const STORAGE_KEY = "cubepaper_dekita_progress_v1";
+  let savedMap = {};
+  try {
+    savedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch (e) {
+    savedMap = {};
+  }
+
   const buttons = document.querySelectorAll(".dekita-btn");
   const counterEl = document.getElementById("beginner-progress-count");
 
   const updateProgress = () => {
     const done = document.querySelectorAll(".dekita-btn.completed").length;
-    if (counterEl) {
+    if (counterEl && buttons.length > 0) {
       counterEl.textContent = `${done} / ${buttons.length} クリア済`;
+    }
+    // Also update global summary badge if present on index.html
+    const globalBadge = document.getElementById("global-beginner-progress");
+    if (globalBadge) {
+      const totalSaved = Object.values(savedMap).filter(Boolean).length;
+      globalBadge.textContent = `${totalSaved} / 7 ステップ達成`;
     }
   };
 
-  buttons.forEach(btn => {
+  buttons.forEach((btn, idx) => {
+    const stepKey = btn.getAttribute("data-step-id") || `step-${idx + 1}`;
+    if (savedMap[stepKey]) {
+      btn.classList.add("completed");
+      btn.innerHTML = "🎉 クリア済！（できた！）";
+    }
     btn.addEventListener("click", () => {
       btn.classList.toggle("completed");
-      if (btn.classList.contains("completed")) {
+      const isDone = btn.classList.contains("completed");
+      savedMap[stepKey] = isDone;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedMap));
+      } catch (e) {}
+      if (isDone) {
         btn.innerHTML = "🎉 クリア済！（できた！）";
       } else {
         btn.innerHTML = "✨ できた！";
@@ -607,15 +695,215 @@ function initDekitaButtons() {
 }
 
 /* --------------------------------------------------------------------------
+   3b. Lesson Interactive Slide Modal Viewer ("📖 スライド解説を開く")
+   -------------------------------------------------------------------------- */
+const LESSON_SLIDE_DECKS = {
+  "step1": {
+    title: "STEP 1: 下の面（白）のクロスを揃える",
+    slides: [
+      {
+        heading: "1. ゴール：白センターの周りに4つの白エッジを集める",
+        body: "まずは黄色センターを真上（U面）、白センターを真下（D面）に持ちます。最初の目標は「白を含む4つのエッジパーツ」を下の面に集めて十字（クロス）を作り、さらに側面の4色（青・赤・緑・橙）のセンターと色を一致させることです。",
+        tip: "コーナー（角）の色はまだ無視して構いません。十字の4箇所だけに集中しましょう。"
+      },
+      {
+        heading: "2. 初心者におすすめの『デイジー（ヒナギク）法』",
+        body: "いきなり下の面で側面の色まで合わせるのが難しい場合は、まず上の黄色センターの周りに白いエッジを4つ集めて「花びら（デイジー）」を作ります。その後、花びらの側面の色とセンターの色を合わせてから、その面を180度（F2）回して下に落とすと確実に揃います。",
+        tip: "慣れてきたら花びらを経由せず、直接D面に白エッジを入れる『D面ダイレクトクロス』に挑戦しましょう。"
+      },
+      {
+        heading: "3. 白が横を向いて反転しているときの3手修正",
+        body: "白エッジが下段や中段で裏返っている場合は、『F' R' D'』のように横の面を経由して押し出すだけで、すでに揃えた他の白クロスを壊さずに正しい向きで入れ直すことができます。",
+        tip: "3Dシミュレーターで「▶ 3Dで再生」を押して動きを確認してみましょう！"
+      }
+    ]
+  },
+  "step2": {
+    title: "STEP 2: 下の面（白）の4つのコーナーを揃える",
+    slides: [
+      {
+        heading: "1. 『白＋横2色』のコーナーを上段（U層）から探す",
+        body: "白クロスが完成したら、白を下のまま持ちます。上の段から「白」を含んだコーナーパーツを探し、そのパーツが持つ残り2色（例：白・青・赤）のセンターに挟まれた位置の真上（UFR）へU面を回して移動させます。",
+        tip: "入れるべきスロット（目的地）の真上にパーツをセットするのが大原則です。"
+      },
+      {
+        heading: "2. 最重要基本ムーブ『セクシームーブ (U R U' R')』",
+        body: "白ステッカーが正面を向いているときは右手トリガー『U R U' R'』（上を左・右を奥・上を右・右を手前）、白が右側面を向いているときは『R U R'』で一発で入ります。白が真上を向いているときも『(R U R' U') × 3回』回せば必ず揃います。",
+        tip: "『R U R' U'』の4手1セットはステップ3・5・6でもずっと使い続ける最重要ムーブです。"
+      }
+    ]
+  },
+  "step3": {
+    title: "STEP 3: 真ん中の段（2段目）の4つのエッジを揃える",
+    slides: [
+      {
+        heading: "1. 黄色を含まないエッジパーツを上段から探す",
+        body: "上の面（U面）が黄色なので、中段に入るエッジパーツには絶対に「黄色」が含まれません。上段から黄色を含まないエッジを探し、手前の色とセンターの色を合わせて大きな『逆T字』を作ります。",
+        tip: "もし中段にすでに向き違いで埋まっている場合は、適当な黄色エッジを中段に入れる手順を1回行うと上段へ追い出せます。"
+      },
+      {
+        heading: "2. 『目的地から遠ざけて → 迎えに行って → 戻す』",
+        body: "右に入れる場合：『(U R U' R') (U' F' U F)』。左に入れる場合：『(U' L' U L) (U F U' F')』。最初にU面を回す向きは「これから入れたいスロットと反対側（遠ざける向き）」と覚えると絶対に左右を間違えません。",
+        tip: "前半4手で下段の白コーナーが一度外れますが、後半4手でエッジとペアになって一緒に戻ってきます。"
+      }
+    ]
+  },
+  "step4": {
+    title: "STEP 4: 上の面（黄色）にクロスを作る",
+    slides: [
+      {
+        heading: "1. 上面の黄色エッジは必ず4パターンのどれかになる",
+        body: "①ドット（点・黄色エッジ0個）、②L字（時計の9時と12時）、③横棒（一文字・9時と3時）、④十字完成の4状態しか存在しません。コーナーの黄色は無視して十字部分だけを見ます。",
+        tip: "もしエッジが1個だけ、または3個だけ黄色という場合はパーツが物理的に裏返っています（ソルバーで診断可能）。"
+      },
+      {
+        heading: "2. 手順はたった1つ：『F (R U R' U') F'』",
+        body: "手前の面を時計回りに倒し（F）、セクシームーブ（R U R' U'）を1回やり、手前の面を戻す（F'）だけです。ドット→L字（左奥と左に向ける）→横棒（横向きに持つ）→黄色クロスの順に1回ずつ進みます。",
+        tip: "キューブの向き（L字は9時12時、横棒は水平）を正しく構えてから回しましょう。"
+      }
+    ]
+  },
+  "step5": {
+    title: "STEP 5: 上の面（黄色）をすべて黄色に揃える",
+    slides: [
+      {
+        heading: "1. 7種類の形をたった1つの手順『スーン (R U R' U R U2' R')』で突破",
+        body: "黄色クロスができた後、4つのコーナーの向きを揃えます。最も有名な7手手順『R U R' U R U2' R'』（通称：スーン / Sune）を1〜3回使うだけで全パターンを揃えられます。",
+        tip: "「右上げて・上回して・右下げて・上回して・右上げて・上2回回して・右下げる」とリズムで覚えましょう。"
+      },
+      {
+        heading: "2. 状態別の構え方（左前UFLに何を置くか）",
+        body: "・黄色コーナーが1個だけ揃っている（魚の形）：揃っている1個を「左手前（UFL）」に置いてスーン！\n・黄色コーナーが0個（十字）：左手前のパーツの「左側面」に黄色が来るように持ってスーン！\n・黄色コーナーが2個：左手前のパーツの「正面」に黄色が来るように持ってスーン！",
+        tip: "この3つの構えルールを守るだけで、最大3回以内に必ず上面がすべて黄色になります。"
+      }
+    ]
+  },
+  "step6": {
+    title: "STEP 6: 上段4つのコーナーの位置を揃える",
+    slides: [
+      {
+        heading: "1. 『ヘッドライト（同じ色が2つ並んだ面）』を探す",
+        body: "上段の側面ぐるっと4面を見て、左右の角の色が同じになっている面（ヘッドライト）を探します。見つけたらその面を『奥（B面）』に向けて持ちます。どこにもない場合はどの向きで持ってもOKです。",
+        tip: "ヘッドライトを奥に置いて手順を1回やると4つ全ての角が揃い、ヘッドライトが無い状態で1回やると必ずヘッドライトが出現します。"
+      },
+      {
+        heading: "2. 手順（Aa-Perm / コーナー交換手順）",
+        body: "正面から回しやすい手順『R' F R' B2 R F' R' B2 R2』を実行します。これで上段4つのコーナーがすべて正しい位置に収まり、4面すべてにヘッドライトができた状態になります。",
+        tip: "残るは各面の真ん中のエッジパーツ4つだけです！"
+      }
+    ]
+  },
+  "step7": {
+    title: "STEP 7: 上段エッジを移動して6面完成！（フィニッシュ）",
+    slides: [
+      {
+        heading: "1. 完全に揃っている1面を『奥（B面）』に置く",
+        body: "側面4面のうち、すでに1面だけ3色が完全に揃っている面があれば、それを『奥（B面）』に置いて構えます。もし4面とも真ん中だけが違う状態（H-Perm / Z-Perm）なら、どの向きで持っても構いません。",
+        tip: "奥に完成面を置いた状態で手順を1回（または2回）回すと、残りの3つのエッジが回転して6面すべてが完成します！"
+      },
+      {
+        heading: "2. 最終手順『R U' R U R U R U' R' U' R2』",
+        body: "RとUだけで回せる心地よい手順『R U' R U R U R U' R' U' R2』（Ua-Perm）を回します。時計回りの場合はもう1回同じ手順を回せば、ついにルービックキューブ6面完全制覇です！",
+        tip: "6面完成できたら「✨ できた！」ボタンを押して進捗を記録し、次はCFOP法や各種アプリに挑戦しましょう！"
+      }
+    ]
+  }
+};
+
+function initLessonSlideModal() {
+  const openBtns = document.querySelectorAll("[data-open-slide]");
+  if (openBtns.length === 0) return;
+
+  let backdrop = document.getElementById("lesson-slide-modal-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "lesson-slide-modal-backdrop";
+    backdrop.className = "slide-modal-backdrop";
+    backdrop.innerHTML = `
+      <div class="slide-modal-card" role="dialog" aria-modal="true">
+        <div class="slide-modal-header">
+          <strong id="slide-modal-title" style="font-size:1.05rem;">ステップ解説スライド</strong>
+          <button class="btn btn-sm" id="slide-modal-close">✕ 閉じる</button>
+        </div>
+        <div class="slide-modal-body">
+          <div id="slide-modal-step-badge" class="sub-title-badge" style="margin-bottom:10px;">SLIDE 1 / 3</div>
+          <h3 id="slide-modal-heading" style="font-size:1.3rem;margin-bottom:14px;"></h3>
+          <p id="slide-modal-text" style="font-size:1rem;line-height:1.85;white-space:pre-line;color:var(--text-primary);"></p>
+          <div class="callout callout-tip" style="margin-top:18px;margin-bottom:0;">
+            <span class="callout-title">💡 ポイント・コツ</span>
+            <span id="slide-modal-tip"></span>
+          </div>
+        </div>
+        <div class="slide-modal-footer">
+          <button class="btn btn-sm" id="slide-modal-prev">◀ 前のスライド</button>
+          <span id="slide-modal-dots" style="font-family:var(--font-mono);font-size:0.85rem;font-weight:700;"></span>
+          <button class="btn btn-sm btn-primary" id="slide-modal-next">次のスライド ▶</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+  }
+
+  let currentDeck = null;
+  let slideIdx = 0;
+
+  const renderSlide = () => {
+    if (!currentDeck) return;
+    const total = currentDeck.slides.length;
+    const s = currentDeck.slides[slideIdx];
+    document.getElementById("slide-modal-title").textContent = currentDeck.title;
+    document.getElementById("slide-modal-step-badge").textContent = `SLIDE ${slideIdx + 1} / ${total}`;
+    document.getElementById("slide-modal-heading").textContent = s.heading;
+    document.getElementById("slide-modal-text").textContent = s.body;
+    document.getElementById("slide-modal-tip").textContent = s.tip;
+    document.getElementById("slide-modal-dots").textContent = `${slideIdx + 1} / ${total}`;
+    document.getElementById("slide-modal-prev").disabled = slideIdx === 0;
+    document.getElementById("slide-modal-next").textContent = slideIdx === total - 1 ? "完了（閉じる）" : "次のスライド ▶";
+  };
+
+  openBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-open-slide");
+      if (!LESSON_SLIDE_DECKS[key]) return;
+      currentDeck = LESSON_SLIDE_DECKS[key];
+      slideIdx = 0;
+      renderSlide();
+      backdrop.classList.add("open");
+    });
+  });
+
+  document.getElementById("slide-modal-close")?.addEventListener("click", () => {
+    backdrop.classList.remove("open");
+  });
+  backdrop.addEventListener("click", e => {
+    if (e.target === backdrop) backdrop.classList.remove("open");
+  });
+  document.getElementById("slide-modal-prev")?.addEventListener("click", () => {
+    if (slideIdx > 0) {
+      slideIdx--;
+      renderSlide();
+    }
+  });
+  document.getElementById("slide-modal-next")?.addEventListener("click", () => {
+    if (!currentDeck) return;
+    if (slideIdx < currentDeck.slides.length - 1) {
+      slideIdx++;
+      renderSlide();
+    } else {
+      backdrop.classList.remove("open");
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
    4. Render OLL, PLL, F2L and Pattern Cards Dynamically
    -------------------------------------------------------------------------- */
 function initAlgorithmDatabaseRender() {
-  // Render OLL Cards
   const ollContainer = document.getElementById("oll-database-grid");
   const ollFilterBtns = document.querySelectorAll("[data-oll-filter]");
 
   const renderOLL = (filterCat = "ALL") => {
-    if (!ollContainer) return;
+    if (!ollContainer || !window.CUBE_DATA) return;
     ollContainer.innerHTML = "";
     const list = window.CUBE_DATA.ollCases.filter(c =>
       filterCat === "ALL" ? true : c.category.includes(filterCat)
@@ -659,12 +947,11 @@ function initAlgorithmDatabaseRender() {
   });
   renderOLL("ALL");
 
-  // Render PLL All 21 Cards
   const pllContainer = document.getElementById("pll-database-grid");
   const pllFilterBtns = document.querySelectorAll("[data-pll-filter]");
 
   const renderPLL = (filterCat = "ALL") => {
-    if (!pllContainer) return;
+    if (!pllContainer || !window.CUBE_DATA) return;
     pllContainer.innerHTML = "";
     const list = window.CUBE_DATA.pllCases.filter(c =>
       filterCat === "ALL" ? true : c.category.includes(filterCat)
@@ -712,9 +999,8 @@ function initAlgorithmDatabaseRender() {
   });
   renderPLL("ALL");
 
-  // Render F2L Cards
   const f2lContainer = document.getElementById("f2l-database-grid");
-  if (f2lContainer) {
+  if (f2lContainer && window.CUBE_DATA) {
     f2lContainer.innerHTML = "";
     window.CUBE_DATA.f2lCases.forEach(item => {
       const cleanMainAlg = item.alg.split("(")[0].trim();
@@ -750,7 +1036,7 @@ function initAlgorithmDatabaseRender() {
 
 function initPatternsRender() {
   const container = document.getElementById("patterns-grid");
-  if (!container) return;
+  if (!container || !window.CUBE_DATA) return;
   container.innerHTML = "";
   window.CUBE_DATA.patterns.forEach(pat => {
     const cleanAlg = pat.alg.split("(")[0].trim();
@@ -803,22 +1089,25 @@ function initGlossarySystem() {
   const grid = document.getElementById("glossary-grid");
   const searchInput = document.getElementById("glossary-search");
   const kanaBtns = document.querySelectorAll("[data-glossary-kana]");
+  const catBtns = document.querySelectorAll("[data-glossary-cat]");
   const countBadge = document.getElementById("glossary-count");
 
   let activeKana = "ALL";
+  let activeCat = "ALL";
   let query = "";
 
   const renderGlossary = () => {
-    if (!grid) return;
+    if (!grid || !window.CUBE_DATA) return;
     grid.innerHTML = "";
     const filtered = window.CUBE_DATA.glossary.filter(item => {
       const matchKana = activeKana === "ALL" || item.kana === activeKana;
+      const matchCat = activeCat === "ALL" || item.cat.includes(activeCat);
       const q = query.toLowerCase();
       const matchQuery = !q ||
         item.term.toLowerCase().includes(q) ||
         item.desc.toLowerCase().includes(q) ||
         item.cat.toLowerCase().includes(q);
-      return matchKana && matchQuery;
+      return matchKana && matchCat && matchQuery;
     });
 
     if (countBadge) {
@@ -855,6 +1144,15 @@ function initGlossarySystem() {
     });
   });
 
+  catBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      catBtns.forEach(b => b.classList.remove("btn-dark"));
+      btn.classList.add("btn-dark");
+      activeCat = btn.getAttribute("data-glossary-cat");
+      renderGlossary();
+    });
+  });
+
   renderGlossary();
 }
 
@@ -878,7 +1176,7 @@ function initAppTabs() {
 }
 
 /* --------------------------------------------------------------------------
-   7. App 1: 3D Virtual Cube & Algorithm Step Simulator (daaoka style)
+   7. App 1: 3D Virtual Cube & Algorithm Step Simulator
    -------------------------------------------------------------------------- */
 function initVirtualSimulatorApp() {
   const viewport = document.getElementById("sim-cube-viewport");
@@ -897,7 +1195,6 @@ function initVirtualSimulatorApp() {
   let currentStep = 0;
   let playTimer = null;
 
-  // Virtual Cube game timer state
   let gameArmed = false;
   let gameRunning = false;
   let gameStartTime = 0;
@@ -973,21 +1270,17 @@ function initVirtualSimulatorApp() {
     renderSimPills();
   };
 
-  // Expose globally so any OLL/PLL/F2L/Pattern card can load into 3D simulator
-  window.loadAlgorithmIntoMainSimulator = (algStr, setupStr = "") => {
-    // Switch tab to App 1
-    const appSection = document.getElementById("section-apps");
-    if (appSection) appSection.scrollIntoView({ behavior: "smooth" });
-    const tab1 = document.querySelector("[data-app-target='app-panel-simulator']");
-    if (tab1) tab1.click();
-    loadAlg(algStr, setupStr);
-    // Automatically start playback after brief delay
-    setTimeout(() => {
-      document.getElementById("sim-btn-play")?.click();
-    }, 350);
+  window.__internalLoadSimulator = loadAlg;
+  window.__internalSyncSimStep = (algStr, setupStr, stepIdx) => {
+    stopSimPlay();
+    if (algInput) algInput.value = algStr;
+    activeTokens = RubiksCubeState.parseAlg(algStr);
+    activeSetup = setupStr;
+    currentStep = Math.max(0, Math.min(activeTokens.length, stepIdx));
+    syncCubeToStep(currentStep);
+    renderSimPills();
   };
 
-  // Load default Sune on startup
   loadAlg("R U R' U R U2' R'", "R U2 R' U' R U' R'");
 
   document.getElementById("sim-btn-apply-input")?.addEventListener("click", () => {
@@ -1047,7 +1340,6 @@ function initVirtualSimulatorApp() {
     }, 340);
   });
 
-  // Shuffle & Auto Timer Start for Virtual Cube Game
   document.getElementById("sim-btn-scramble")?.addEventListener("click", () => {
     stopSimPlay();
     const moves = ["R","R'","L","L'","U","U'","D","D'","F","F'","B","B'"];
@@ -1064,11 +1356,9 @@ function initVirtualSimulatorApp() {
     if (timerEl) timerEl.textContent = "READY (操作で計測開始)";
   });
 
-  // View angle presets
   document.getElementById("sim-view-front")?.addEventListener("click", () => renderer.setViewAngle(-10, 0));
   document.getElementById("sim-view-iso")?.addEventListener("click", () => renderer.setViewAngle(-24, -34));
 
-  // Pro Controller Move Buttons
   document.querySelectorAll("[data-sim-move]").forEach(btn => {
     btn.addEventListener("click", () => {
       const mv = btn.getAttribute("data-sim-move");
@@ -1094,7 +1384,7 @@ function initVirtualSimulatorApp() {
 }
 
 /* --------------------------------------------------------------------------
-   8. App 2: AI Camera / 6-Face Color Input Solver & Impossible State Validator
+   8. App 2: 6-Face Color / Optical Scan Solver & Impossible State Validator
    -------------------------------------------------------------------------- */
 function initCameraSolverApp() {
   const netContainer = document.getElementById("solver-net-container");
@@ -1105,7 +1395,6 @@ function initCameraSolverApp() {
   let selectedColor = "Y";
   let appliedScrambleHistory = [];
 
-  // Swatch selector
   document.querySelectorAll(".palette-swatch").forEach(sw => {
     sw.addEventListener("click", () => {
       document.querySelectorAll(".palette-swatch").forEach(s => s.classList.remove("selected"));
@@ -1116,10 +1405,6 @@ function initCameraSolverApp() {
 
   const renderNet = () => {
     netContainer.innerHTML = "";
-    // 4x3 Grid layout:
-    // [ empty ] [   U   ] [ empty ] [ empty ]
-    // [   L   ] [   F   ] [   R   ] [   B   ]
-    // [ empty ] [   D   ] [ empty ] [ empty ]
     const layout = [
       null, "U", null, null,
       "L", "F", "R", "B",
@@ -1141,7 +1426,7 @@ function initCameraSolverApp() {
         if (idx !== 4) {
           st.addEventListener("click", () => {
             solverCube.faces[faceName][idx] = selectedColor;
-            appliedScrambleHistory = []; // Custom manual edit
+            appliedScrambleHistory = [];
             renderNet();
           });
         }
@@ -1153,7 +1438,6 @@ function initCameraSolverApp() {
 
   renderNet();
 
-  // Sample Scramble Loaders
   document.getElementById("solver-btn-sample-scramble")?.addEventListener("click", () => {
     solverCube.reset("yellowTop");
     const sampleMoves = ["R","U","R'","U'","F'","U","F","D","R2","U'","L'","U","L"];
@@ -1165,10 +1449,8 @@ function initCameraSolverApp() {
     }
   });
 
-  // Trigger an Impossible Cube state (e.g. single flipped edge / corner twist) to demonstrate diagnosis
   document.getElementById("solver-btn-sample-impossible")?.addEventListener("click", () => {
     solverCube.reset("yellowTop");
-    // Flip a single edge (UF: U[7] and F[1])
     const u7 = solverCube.faces.U[7];
     const f1 = solverCube.faces.F[1];
     solverCube.faces.U[7] = f1;
@@ -1187,7 +1469,6 @@ function initCameraSolverApp() {
     if (resultBox) resultBox.innerHTML = "6面完成状態にリセットしました。";
   });
 
-  // Camera Simulation Scan Button
   document.getElementById("solver-btn-camera")?.addEventListener("click", () => {
     solverCube.reset("yellowTop");
     const camMoves = ["F","R","U","R'","U'","F'","U2","R","U","R'","U","R","U2","R'"];
@@ -1199,9 +1480,7 @@ function initCameraSolverApp() {
     }
   });
 
-  // Validate & Solve
   document.getElementById("solver-btn-solve")?.addEventListener("click", () => {
-    // 1. Check sticker counts (must be 9 of each of the 6 colors)
     const counts = { W:0, Y:0, G:0, B:0, R:0, O:0 };
     for (const f of ["U","D","F","B","L","R"]) {
       solverCube.faces[f].forEach(c => { counts[c] = (counts[c] || 0) + 1; });
@@ -1216,7 +1495,6 @@ function initCameraSolverApp() {
       return;
     }
 
-    // 2. Check Edge Orientation Parity & Corner Twist Parity
     if (solverCube.isSolved()) {
       resultBox.innerHTML = `<div style="color:#69f0ae;font-weight:800;">🎉 すでに6面すべて揃っています！（0手）</div>`;
       return;
@@ -1236,7 +1514,6 @@ function initCameraSolverApp() {
         window.loadAlgorithmIntoMainSimulator(solution, appliedScrambleHistory.join(" "));
       });
     } else {
-      // Manual sticker edit -> check if solvable or impossible parity
       resultBox.innerHTML = `
         <div style="color:#ff8a80;font-weight:800;margin-bottom:6px;">⚠️ 6面完成不可能エラー（物理的パリティ検出）</div>
         <p style="font-size:0.88rem;margin-bottom:6px;">
@@ -1251,7 +1528,7 @@ function initCameraSolverApp() {
 }
 
 /* --------------------------------------------------------------------------
-   9. App 3: Cross & X-Cross Inspection Trainer (SpeedCubeVault style)
+   9. App 3: Cross & X-Cross Inspection Trainer
    -------------------------------------------------------------------------- */
 function initCrossTrainerApp() {
   const depthSelect = document.getElementById("cross-depth-select");
@@ -1333,7 +1610,7 @@ function initCrossTrainerApp() {
 }
 
 /* --------------------------------------------------------------------------
-   10. App 4: Pro Speed Timer (csTimer / DC Timer style) & TPS Calculator
+   10. App 4: Pro Speed Timer & TPS Calculator
    -------------------------------------------------------------------------- */
 function initTimerAndAlgTrainerApp() {
   const scrambleBox = document.getElementById("timer-scramble-text");
@@ -1343,6 +1620,8 @@ function initTimerAndAlgTrainerApp() {
   const ao12El = document.getElementById("stat-ao12");
   const bestEl = document.getElementById("stat-best");
   const tpsOutEl = document.getElementById("tps-calc-result");
+
+  if (!clockEl && !tpsOutEl) return;
 
   let running = false;
   let startTime = 0;
@@ -1429,7 +1708,6 @@ function initTimerAndAlgTrainerApp() {
     renderStats();
   });
 
-  // TPS Calculator
   const calcTPS = () => {
     const stm = parseFloat(document.getElementById("tps-stm-input")?.value || "55");
     const sec = parseFloat(document.getElementById("tps-sec-input")?.value || "5.5");
@@ -1450,14 +1728,14 @@ function initTimerAndAlgTrainerApp() {
    11. Sticky Sidebar TOC ScrollSpy
    -------------------------------------------------------------------------- */
 function initScrollSpyTOC() {
-  const sections = document.querySelectorAll(".chapter-section");
+  const sections = document.querySelectorAll(".chapter-section, .step-card[id]");
   const links = document.querySelectorAll(".toc-link");
 
   const onScroll = () => {
     let currentId = "";
     sections.forEach(sec => {
       const rect = sec.getBoundingClientRect();
-      if (rect.top <= 150) {
+      if (rect.top <= 160) {
         currentId = sec.id;
       }
     });
