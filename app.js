@@ -591,6 +591,7 @@ document.addEventListener("DOMContentLoaded", () =>{
   initTimerAndAlgTrainerApp();
   initScrollSpyTOC();
   initHomeScrollPopAnimations();
+  initHomeThumbnails();
   initBeginnerPatternSvgs();
   handleQueryRouting();
 });
@@ -2862,6 +2863,323 @@ function initBeginnerPatternSvgs() {
     el.innerHTML = createBeginnerStepSvg(key);
   });
 }
+
+/* --------------------------------------------------------------------------
+   14. Home Page 01-06 Topic-Matched SVG Thumbnails
+   -------------------------------------------------------------------------- */
+function createHomeThumbnailSvg(key) {
+  const G = "#cbd5e1";
+  const GL = "#e2e8f0";
+  const W = "#ffffff";
+  const Y = "#facc15";
+  const B = "#2563eb";
+  const BL = "#93c5fd";
+  const R = "#ef4444";
+  const O = "#f97316";
+  const GR = "#22c55e";
+  const INK = "#0f2942";
+
+  // Helper: Draw mathematically exact N×N×N isometric cube
+  const drawIsoN = (ox, oy, n, s, U, F, Rf, strokeW = 1.1) => {
+    const ux = s * 0.866;
+    const uy = -s * 0.5;
+    const vx = -s * 0.866;
+    const vy = -s * 0.5;
+    const dy = s;
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const poly = (p0, p1, p2, p3, fill) =>
+      `<polygon points="${pt(p0[0], p0[1])} ${pt(p1[0], p1[1])} ${pt(p2[0], p2[1])} ${pt(p3[0], p3[1])}" fill="${fill}" stroke="${INK}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+
+    let out = "";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const backDist = n - r;
+        const leftDist = n - c;
+        const p0 = [ox + leftDist * vx + backDist * ux, oy + leftDist * vy + backDist * uy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0] - ux, p1[1] - uy];
+        const p3 = [p0[0] - ux, p0[1] - uy];
+        out += poly(p0, p1, p2, p3, U[r * n + c] || G);
+      }
+    }
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const leftDist = n - c;
+        const p0 = [ox + leftDist * vx, oy + leftDist * vy + r * dy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        out += poly(p0, p1, p2, p3, F[r * n + c] || G);
+      }
+    }
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const p0 = [ox + c * ux, oy + c * uy + r * dy];
+        const p1 = [p0[0] + ux, p0[1] + uy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        out += poly(p0, p1, p2, p3, Rf[r * n + c] || G);
+      }
+    }
+    return out;
+  };
+
+  switch (key) {
+    case "basics": {
+      // Highlight 3 types of parts: Center (Red), Edge (Green+White), Corner (Yellow+Blue+Orange)
+      const U = [G, G, G, G, G, G, G, GR, Y];
+      const F = [G, W, B, G, R, G, G, G, G];
+      const Rf = [O, G, G, G, G, G, G, G, G];
+      return `
+        <svg viewBox="0 0 280 150" role="img" aria-label="揃える前の基礎知識：3種類のパーツ構造">
+          ${drawIsoN(70, 90, 3, 13, U, F, Rf, 1.2)}
+          <g font-family="Noto Sans JP, sans-serif">
+            <rect x="128" y="30" width="138" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="137" y="39" width="12" height="12" rx="2.5" fill="${R}" stroke="${INK}" stroke-width="0.8"/>
+            <text x="157" y="49" font-size="10.5" font-weight="800" fill="${INK}">センター</text>
+            <text x="256" y="49" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">1色・6個</text>
+
+            <rect x="128" y="66" width="138" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="137" y="75" width="9" height="12" rx="2" fill="${GR}" stroke="${INK}" stroke-width="0.8"/>
+            <rect x="147" y="75" width="9" height="12" rx="2" fill="${W}" stroke="${INK}" stroke-width="0.8"/>
+            <text x="163" y="85" font-size="10.5" font-weight="800" fill="${INK}">エッジ</text>
+            <text x="256" y="85" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">2色・12個</text>
+
+            <rect x="128" y="102" width="138" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <rect x="137" y="111" width="7" height="12" rx="1.5" fill="${Y}" stroke="${INK}" stroke-width="0.8"/>
+            <rect x="145" y="111" width="7" height="12" rx="1.5" fill="${B}" stroke="${INK}" stroke-width="0.8"/>
+            <rect x="153" y="111" width="7" height="12" rx="1.5" fill="${O}" stroke="${INK}" stroke-width="0.8"/>
+            <text x="167" y="121" font-size="10.5" font-weight="800" fill="${INK}">コーナー</text>
+            <text x="256" y="121" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">3色・8個</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    case "notation": {
+      // Highlight R slice (Blue) + directional rotation arrow + R / U' / F / M' keycaps
+      const U = [W, W, BL, W, W, BL, W, W, BL];
+      const F = [GL, GL, BL, GL, GL, BL, GL, GL, BL];
+      const Rf = [B, B, B, B, B, B, B, B, B];
+      return `
+        <svg viewBox="0 0 280 150" role="img" aria-label="回転記号と手数基準：R・U・F・Mの図解">
+          ${drawIsoN(74, 92, 3, 13, U, F, Rf, 1.2)}
+          <!-- Curved R rotation arrow along right face -->
+          <path d="M 102 108 Q 119 88 112 58" fill="none" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/>
+          <polygon points="111,53 105,63 117,62" fill="${O}"/>
+          <circle cx="116" cy="44" r="10" fill="${O}"/>
+          <text x="116" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="${W}">R</text>
+
+          <!-- Keycap grid on right -->
+          <g font-family="JetBrains Mono, monospace">
+            <rect x="140" y="34" width="58" height="42" rx="8" fill="${B}" stroke="#1d4ed8" stroke-width="1"/>
+            <text x="169" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="${W}">R</text>
+            <text x="169" y="69" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="#dbeafe">右・奥へ</text>
+
+            <rect x="206" y="34" width="58" height="42" rx="8" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="235" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="${O}">U'</text>
+            <text x="235" y="69" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="#64748b">上・右へ</text>
+
+            <rect x="140" y="84" width="58" height="42" rx="8" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="169" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="${GR}">F</text>
+            <text x="169" y="119" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="#64748b">手前・時計</text>
+
+            <rect x="206" y="84" width="58" height="42" rx="8" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="235" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="${INK}">M'</text>
+            <text x="235" y="119" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="700" fill="#64748b">中層・上へ</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    case "beginner": {
+      // 3-stage progression: STEP 1 Cross -> STEP 4 2-layers + Yellow Cross -> STEP 7 Solved
+      const u1 = [G, G, G, G, G, G, G, G, G];
+      const f1 = [G, G, G, G, B, G, G, B, G];
+      const r1 = [G, G, G, G, R, G, G, R, G];
+
+      const u2 = [G, Y, G, Y, Y, Y, G, Y, G];
+      const f2 = [G, G, G, B, B, B, B, B, B];
+      const r2 = [G, G, G, R, R, R, R, R, R];
+
+      const u3 = [Y, Y, Y, Y, Y, Y, Y, Y, Y];
+      const f3 = [B, B, B, B, B, B, B, B, B];
+      const r3 = [R, R, R, R, R, R, R, R, R];
+
+      return `
+        <svg viewBox="0 0 280 150" role="img" aria-label="初心者向け7ステップ：クロスから6面完成までの段階図">
+          ${drawIsoN(46, 82, 3, 9.5, u1, f1, r1, 1)}
+          <path d="M 81 82 L 99 82" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="103,82 96,78 96,86" fill="#64748b"/>
+
+          ${drawIsoN(140, 82, 3, 9.5, u2, f2, r2, 1)}
+          <path d="M 175 82 L 193 82" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="197,82 190,78 190,86" fill="#64748b"/>
+
+          ${drawIsoN(234, 82, 3, 9.5, u3, f3, r3, 1)}
+
+          <g font-family="Noto Sans JP, sans-serif" font-size="9" font-weight="800" text-anchor="middle">
+            <rect x="18" y="121" width="56" height="19" rx="9.5" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="46" y="134" fill="#475569">1. クロス</text>
+
+            <rect x="110" y="121" width="60" height="19" rx="9.5" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="140" y="134" fill="#475569">4. 黄十字</text>
+
+            <rect x="204" y="121" width="60" height="19" rx="9.5" fill="${GR}"/>
+            <text x="234" y="134" fill="${W}">7. 完成!</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    case "methods": {
+      // 2x2 cube, 3x3 Roux Block cube, and 4x4 cube side by side
+      const u2 = [Y, Y, Y, Y], f2 = [B, B, B, B], r2 = [R, R, R, R];
+      // 3x3 Roux: Left/Right 1x2x3 blocks colored, middle M slice neutral
+      const u3 = [G, G, G, G, G, G, G, G, G];
+      const f3 = [G, G, G, B, G, B, B, G, B];
+      const r3 = [G, G, G, R, R, R, R, R, R];
+      // 4x4 solved
+      const u4 = Array(16).fill(Y);
+      const f4 = Array(16).fill(B);
+      const r4 = Array(16).fill(R);
+
+      return `
+        <svg viewBox="0 0 280 150" role="img" aria-label="別解法と2×2・4×4の比較図">
+          ${drawIsoN(46, 86, 2, 11.5, u2, f2, r2, 1.1)}
+          ${drawIsoN(138, 82, 3, 10.5, u3, f3, r3, 1.05)}
+          <!-- M-slice up/down indicator on Roux 3x3 -->
+          <path d="M 124 66 L 124 96" stroke="${B}" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="124,61 120,68 128,68" fill="${B}"/>
+          <polygon points="124,101 120,94 128,94" fill="${B}"/>
+
+          ${drawIsoN(230, 82, 4, 8, u4, f4, r4, 0.9)}
+
+          <g font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" text-anchor="middle">
+            <rect x="24" y="122" width="44" height="18" rx="9" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="46" y="134" fill="${INK}">2×2</text>
+
+            <rect x="103" y="122" width="70" height="18" rx="9" fill="${B}"/>
+            <text x="138" y="134" fill="${W}">Roux / ZZ</text>
+
+            <rect x="208" y="122" width="44" height="18" rx="9" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="230" y="134" fill="${INK}">4×4</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    case "cfop": {
+      // 3 crisp mini CFOP cards: F2L 41, OLL 57 (Sune grid), PLL 21 (T-Perm arrows)
+      const drawMiniTop = (x0, y0, cellColors, extra = "") => {
+        let g = `<rect x="${x0}" y="${y0}" width="48" height="48" rx="5" fill="${INK}"/>`;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            g += `<rect x="${x0 + 3 + c * 14.5}" y="${y0 + 3 + r * 14.5}" width="13" height="13" rx="2" fill="${cellColors[r * 3 + c]}"/>`;
+          }
+        }
+        return g + extra;
+      };
+
+      const ollCells = [G, Y, G, Y, Y, Y, Y, Y, G];
+      const pllCells = [Y, Y, Y, Y, Y, Y, Y, Y, Y];
+
+      return `
+        <svg viewBox="0 0 280 150" role="img" aria-label="CFOP手順表：F2L・OLL・PLLの図解カード">
+          <!-- Card 1: F2L -->
+          <rect x="14" y="34" width="78" height="104" rx="9" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+          <rect x="26" y="44" width="54" height="16" rx="8" fill="#dbeafe"/>
+          <text x="53" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="${B}">F2L 41</text>
+          <!-- F2L Corner+Edge pair icon -->
+          <g transform="translate(26, 68)">
+            <rect x="4" y="4" width="20" height="20" rx="3" fill="${W}" stroke="${INK}" stroke-width="1.2"/>
+            <rect x="26" y="4" width="20" height="20" rx="3" fill="${B}" stroke="${INK}" stroke-width="1.2"/>
+            <rect x="4" y="26" width="20" height="14" rx="3" fill="${R}" stroke="${INK}" stroke-width="1.2"/>
+            <rect x="26" y="26" width="20" height="14" rx="3" fill="${B}" stroke="${INK}" stroke-width="1.2"/>
+            <path d="M 10 14 L 40 14" stroke="${INK}" stroke-width="1.6" stroke-dasharray="2 2"/>
+          </g>
+          <text x="53" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#475569">U R U' R'</text>
+
+          <!-- Card 2: OLL -->
+          <rect x="101" y="34" width="78" height="104" rx="9" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+          <rect x="113" y="44" width="54" height="16" rx="8" fill="#fef3c7"/>
+          <text x="140" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#b45309">OLL 57</text>
+          ${drawMiniTop(116, 66, ollCells, `
+            <rect x="148" y="61" width="13" height="3.5" rx="1.5" fill="${Y}"/>
+            <rect x="166" y="98" width="3.5" height="13" rx="1.5" fill="${Y}"/>
+            <rect x="148" y="116" width="13" height="3.5" rx="1.5" fill="${Y}"/>
+          `)}
+          <text x="140" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="700" fill="#475569">上面を黄色に</text>
+
+          <!-- Card 3: PLL -->
+          <rect x="188" y="34" width="78" height="104" rx="9" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+          <rect x="200" y="44" width="54" height="16" rx="8" fill="#fee2e2"/>
+          <text x="227" y="55" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="${R}">PLL 21</text>
+          ${drawMiniTop(203, 66, pllCells, `
+            <!-- T-Perm exchange arrows -->
+            <path d="M 213 90 L 241 90" stroke="${B}" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="209,90 215,86 215,94" fill="${B}"/>
+            <polygon points="245,90 239,86 239,94" fill="${B}"/>
+            <path d="M 241 76 L 241 104" stroke="${R}" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="241,72 237,78 245,78" fill="${R}"/>
+            <polygon points="241,108 237,102 245,102" fill="${R}"/>
+          `)}
+          <text x="227" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="700" fill="#475569">上段の移動</text>
+        </svg>
+      `;
+    }
+
+    case "glossary": {
+      // Searchable speedcubing dictionary UI illustration
+      return `
+        <svg viewBox="0 0 280 150" role="img" aria-label="スピードキューブ用語辞典：検索と用語カード">
+          <!-- Search bar -->
+          <rect x="18" y="34" width="244" height="28" rx="14" fill="${W}" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="34" cy="47" r="5" fill="none" stroke="${B}" stroke-width="1.8"/>
+          <line x1="37.8" y1="50.8" x2="41.5" y2="54.5" stroke="${B}" stroke-width="1.8" stroke-linecap="round"/>
+          <text x="48" y="51.5" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="700" fill="#64748b">IT化 / 裏F2L / AUF / パリティ...</text>
+          <rect x="216" y="40" width="38" height="16" rx="8" fill="${B}"/>
+          <text x="235" y="51" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="${W}">75語+</text>
+
+          <!-- 2x2 Term Cards -->
+          <g font-family="Noto Sans JP, sans-serif">
+            <rect x="18" y="70" width="118" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="28" y="89" font-size="11" font-weight="900" fill="${INK}">IT化</text>
+            <rect x="94" y="77" width="34" height="16" rx="4" fill="#dbeafe"/>
+            <text x="111" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="${B}">F2L</text>
+
+            <rect x="144" y="70" width="118" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="154" y="89" font-size="11" font-weight="900" fill="${INK}">AUF</text>
+            <rect x="220" y="77" width="34" height="16" rx="4" fill="#fee2e2"/>
+            <text x="237" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="${R}">PLL</text>
+
+            <rect x="18" y="106" width="118" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="28" y="125" font-size="10.5" font-weight="900" fill="${INK}">パリティ</text>
+            <rect x="94" y="113" width="34" height="16" rx="4" fill="#dcfce7"/>
+            <text x="111" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="#15803d">4×4</text>
+
+            <rect x="144" y="106" width="118" height="30" rx="7" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+            <text x="154" y="125" font-size="11" font-weight="900" fill="${INK}">TPS</text>
+            <rect x="220" y="113" width="34" height="16" rx="4" fill="#ffedd5"/>
+            <text x="237" y="124" text-anchor="middle" font-size="8" font-weight="800" fill="#c2410c">競技</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    default:
+      return "";
+  }
+}
+
+function initHomeThumbnails() {
+  document.querySelectorAll("[data-home-thumb]").forEach(el => {
+    const key = el.getAttribute("data-home-thumb");
+    if (!key) return;
+    el.innerHTML = createHomeThumbnailSvg(key);
+  });
+}
+
 
 
 
