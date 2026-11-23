@@ -3543,7 +3543,8 @@ function initTurnMetric3DDemo() {
   let timer = null;
   let resetBeatTimer = null;
 
-  const presetCards = Array.from(shell.querySelectorAll(".metric-preset-card[data-metric-preset]"));
+  const presetBtns = Array.from(shell.querySelectorAll(".metric-preset-btn[data-metric-preset]"));
+  const activeTokensEl = document.getElementById("metric-active-tokens");
 
   const renderCounters = () => {
     let stmSum = 0, htmSum = 0, qtmSum = 0;
@@ -3564,17 +3565,23 @@ function initTurnMetric3DDemo() {
     if (htmCardEl) htmCardEl.classList.toggle("is-bumped", activeCost.htm > 1);
     if (qtmCardEl) qtmCardEl.classList.toggle("is-bumped", activeCost.qtm > 1);
 
-    // Highlight active preset card and currently previewed rotation notation token
-    presetCards.forEach(card => {
-      const alg = card.getAttribute("data-metric-preset") || "";
-      const isSelected = alg === currentAlg;
-      card.classList.toggle("is-active", isSelected);
-      card.querySelectorAll(".metric-token").forEach(tokEl => {
-        const sIdx = Number(tokEl.getAttribute("data-step-idx") || 0);
-        tokEl.classList.toggle("is-current", isSelected && curStep === sIdx);
-        tokEl.classList.toggle("is-done", isSelected && curStep > sIdx);
-      });
+    // Highlight active 回し方 button
+    presetBtns.forEach(btn => {
+      const alg = btn.getAttribute("data-metric-preset") || "";
+      btn.classList.toggle("is-active", alg === currentAlg);
     });
+
+    // Render rotation symbols in the dedicated display bar and highlight the currently previewed symbol
+    if (activeTokensEl) {
+      activeTokensEl.innerHTML = tokens.map((tok, idx) => {
+        const sIdx = idx + 1;
+        let cls = "metric-token";
+        if (curStep === sIdx) cls += " is-current";
+        else if (curStep > sIdx) cls += " is-done";
+        const arrow = idx < tokens.length - 1 ? `<span class="metric-token-arrow">→</span>` : "";
+        return `<span class="${cls}" data-step-idx="${sIdx}">${tok}</span>${arrow}`;
+      }).join("");
+    }
   };
 
   const jumpTo = (targetStep, animate = true) => {
@@ -3624,22 +3631,21 @@ function initTurnMetric3DDemo() {
     timer = setInterval(stepForwardLoop, 1300);
   };
 
-  presetCards.forEach(card => {
-    card.addEventListener("click", (e) => {
-      const nextAlg = card.getAttribute("data-metric-preset") || "R U2 M'";
-      const clickedToken = e.target.closest(".metric-token");
-      currentAlg = nextAlg;
+  presetBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentAlg = btn.getAttribute("data-metric-preset") || "R U2 M'";
       tokens = RubiksCubeState.parseAlg(currentAlg);
-
-      if (clickedToken) {
-        const targetStep = Number(clickedToken.getAttribute("data-step-idx") || 1);
-        jumpTo(targetStep, true);
-        startLoop();
-      } else {
-        jumpTo(1, true);
-        startLoop();
-      }
+      jumpTo(1, true);
+      startLoop();
     });
+  });
+
+  activeTokensEl?.addEventListener("click", (e) => {
+    const clickedToken = e.target.closest(".metric-token[data-step-idx]");
+    if (!clickedToken) return;
+    const targetStep = Number(clickedToken.getAttribute("data-step-idx") || 1);
+    jumpTo(targetStep, true);
+    startLoop();
   });
 
   document.getElementById("metric-btn-next")?.addEventListener("click", () => {

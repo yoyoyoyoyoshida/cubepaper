@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261123e">
+  <link rel="stylesheet" href="styles.css?v=20261123f">
 </head>
 <body>
 
@@ -735,76 +735,67 @@
           <div id="metric-3d-demo" class="metric-demo-shell">
             <div class="metric-demo-top">
               <div class="metric-preset-btns">
-                <div class="metric-preset-card is-active" data-metric-preset="R U2 M'">
-                  <span class="metric-preset-title">回し方①</span>
-                  <div class="metric-preset-tokens">
-                    <span class="metric-token" data-step-idx="1">R</span>
-                    <span class="metric-token" data-step-idx="2">U2</span>
-                    <span class="metric-token" data-step-idx="3">M'</span>
-                  </div>
-                </div>
-                <div class="metric-preset-card" data-metric-preset="R U R' U'">
-                  <span class="metric-preset-title">回し方②</span>
-                  <div class="metric-preset-tokens">
-                    <span class="metric-token" data-step-idx="1">R</span>
-                    <span class="metric-token" data-step-idx="2">U</span>
-                    <span class="metric-token" data-step-idx="3">R'</span>
-                    <span class="metric-token" data-step-idx="4">U'</span>
-                  </div>
-                </div>
-                <div class="metric-preset-card" data-metric-preset="M2 U M2 U2">
-                  <span class="metric-preset-title">回し方③</span>
-                  <div class="metric-preset-tokens">
-                    <span class="metric-token" data-step-idx="1">M2</span>
-                    <span class="metric-token" data-step-idx="2">U</span>
-                    <span class="metric-token" data-step-idx="3">M2</span>
-                    <span class="metric-token" data-step-idx="4">U2</span>
-                  </div>
-                </div>
+                <button type="button" class="metric-preset-btn is-active" data-metric-preset="R U2 M'">回し方①</button>
+                <button type="button" class="metric-preset-btn" data-metric-preset="R U R' U'">回し方②</button>
+                <button type="button" class="metric-preset-btn" data-metric-preset="M2 U M2 U2">回し方③</button>
               </div>
             </div>
 
             <div class="metric-demo-grid">
               <div class="metric-3d-col">
                 <div id="metric-3d-viewport" class="cube-viewport metric-3d-viewport" title="ドラッグで角度変更"></div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-                  <button type="button" class="btn btn-sm" id="metric-btn-play">▶ 再生 / 停止</button>
-                  <button type="button" class="btn btn-sm btn-primary" id="metric-btn-next">1動作進む ▶│</button>
+                <div class="metric-3d-controls">
+                  <button type="button" class="btn btn-sm" id="metric-btn-play">▶ 再生/停止</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="metric-btn-next">1手進む ▶│</button>
                   <button type="button" class="btn btn-sm" id="metric-btn-reset">↺</button>
                 </div>
               </div>
 
-              <div class="metric-counter-cards">
-                <!-- STM -->
-                <div class="metric-counter-card" id="metric-card-stm">
-                  <div class="metric-counter-head">
-                    <span class="metric-counter-name">STM</span>
-                  </div>
-                  <div class="metric-count-display">
-                    <span class="metric-count-num" id="metric-stm-num">0</span>
-                    <span class="metric-count-unit">手</span>
-                  </div>
-                </div>
-
-                <!-- HTM -->
-                <div class="metric-counter-card" id="metric-card-htm">
-                  <div class="metric-counter-head">
-                    <span class="metric-counter-name">HTM</span>
-                  </div>
-                  <div class="metric-count-display">
-                    <span class="metric-count-num" id="metric-htm-num">0</span>
-                    <span class="metric-count-unit">手</span>
+              <div class="metric-right-col">
+                <!-- Dedicated Rotation Symbols Display Area (Separate from preset buttons) -->
+                <div class="metric-sequence-bar">
+                  <span class="metric-sequence-label">回転記号</span>
+                  <div class="metric-sequence-tokens" id="metric-active-tokens">
+                    <span class="metric-token is-current" data-step-idx="1">R</span>
+                    <span class="metric-token-arrow">→</span>
+                    <span class="metric-token" data-step-idx="2">U2</span>
+                    <span class="metric-token-arrow">→</span>
+                    <span class="metric-token" data-step-idx="3">M'</span>
                   </div>
                 </div>
 
-                <!-- QTM -->
-                <div class="metric-counter-card" id="metric-card-qtm">
-                  <div class="metric-counter-head">
-                    <span class="metric-counter-name">QTM</span>
+                <div class="metric-counter-cards">
+                  <!-- STM -->
+                  <div class="metric-counter-card" id="metric-card-stm">
+                    <div class="metric-counter-head">
+                      <span class="metric-counter-name">STM</span>
+                    </div>
+                    <div class="metric-count-display">
+                      <span class="metric-count-num" id="metric-stm-num">0</span>
+                      <span class="metric-count-unit">手</span>
+                    </div>
                   </div>
-                  <div class="metric-count-display">
-                    <span class="metric-count-num" id="metric-qtm-num">0</span>
-                    <span class="metric-count-unit">手</span>
+
+                  <!-- HTM -->
+                  <div class="metric-counter-card" id="metric-card-htm">
+                    <div class="metric-counter-head">
+                      <span class="metric-counter-name">HTM</span>
+                    </div>
+                    <div class="metric-count-display">
+                      <span class="metric-count-num" id="metric-htm-num">0</span>
+                      <span class="metric-count-unit">手</span>
+                    </div>
+                  </div>
+
+                  <!-- QTM -->
+                  <div class="metric-counter-card" id="metric-card-qtm">
+                    <div class="metric-counter-head">
+                      <span class="metric-counter-name">QTM</span>
+                    </div>
+                    <div class="metric-count-display">
+                      <span class="metric-count-num" id="metric-qtm-num">0</span>
+                      <span class="metric-count-unit">手</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -891,7 +882,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261123e"></script>
-  <script src="app.js?v=20261123e"></script>
+  <script src="data.js?v=20261123f"></script>
+  <script src="app.js?v=20261123f"></script>
 </body>
 </html>
