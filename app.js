@@ -2566,25 +2566,63 @@ function initScrollSpyTOC() {
     tocHeadings[1].textContent = "この記事の目次・セクション";
   }
 
-  const sections = document.querySelectorAll(".chapter-section, .sub-section[id], .step-card[id]");
-  const links = document.querySelectorAll(".toc-link");
+  const tocLists = document.querySelectorAll(".toc-card .toc-list");
+  const pageLinks = tocLists.length >= 1 ? Array.from(tocLists[0].querySelectorAll(".toc-link")) : [];
+  const sectionLinks = tocLists.length >= 2
+    ? Array.from(tocLists[1].querySelectorAll(".toc-link")).filter(l => (l.getAttribute("href") || "").startsWith("#"))
+    : [];
+
+  const trackedSections = sectionLinks
+    .map(l => document.getElementById((l.getAttribute("href") || "").slice(1)))
+    .filter(Boolean);
+
+  const curPageFile = window.location.pathname.split("/").pop() || "index.html";
 
   const onScroll = () => {
-    let currentId = "";
-    sections.forEach(sec => {
+    if (trackedSections.length === 0) return;
+
+    let currentId = trackedSections[0].id;
+    trackedSections.forEach(sec => {
       const rect = sec.getBoundingClientRect();
-      if (rect.top <= 160) {
+      if (rect.top <= 180) {
         currentId = sec.id;
       }
     });
-    if (currentId) {
-      links.forEach(l => {
-        l.classList.toggle("active", l.getAttribute("href") === `#${currentId}`);
+
+    let activeSectionText = "";
+    sectionLinks.forEach(l => {
+      const isMatch = l.getAttribute("href") === `#${currentId}`;
+      l.classList.toggle("active", isMatch);
+      if (isMatch) activeSectionText = l.textContent.trim();
+    });
+
+    // Determine which top-level category number ("1".."6") in "分野・ページ別に記事を探す" should be highlighted
+    let targetTopNum = "";
+    const numMatch = activeSectionText.match(/^[・\s]*([1-6])\.\d+/);
+    if (numMatch) {
+      targetTopNum = numMatch[1];
+    } else if (curPageFile === "basics.html") {
+      targetTopNum = (currentId === "sec-notation" || currentId === "sec-metrics") ? "2" : "1";
+    } else if (curPageFile === "beginner.html") {
+      targetTopNum = "3";
+    } else if (curPageFile === "methods.html") {
+      targetTopNum = "4";
+    } else if (curPageFile === "cfop.html") {
+      targetTopNum = "5";
+    } else if (curPageFile === "glossary.html") {
+      targetTopNum = "6";
+    }
+
+    if (targetTopNum && pageLinks.length > 0) {
+      pageLinks.forEach(l => {
+        const startsWithNum = l.textContent.trim().startsWith(`${targetTopNum}.`);
+        l.classList.toggle("active", startsWithNum);
       });
     }
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 /* --------------------------------------------------------------------------
