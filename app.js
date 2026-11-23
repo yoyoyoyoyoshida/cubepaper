@@ -971,6 +971,23 @@ function createNotationDiagramSvg(moveKey) {
   } else if (baseMove === "u") {
     highlightRects = `<rect x="14" y="16" width="72" height="45" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
     arrowSvg = `<path d="M78 38 L22 38 M30 31 L21 38 L30 45" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "E") {
+    highlightRects = `<rect x="14" y="39" width="72" height="22" rx="3" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = isPrime
+      ? `<path d="M78 50 L22 50 M30 43 L21 50 L30 57" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      : `<path d="M22 50 L78 50 M70 43 L79 50 L70 57" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "S") {
+    highlightRects = `<rect x="12" y="14" width="76" height="72" rx="4" fill="${hiFill}" stroke="${hiColor}" stroke-width="2" stroke-dasharray="4 2"/>`;
+    arrowSvg = `<path d="M32 36 A 21 21 0 1 1 32 64 M39 29 L31 36 L40 41" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "x") {
+    highlightRects = `<rect x="14" y="16" width="72" height="68" rx="4" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = `<path d="M30 74 L30 26 M25 32 L30 24 L35 32 M50 74 L50 26 M45 32 L50 24 L55 32 M70 74 L70 26 M65 32 L70 24 L75 32" stroke="${hiColor}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "y") {
+    highlightRects = `<rect x="14" y="16" width="72" height="68" rx="4" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = `<path d="M76 30 L24 30 M30 25 L22 30 L30 35 M76 50 L24 50 M30 45 L22 50 L30 55 M76 70 L24 70 M30 65 L22 70 L30 75" stroke="${hiColor}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  } else if (baseMove === "z") {
+    highlightRects = `<rect x="14" y="16" width="72" height="68" rx="4" fill="${hiFill}" stroke="${hiColor}" stroke-width="2"/>`;
+    arrowSvg = `<path d="M32 36 A 21 21 0 1 1 32 64 M39 29 L31 36 L40 41" stroke="${hiColor}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
   }
 
   let gridCells = "";
@@ -3426,6 +3443,7 @@ function initBasicsSvgs() {
     el.innerHTML = createBasicsSvg(key);
   });
   initColorScheme3DCubes();
+  initTurnMetric3DDemo();
 }
 
 function initColorScheme3DCubes() {
@@ -3467,11 +3485,6 @@ function initColorScheme3DCubes() {
       flipCube();
     };
 
-    const showOpposite = () => {
-      if (showingOpposite) return;
-      flipCube();
-    };
-
     let autoTimer = setInterval(flipCube, 2300 + idx * 250);
 
     btnWhite?.addEventListener("click", () => {
@@ -3489,6 +3502,180 @@ function initColorScheme3DCubes() {
     updateStatus();
   });
 }
+
+function initTurnMetric3DDemo() {
+  const shell = document.getElementById("metric-3d-demo");
+  const vp = document.getElementById("metric-3d-viewport");
+  if (!shell || !vp) return;
+
+  const cube = new RubiksCubeState("yellowTop");
+  const renderer = new Cube3DRenderer(vp, cube, { rotX: -24, rotY: -34 });
+
+  const stmNumEl = document.getElementById("metric-stm-num");
+  const htmNumEl = document.getElementById("metric-htm-num");
+  const qtmNumEl = document.getElementById("metric-qtm-num");
+
+  const stmPillsEl = document.getElementById("metric-stm-pills");
+  const htmPillsEl = document.getElementById("metric-htm-pills");
+  const qtmPillsEl = document.getElementById("metric-qtm-pills");
+
+  const htmCardEl = document.getElementById("metric-card-htm");
+  const qtmCardEl = document.getElementById("metric-card-qtm");
+  const stepPillsEl = document.getElementById("metric-step-pills");
+  const statusEl = document.getElementById("metric-current-move-label");
+
+  const getMoveCost = (tok) => {
+    const base = tok.replace(/['2w]/g, "");
+    const isDouble = tok.includes("2");
+    const isSlice = ["M", "E", "S"].includes(base);
+    const isRot = ["x", "y", "z"].includes(base);
+    if (isRot) return { stm: 0, htm: 0, qtm: 0 };
+    const stm = 1;
+    const htm = isSlice ? 2 : 1;
+    const qtm = isSlice ? (isDouble ? 4 : 2) : (isDouble ? 2 : 1);
+    return { stm, htm, qtm };
+  };
+
+  let currentAlg = "R U2 M'";
+  let tokens = RubiksCubeState.parseAlg(currentAlg);
+  let curStep = 0;
+  let timer = null;
+
+  const renderCounters = () => {
+    let stmSum = 0, htmSum = 0, qtmSum = 0;
+    let activeCost = { stm: 0, htm: 0, qtm: 0 };
+
+    const buildChips = (metricKey) => {
+      return tokens.map((tok, i) => {
+        const c = getMoveCost(tok)[metricKey];
+        const stepNum = i + 1;
+        const isDoneOrActive = curStep >= stepNum;
+        const isCurrent = curStep === stepNum;
+        let cls = "metric-move-chip";
+        if (c > 1) cls += " is-double-cost";
+        if (isCurrent) cls += " is-active";
+        const opacity = isDoneOrActive ? "1" : "0.45";
+        return `<span class="${cls}" style="opacity:${opacity}">${tok}: +${c}手</span>`;
+      }).join("");
+    };
+
+    for (let i = 0; i < curStep; i++) {
+      const c = getMoveCost(tokens[i]);
+      stmSum += c.stm;
+      htmSum += c.htm;
+      qtmSum += c.qtm;
+      if (i === curStep - 1) activeCost = c;
+    }
+
+    if (stmNumEl) stmNumEl.textContent = String(stmSum);
+    if (htmNumEl) htmNumEl.textContent = String(htmSum);
+    if (qtmNumEl) qtmNumEl.textContent = String(qtmSum);
+
+    if (stmPillsEl) stmPillsEl.innerHTML = buildChips("stm");
+    if (htmPillsEl) htmPillsEl.innerHTML = buildChips("htm");
+    if (qtmPillsEl) qtmPillsEl.innerHTML = buildChips("qtm");
+
+    if (htmCardEl) htmCardEl.classList.toggle("is-bumped", activeCost.htm > 1);
+    if (qtmCardEl) qtmCardEl.classList.toggle("is-bumped", activeCost.qtm > 1);
+
+    if (statusEl) {
+      if (curStep === 0) {
+        statusEl.textContent = `待機中（0 / ${tokens.length} 動作）`;
+      } else {
+        const tok = tokens[curStep - 1];
+        const c = getMoveCost(tok);
+        statusEl.textContent = `動作 ${curStep}: ${tok} （STM +${c.stm} / HTM +${c.htm} / QTM +${c.qtm}）`;
+      }
+    }
+
+    if (stepPillsEl) {
+      stepPillsEl.innerHTML = "";
+      const startBtn = document.createElement("span");
+      startBtn.className = `alg-move-pill ${curStep === 0 ? "active" : "done"}`;
+      startBtn.textContent = "0手";
+      startBtn.onclick = () => { pauseLoop(); jumpTo(0, false); };
+      stepPillsEl.appendChild(startBtn);
+
+      tokens.forEach((tok, idx) => {
+        const sNum = idx + 1;
+        const p = document.createElement("span");
+        p.className = `alg-move-pill ${curStep === sNum ? "active" : curStep > sNum ? "done" : ""}`;
+        p.textContent = `${sNum}: ${tok}`;
+        p.onclick = () => { pauseLoop(); jumpTo(sNum, Math.abs(sNum - curStep) === 1); };
+        stepPillsEl.appendChild(p);
+      });
+    }
+  };
+
+  const jumpTo = (targetStep, animate = true) => {
+    const prev = curStep;
+    curStep = Math.max(0, Math.min(tokens.length, targetStep));
+    renderCounters();
+    if (animate && curStep === prev + 1) {
+      renderer.animateMoveToken(tokens[prev], 380);
+      return;
+    }
+    cube.reset("yellowTop");
+    for (let i = 0; i < curStep; i++) {
+      cube.applyMoveToken(tokens[i]);
+    }
+    renderer.render();
+  };
+
+  const stepForwardLoop = () => {
+    if (curStep >= tokens.length) {
+      jumpTo(0, false);
+    } else {
+      jumpTo(curStep + 1, true);
+    }
+  };
+
+  const pauseLoop = () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
+
+  const startLoop = () => {
+    pauseLoop();
+    timer = setInterval(stepForwardLoop, 1250);
+  };
+
+  shell.querySelectorAll("[data-metric-preset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      shell.querySelectorAll("[data-metric-preset]").forEach(b => b.classList.remove("btn-primary"));
+      btn.classList.add("btn-primary");
+      currentAlg = btn.getAttribute("data-metric-preset") || "R U2 M'";
+      tokens = RubiksCubeState.parseAlg(currentAlg);
+      jumpTo(0, false);
+      startLoop();
+    });
+  });
+
+  document.getElementById("metric-btn-next")?.addEventListener("click", () => {
+    pauseLoop();
+    stepForwardLoop();
+  });
+
+  document.getElementById("metric-btn-play")?.addEventListener("click", () => {
+    if (timer) {
+      pauseLoop();
+    } else {
+      stepForwardLoop();
+      startLoop();
+    }
+  });
+
+  document.getElementById("metric-btn-reset")?.addEventListener("click", () => {
+    pauseLoop();
+    jumpTo(0, false);
+  });
+
+  jumpTo(0, false);
+  startLoop();
+}
+
 
 
 

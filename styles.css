@@ -950,25 +950,31 @@ code, .alg-code, .code-tag {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
   border-bottom: 1px solid #e2e8f0;
   padding-bottom: 8px;
 }
 
 .notation-symbol {
   font-family: var(--font-mono);
-  font-size: 1.22rem;
+  font-size: 1.12rem;
   font-weight: 900;
   color: var(--mt-primary-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .notation-name {
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: #334155;
   background-color: var(--mt-primary-bg);
   border: 1px solid #c5ddf0;
   padding: 2px 10px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .notation-visual-stage {
@@ -996,7 +1002,7 @@ code, .alg-code, .code-tag {
 }
 
 .notation-3d-gif-box {
-  background: radial-gradient(circle at 35% 30%, #243447 0%, #141d26 100%);
+  background-color: #182432;
   border: 1px solid #334155;
   border-radius: 8px;
   height: 110px;
@@ -1043,22 +1049,23 @@ code, .alg-code, .code-tag {
 }
 
 .notation-try-btns {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-  flex-wrap: wrap;
 }
 
 .notation-try-btn {
-  flex: 1;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  padding: 5px 8px;
+  padding: 6px 4px;
   border-radius: 5px;
   border: 1px solid #b8d8f0;
   background-color: #f0f7fc;
   color: var(--mt-primary-dark);
   cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
   transition: all 0.14s ease;
 }
 
@@ -1073,6 +1080,255 @@ code, .alg-code, .code-tag {
   font-size: 0.86rem;
   color: var(--text-secondary);
   line-height: 1.7;
+}
+
+/* Visual Quick-Reference Cards for Slice / Wide / Rotation Moves */
+.notation-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.notation-ref-card {
+  background-color: #f8fafc;
+  border: 1px solid #d5e3f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notation-ref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.notation-ref-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #0a2540;
+  margin: 0;
+}
+
+.notation-ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notation-ref-item {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notation-ref-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.notation-ref-code {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--mt-primary-dark);
+}
+
+.notation-ref-same {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #1e40af;
+  background-color: #dbeafe;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.notation-ref-text {
+  font-size: 0.79rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* 3D Animated Turn Metrics Counter Showcase */
+.metric-demo-shell {
+  background-color: #f8fbff;
+  border: 1px solid #c5ddf0;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 16px 0 22px;
+}
+
+.metric-demo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dbe7f3;
+}
+
+.metric-preset-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.metric-demo-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.metric-3d-col {
+  background-color: #0f2942;
+  border-radius: 10px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric-3d-viewport {
+  width: 146px !important;
+  height: 146px !important;
+  transform: scale(0.72);
+  transform-origin: center center;
+}
+
+.metric-counter-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-counter-card {
+  background-color: #ffffff;
+  border: 1px solid #d5e3f0;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-counter-card.is-bumped {
+  border-color: #f97316;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.14);
+}
+
+.metric-counter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.metric-counter-name {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #0a2540;
+}
+
+.metric-counter-sub {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.metric-count-display {
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+}
+
+.metric-count-num {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--mt-primary-dark);
+  line-height: 1;
+}
+
+.metric-counter-card.is-bumped .metric-count-num {
+  color: #ea580c;
+}
+
+.metric-count-unit {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #475569;
+}
+
+.metric-breakdown-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.metric-move-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.metric-move-chip.is-active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.metric-move-chip.is-double-cost {
+  background-color: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fdba74;
+}
+
+.metric-move-chip.is-double-cost.is-active {
+  background-color: #ea580c;
+  color: #ffffff;
+}
+
+.metric-counter-note {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .notation-ref-grid,
+  .metric-counter-cards {
+    grid-template-columns: 1fr;
+  }
+  .metric-demo-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ManabiTimes Point / Theorem Callout Boxes */
