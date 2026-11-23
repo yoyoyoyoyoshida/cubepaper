@@ -29,6 +29,15 @@ class RubiksCubeState {
         L: Array(9).fill("O"),
         R: Array(9).fill("R")
       };
+    } else if (scheme === "japaneseWhiteTop") {
+      this.faces = {
+        U: Array(9).fill("W"),
+        D: Array(9).fill("B"),
+        F: Array(9).fill("G"),
+        B: Array(9).fill("Y"),
+        L: Array(9).fill("O"),
+        R: Array(9).fill("R")
+      };
     } else {
       this.faces = {
         U: Array(9).fill("Y"),
@@ -3244,7 +3253,7 @@ function createBasicsSvg(key) {
       const F = [G, G, G, G, B, G, G, G, G];
       const Rf = [G, G, G, G, R, G, G, G, G];
       return `
-        <svg viewBox="0 0 180 138" role="img" aria-label="センターパーツの位置図">
+        <svg viewBox="0 0 180 138" width="180" height="138" role="img" aria-label="センターパーツの位置図">
           ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
           <circle cx="90" cy="44.8" r="11" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2"/>
           <circle cx="69.8" cy="79.6" r="11" fill="none" stroke="${W}" stroke-width="1.8" stroke-dasharray="3 2"/>
@@ -3259,9 +3268,8 @@ function createBasicsSvg(key) {
       const F = [G, B, G, B, G, B, G, B, G];
       const Rf = [G, R, G, R, G, R, G, R, G];
       return `
-        <svg viewBox="0 0 180 138" role="img" aria-label="エッジパーツの位置図">
+        <svg viewBox="0 0 180 138" width="180" height="138" role="img" aria-label="エッジパーツの位置図">
           ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
-          <!-- Highlight one 2-color edge pair -->
           <circle cx="69.8" cy="56.4" r="13" fill="none" stroke="${R}" stroke-width="2.2"/>
           <text x="90" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#475569">辺の真ん中（2色で1パーツ）</text>
         </svg>
@@ -3273,9 +3281,8 @@ function createBasicsSvg(key) {
       const F = [B, G, B, G, G, G, B, G, B];
       const Rf = [R, G, R, G, G, G, R, G, R];
       return `
-        <svg viewBox="0 0 180 138" role="img" aria-label="コーナーパーツの位置図">
+        <svg viewBox="0 0 180 138" width="180" height="138" role="img" aria-label="コーナーパーツの位置図">
           ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
-          <!-- Highlight one 3-color corner piece -->
           <circle cx="90" cy="68" r="14.5" fill="none" stroke="${R}" stroke-width="2.2"/>
           <text x="90" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#475569">8つの角（3色で1パーツ）</text>
         </svg>
@@ -3283,28 +3290,126 @@ function createBasicsSvg(key) {
     }
 
     case "trap-ng": {
-      // Top all White, but top side row mismatched above Blue and Red centers
       const U = [W, W, W, W, W, W, W, W, W];
       const F = [R, GR, O, G, B, G, G, G, G];
       const Rf = [B, O, GR, G, R, G, G, G, G];
       return `
-        <svg viewBox="0 0 190 138" role="img" aria-label="NG例：白い面だけ揃って側面の色がバラバラな状態">
+        <svg viewBox="0 0 190 142" width="190" height="142" role="img" aria-label="NG例：白い面だけ揃って側面の色がバラバラな状態">
           ${drawIso3(95, 70, 15.5, U, F, Rf, 1.25)}
-          <path d="M 54 63 L 93 85 L 136 63" fill="none" stroke="${R}" stroke-width="2.6" stroke-dasharray="4 3"/>
-          <text x="95" y="132" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">上は真っ白でも横の色がバラバラ</text>
+          <path d="M 54 63 L 93 85 L 136 63" fill="none" stroke="${R}" stroke-width="2.8" stroke-dasharray="4 3"/>
+          <circle cx="74" cy="74" r="8" fill="${R}"/>
+          <text x="74" y="77.5" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" font-weight="900" fill="${W}">×</text>
+          <circle cx="116" cy="74" r="8" fill="${R}"/>
+          <text x="116" y="77.5" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" font-weight="900" fill="${W}">×</text>
+          <text x="95" y="134" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">上は真っ白でも横の色が不一致</text>
         </svg>
       `;
     }
 
     case "trap-ok": {
-      // Top all White AND top side row matches Blue and Red centers cleanly
       const U = [W, W, W, W, W, W, W, W, W];
       const F = [B, B, B, G, B, G, G, G, G];
       const Rf = [R, R, R, G, R, G, G, G, G];
       return `
-        <svg viewBox="0 0 190 138" role="img" aria-label="OK例：白い面と1段目の側面色まで揃った状態">
+        <svg viewBox="0 0 190 142" width="190" height="142" role="img" aria-label="OK例：白い面と1段目の側面色まで揃った状態">
           ${drawIso3(95, 70, 15.5, U, F, Rf, 1.25)}
-          <text x="95" y="132" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#16a34a">横の色もセンターと一致（T字）</text>
+          <circle cx="74" cy="74" r="8" fill="${GR}"/>
+          <text x="74" y="77.5" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" font-weight="900" fill="${W}">○</text>
+          <circle cx="116" cy="74" r="8" fill="${GR}"/>
+          <text x="116" y="77.5" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="10" font-weight="900" fill="${W}">○</text>
+          <text x="95" y="134" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#16a34a">横の色もセンターと一致（T字）</text>
+        </svg>
+      `;
+    }
+
+    case "scheme-world": {
+      return `
+        <svg viewBox="0 0 210 118" width="210" height="118" role="img" aria-label="世界標準配色：白の反対面は黄色">
+          <rect x="8" y="18" width="66" height="66" rx="8" fill="${W}" stroke="${INK}" stroke-width="1.6"/>
+          <text x="41" y="48" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="900" fill="${INK}">白 (U面)</text>
+          <text x="41" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#64748b">WHITE</text>
+
+          <path d="M 82 44 L 126 44" stroke="${B}" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="129,44 122,40 122,48" fill="${B}"/>
+          <path d="M 126 58 L 82 58" stroke="${B}" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="79,58 86,54 86,62" fill="${B}"/>
+          <text x="105" y="36" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="${B}">真裏（反対）</text>
+
+          <rect x="136" y="18" width="66" height="66" rx="8" fill="${Y}" stroke="${INK}" stroke-width="1.6"/>
+          <text x="169" y="48" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="900" fill="${INK}">黄色 (D面)</text>
+          <text x="169" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#713f12">YELLOW</text>
+
+          <text x="105" y="106" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#16a34a">白の真裏が「黄色」なら世界標準配色</text>
+        </svg>
+      `;
+    }
+
+    case "scheme-japan": {
+      return `
+        <svg viewBox="0 0 210 118" width="210" height="118" role="img" aria-label="日本配色：白の反対面は青色">
+          <rect x="8" y="18" width="66" height="66" rx="8" fill="${W}" stroke="${INK}" stroke-width="1.6"/>
+          <text x="41" y="48" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="900" fill="${INK}">白 (U面)</text>
+          <text x="41" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#64748b">WHITE</text>
+
+          <path d="M 82 44 L 126 44" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="129,44 122,40 122,48" fill="#64748b"/>
+          <path d="M 126 58 L 82 58" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="79,58 86,54 86,62" fill="#64748b"/>
+          <text x="105" y="36" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="#475569">真裏（反対）</text>
+
+          <rect x="136" y="18" width="66" height="66" rx="8" fill="${B}" stroke="${INK}" stroke-width="1.6"/>
+          <text x="169" y="48" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="900" fill="${W}">青色 (D面)</text>
+          <text x="169" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#dbeafe">BLUE</text>
+
+          <text x="105" y="106" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#475569">白の真裏が「青色」なら旧・日本配色</text>
+        </svg>
+      `;
+    }
+
+    case "parity-edge-flip": {
+      // Solved except UF edge (U[7]=Blue, F[1]=Yellow)
+      const U = [Y, Y, Y, Y, Y, Y, Y, B, Y];
+      const F = [B, Y, B, B, B, B, B, B, B];
+      const Rf = [R, R, R, R, R, R, R, R, R];
+      return `
+        <svg viewBox="0 0 180 142" width="180" height="142" role="img" aria-label="1エッジ単独反転パリティの図解">
+          ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
+          <circle cx="69.8" cy="56.4" r="14.5" fill="none" stroke="${R}" stroke-width="2.5"/>
+          <path d="M 55 48 Q 68 36 81 48" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="83,50 76,49 80,43" fill="${R}"/>
+          <text x="90" y="133" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">エッジ1個だけが表裏反転</text>
+        </svg>
+      `;
+    }
+
+    case "parity-corner-twist": {
+      // Solved except UFR corner twisted (U[8]=Blue, F[2]=Red, R[0]=Yellow)
+      const U = [Y, Y, Y, Y, Y, Y, Y, Y, B];
+      const F = [B, B, R, B, B, B, B, B, B];
+      const Rf = [Y, R, R, R, R, R, R, R, R];
+      return `
+        <svg viewBox="0 0 180 142" width="180" height="142" role="img" aria-label="1コーナー単独ねじれパリティの図解">
+          ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
+          <circle cx="90" cy="68" r="15.5" fill="none" stroke="${R}" stroke-width="2.5"/>
+          <path d="M 78 55 A 16 16 0 0 1 104 56" fill="none" stroke="${R}" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="106,59 99,57 104,51" fill="${R}"/>
+          <text x="90" y="133" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">角1個だけがその場でねじれ</text>
+        </svg>
+      `;
+    }
+
+    case "parity-swap": {
+      // Solved except UF edge (F[1]=Red) and UR edge (R[1]=Blue) swapped
+      const U = [Y, Y, Y, Y, Y, Y, Y, Y, Y];
+      const F = [B, R, B, B, B, B, B, B, B];
+      const Rf = [R, B, R, R, R, R, R, R, R];
+      return `
+        <svg viewBox="0 0 180 142" width="180" height="142" role="img" aria-label="2パーツ単独交換パリティの図解">
+          ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
+          <path d="M 69 57 Q 90 42 111 57" fill="none" stroke="${R}" stroke-width="2.8" stroke-linecap="round"/>
+          <polygon points="65,59 70,51 74,58" fill="${R}"/>
+          <polygon points="115,59 106,58 110,51" fill="${R}"/>
+          <text x="90" y="133" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">2箇所だけが単独で入れ替わり</text>
         </svg>
       `;
     }
@@ -3319,6 +3424,69 @@ function initBasicsSvgs() {
     const key = el.getAttribute("data-basics-svg");
     if (!key) return;
     el.innerHTML = createBasicsSvg(key);
+  });
+  initColorScheme3DCubes();
+}
+
+function initColorScheme3DCubes() {
+  const cards = document.querySelectorAll("[data-scheme-3d-card]");
+  if (!cards.length) return;
+
+  cards.forEach((card, idx) => {
+    const schemeKey = card.getAttribute("data-scheme-3d-card"); // "whiteTop" or "japaneseWhiteTop"
+    const vp = card.querySelector(".scheme-3d-viewport");
+    const statusBadge = card.querySelector("[data-scheme-status]");
+    const btnWhite = card.querySelector("[data-scheme-act='white']");
+    const btnFlip = card.querySelector("[data-scheme-act='flip']");
+    if (!vp) return;
+
+    const cube = new RubiksCubeState(schemeKey);
+    const renderer = new Cube3DRenderer(vp, cube, { rotX: -24, rotY: -32 });
+    let showingOpposite = false;
+
+    const oppLabel = schemeKey === "japaneseWhiteTop"
+      ? "反対面（裏）：青色（日本配色）"
+      : "反対面（裏）：黄色（世界標準）";
+
+    const updateStatus = () => {
+      if (!statusBadge) return;
+      statusBadge.textContent = showingOpposite
+        ? oppLabel
+        : "現在の上面：白（White）";
+      statusBadge.classList.toggle("is-opposite", showingOpposite);
+    };
+
+    const flipCube = () => {
+      showingOpposite = !showingOpposite;
+      updateStatus();
+      renderer.animateMoveToken("x2", 520);
+    };
+
+    const showWhite = () => {
+      if (!showingOpposite) return;
+      flipCube();
+    };
+
+    const showOpposite = () => {
+      if (showingOpposite) return;
+      flipCube();
+    };
+
+    let autoTimer = setInterval(flipCube, 2300 + idx * 250);
+
+    btnWhite?.addEventListener("click", () => {
+      clearInterval(autoTimer);
+      showWhite();
+      autoTimer = setInterval(flipCube, 2600);
+    });
+
+    btnFlip?.addEventListener("click", () => {
+      clearInterval(autoTimer);
+      flipCube();
+      autoTimer = setInterval(flipCube, 2600);
+    });
+
+    updateStatus();
   });
 }
 
