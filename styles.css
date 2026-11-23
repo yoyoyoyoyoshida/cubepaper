@@ -1237,14 +1237,14 @@ code, .alg-code, .code-tag {
 
 .metric-counter-head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 
 .metric-counter-name {
   font-family: var(--font-mono);
-  font-size: 0.96rem;
+  font-size: 1.05rem;
   font-weight: 900;
   color: #0a2540;
 }
@@ -1258,16 +1258,16 @@ code, .alg-code, .code-tag {
 .metric-count-display {
   background-color: #f1f5f9;
   border-radius: 8px;
-  padding: 8px 10px;
+  padding: 16px 10px;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
 }
 
 .metric-count-num {
   font-family: var(--font-mono);
-  font-size: 1.75rem;
+  font-size: 2.1rem;
   font-weight: 900;
   color: var(--mt-primary-dark);
   line-height: 1;

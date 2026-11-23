@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261123c">
+  <link rel="stylesheet" href="styles.css?v=20261123d">
 </head>
 <body>
 
@@ -728,29 +728,23 @@
         <div class="sub-section" id="sec-metrics" data-toc-label="手数の数え方">
           <h3><span class="sub-title-badge">5</span>手数の数え方</h3>
           <p>
-            スピードキューブでは「180°回転（<code>U2</code>）」や「中層回転（<code>M'</code>）」を1手と数えるか2手と数えるかで<strong>3つの手数基準（STM / HTM / QTM）</strong>があります。下の3Dキューブで実際の動きとカウントの違いを見比べてみましょう。
+            同じキューブの動きでも、数え方の基準（STM / HTM / QTM）によって「何手」になるかが変わります。
           </p>
 
-          <!-- Interactive 3D Turn Metrics Counter Showcase -->
+          <!-- Interactive 3D Turn Metrics Counter Showcase (Clean: No notation clutter or spoilers) -->
           <div id="metric-3d-demo" class="metric-demo-shell">
             <div class="metric-demo-top">
-              <div>
-                <strong style="font-size:0.96rem;color:#0a2540;">3Dで見る「この動きだと何手？」リアルタイム比較</strong>
-                <div id="metric-current-move-label" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--mt-primary-dark);margin-top:2px;">
-                  動作 1: R
-                </div>
-              </div>
+              <strong style="font-size:0.96rem;color:#0a2540;">3Dで見る「この動きだと何手？」</strong>
               <div class="metric-preset-btns">
-                <button type="button" class="btn btn-sm btn-primary" data-metric-preset="R U2 M'">例1: R U2 M'（基本比較）</button>
-                <button type="button" class="btn btn-sm" data-metric-preset="R U R' U'">例2: R U R' U'（90°のみ）</button>
-                <button type="button" class="btn btn-sm" data-metric-preset="M2 U M2 U2">例3: M2 U M2 U2（中層180°）</button>
+                <button type="button" class="btn btn-sm btn-primary" data-metric-preset="R U2 M'">回し方①</button>
+                <button type="button" class="btn btn-sm" data-metric-preset="R U R' U'">回し方②</button>
+                <button type="button" class="btn btn-sm" data-metric-preset="M2 U M2 U2">回し方③</button>
               </div>
             </div>
 
             <div class="metric-demo-grid">
               <div class="metric-3d-col">
                 <div id="metric-3d-viewport" class="cube-viewport metric-3d-viewport" title="ドラッグで角度変更"></div>
-                <div id="metric-step-pills" class="alg-step-pills" style="justify-content:center;"></div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
                   <button type="button" class="btn btn-sm" id="metric-btn-play">▶ 再生 / 停止</button>
                   <button type="button" class="btn btn-sm btn-primary" id="metric-btn-next">1動作進む ▶│</button>
@@ -763,48 +757,33 @@
                 <div class="metric-counter-card" id="metric-card-stm">
                   <div class="metric-counter-head">
                     <span class="metric-counter-name">STM</span>
-                    <span class="metric-counter-sub">実戦・TPS標準</span>
                   </div>
                   <div class="metric-count-display">
-                    <span class="metric-count-num" id="metric-stm-num">3</span>
+                    <span class="metric-count-num" id="metric-stm-num">0</span>
                     <span class="metric-count-unit">手</span>
                   </div>
-                  <div class="metric-breakdown-pills" id="metric-stm-pills"></div>
-                  <p class="metric-counter-note">
-                    90°も180°（<code>U2</code>）も中層（<code>M'</code>）も、<strong>すべて1動作＝1手</strong>と数える一番直感的な基準です。
-                  </p>
                 </div>
 
                 <!-- HTM -->
                 <div class="metric-counter-card" id="metric-card-htm">
                   <div class="metric-counter-head">
                     <span class="metric-counter-name">HTM</span>
-                    <span class="metric-counter-sub">WCA公式基準</span>
                   </div>
                   <div class="metric-count-display">
-                    <span class="metric-count-num" id="metric-htm-num">4</span>
+                    <span class="metric-count-num" id="metric-htm-num">0</span>
                     <span class="metric-count-unit">手</span>
                   </div>
-                  <div class="metric-breakdown-pills" id="metric-htm-pills"></div>
-                  <p class="metric-counter-note">
-                    180°（<code>U2</code>）は1手ですが、<strong>中層（<code>M'</code>）は左右2面を回したとみなすため2手</strong>になります。
-                  </p>
                 </div>
 
                 <!-- QTM -->
                 <div class="metric-counter-card" id="metric-card-qtm">
                   <div class="metric-counter-head">
                     <span class="metric-counter-name">QTM</span>
-                    <span class="metric-counter-sub">90度回転基準</span>
                   </div>
                   <div class="metric-count-display">
-                    <span class="metric-count-num" id="metric-qtm-num">5</span>
+                    <span class="metric-count-num" id="metric-qtm-num">0</span>
                     <span class="metric-count-unit">手</span>
                   </div>
-                  <div class="metric-breakdown-pills" id="metric-qtm-pills"></div>
-                  <p class="metric-counter-note">
-                    90°回転だけを1手とするため、<strong>180°（<code>U2</code>）は2手、中層90°（<code>M'</code>）も2手（<code>M2</code>は4手）</strong>になります。
-                  </p>
                 </div>
               </div>
             </div>
@@ -890,7 +869,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261123c"></script>
-  <script src="app.js?v=20261123c"></script>
+  <script src="data.js?v=20261123d"></script>
+  <script src="app.js?v=20261123d"></script>
 </body>
 </html>
