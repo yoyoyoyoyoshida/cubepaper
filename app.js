@@ -592,6 +592,7 @@ document.addEventListener("DOMContentLoaded", () =>{
   initScrollSpyTOC();
   initHomeScrollPopAnimations();
   initHomeThumbnails();
+  initBasicsSvgs();
   initBeginnerPatternSvgs();
   handleQueryRouting();
 });
@@ -2472,7 +2473,7 @@ function initScrollSpyTOC() {
       const itemsHtml = Array.from(headings).map(h => {
         const parentWithId = h.closest("[id]");
         const targetId = parentWithId ? parentWithId.id : "";
-        const cleanTitle = h.textContent.trim();
+        const cleanTitle = parentWithId?.getAttribute("data-toc-label") || h.textContent.trim();
         return `<li><a href="#${targetId}">${cleanTitle}</a></li>`;
       }).join("");
 
@@ -3179,6 +3180,148 @@ function initHomeThumbnails() {
     el.innerHTML = createHomeThumbnailSvg(key);
   });
 }
+
+/* --------------------------------------------------------------------------
+   15. Basics Page Visual SVG Diagrams (Center / Edge / Corner & 1-Face Trap)
+   -------------------------------------------------------------------------- */
+function createBasicsSvg(key) {
+  const G = "#cbd5e1";
+  const W = "#ffffff";
+  const Y = "#facc15";
+  const B = "#2563eb";
+  const R = "#ef4444";
+  const O = "#f97316";
+  const GR = "#22c55e";
+  const INK = "#0f2942";
+
+  const drawIso3 = (ox, oy, s, U, F, Rf, strokeW = 1.3) => {
+    const ux = s * 0.866;
+    const uy = -s * 0.5;
+    const vx = -s * 0.866;
+    const vy = -s * 0.5;
+    const dy = s;
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const poly = (p0, p1, p2, p3, fill) =>
+      `<polygon points="${pt(p0[0], p0[1])} ${pt(p1[0], p1[1])} ${pt(p2[0], p2[1])} ${pt(p3[0], p3[1])}" fill="${fill}" stroke="${INK}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+
+    let out = "";
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const backDist = 3 - r;
+        const leftDist = 3 - c;
+        const p0 = [ox + leftDist * vx + backDist * ux, oy + leftDist * vy + backDist * uy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0] - ux, p1[1] - uy];
+        const p3 = [p0[0] - ux, p0[1] - uy];
+        out += poly(p0, p1, p2, p3, U[r * 3 + c] || G);
+      }
+    }
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const leftDist = 3 - c;
+        const p0 = [ox + leftDist * vx, oy + leftDist * vy + r * dy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        out += poly(p0, p1, p2, p3, F[r * 3 + c] || G);
+      }
+    }
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const p0 = [ox + c * ux, oy + c * uy + r * dy];
+        const p1 = [p0[0] + ux, p0[1] + uy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        out += poly(p0, p1, p2, p3, Rf[r * 3 + c] || G);
+      }
+    }
+    return out;
+  };
+
+  switch (key) {
+    case "part-center": {
+      const U = [G, G, G, G, Y, G, G, G, G];
+      const F = [G, G, G, G, B, G, G, G, G];
+      const Rf = [G, G, G, G, R, G, G, G, G];
+      return `
+        <svg viewBox="0 0 180 138" role="img" aria-label="センターパーツの位置図">
+          ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
+          <circle cx="90" cy="44.8" r="11" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="69.8" cy="79.6" r="11" fill="none" stroke="${W}" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <circle cx="110.2" cy="79.6" r="11" fill="none" stroke="${W}" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="90" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#475569">各面のど真ん中（動かない軸）</text>
+        </svg>
+      `;
+    }
+
+    case "part-edge": {
+      const U = [G, Y, G, Y, G, Y, G, Y, G];
+      const F = [G, B, G, B, G, B, G, B, G];
+      const Rf = [G, R, G, R, G, R, G, R, G];
+      return `
+        <svg viewBox="0 0 180 138" role="img" aria-label="エッジパーツの位置図">
+          ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
+          <!-- Highlight one 2-color edge pair -->
+          <circle cx="69.8" cy="56.4" r="13" fill="none" stroke="${R}" stroke-width="2.2"/>
+          <text x="90" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#475569">辺の真ん中（2色で1パーツ）</text>
+        </svg>
+      `;
+    }
+
+    case "part-corner": {
+      const U = [Y, G, Y, G, G, G, Y, G, Y];
+      const F = [B, G, B, G, G, G, B, G, B];
+      const Rf = [R, G, R, G, G, G, R, G, R];
+      return `
+        <svg viewBox="0 0 180 138" role="img" aria-label="コーナーパーツの位置図">
+          ${drawIso3(90, 68, 15.5, U, F, Rf, 1.25)}
+          <!-- Highlight one 3-color corner piece -->
+          <circle cx="90" cy="68" r="14.5" fill="none" stroke="${R}" stroke-width="2.2"/>
+          <text x="90" y="131" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#475569">8つの角（3色で1パーツ）</text>
+        </svg>
+      `;
+    }
+
+    case "trap-ng": {
+      // Top all White, but top side row mismatched above Blue and Red centers
+      const U = [W, W, W, W, W, W, W, W, W];
+      const F = [R, GR, O, G, B, G, G, G, G];
+      const Rf = [B, O, GR, G, R, G, G, G, G];
+      return `
+        <svg viewBox="0 0 190 138" role="img" aria-label="NG例：白い面だけ揃って側面の色がバラバラな状態">
+          ${drawIso3(95, 70, 15.5, U, F, Rf, 1.25)}
+          <path d="M 54 63 L 93 85 L 136 63" fill="none" stroke="${R}" stroke-width="2.6" stroke-dasharray="4 3"/>
+          <text x="95" y="132" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626">上は真っ白でも横の色がバラバラ</text>
+        </svg>
+      `;
+    }
+
+    case "trap-ok": {
+      // Top all White AND top side row matches Blue and Red centers cleanly
+      const U = [W, W, W, W, W, W, W, W, W];
+      const F = [B, B, B, G, B, G, G, G, G];
+      const Rf = [R, R, R, G, R, G, G, G, G];
+      return `
+        <svg viewBox="0 0 190 138" role="img" aria-label="OK例：白い面と1段目の側面色まで揃った状態">
+          ${drawIso3(95, 70, 15.5, U, F, Rf, 1.25)}
+          <text x="95" y="132" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9.5" font-weight="800" fill="#16a34a">横の色もセンターと一致（T字）</text>
+        </svg>
+      `;
+    }
+
+    default:
+      return "";
+  }
+}
+
+function initBasicsSvgs() {
+  document.querySelectorAll("[data-basics-svg]").forEach(el => {
+    const key = el.getAttribute("data-basics-svg");
+    if (!key) return;
+    el.innerHTML = createBasicsSvg(key);
+  });
+}
+
 
 
 

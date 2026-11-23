@@ -70,11 +70,11 @@
 
         <div class="toc-heading" style="margin-top:16px;">このページの目次</div>
         <ul class="toc-list">
-          <li><a href="#sec-structure" class="toc-link">1.1 3種類のパーツと構造</a></li>
-          <li><a href="#sec-colorscheme" class="toc-link">1.2 世界配色と日本配色の違い</a></li>
-          <li><a href="#sec-impossible" class="toc-link">1.3 揃わない状態（1/12の法則）</a></li>
-          <li><a href="#sec-notation" class="toc-link">1.4 回転記号の見方</a></li>
-          <li><a href="#sec-metrics" class="toc-link">1.5 手数の数え方（HTM/STM）とTPS</a></li>
+          <li><a href="#sec-structure" class="toc-link">3種類のパーツ</a></li>
+          <li><a href="#sec-colorscheme" class="toc-link">世界配色、日本配色</a></li>
+          <li><a href="#sec-impossible" class="toc-link">パリティ</a></li>
+          <li><a href="#sec-notation" class="toc-link">回転記号</a></li>
+          <li><a href="#sec-metrics" class="toc-link">手数の数え方</a></li>
         </ul>
       </div>
     </aside>
@@ -84,56 +84,93 @@
       <section id="chapter-foundation" class="chapter-section">
         <div class="chapter-header">
           <div class="chapter-title-block">
-            <h2>第1章：ルービックキューブの基礎構造・配色・回転記号・手数基準</h2>
+            <h2>揃える前の基礎知識</h2>
           </div>
         </div>
 
         <p>
-          ルービックキューブを自力で揃えるための第一歩は、<strong>「1面ずつバラバラの色シールを揃えるパズルではない」</strong>という構造の真実を知ることです。どんなに速い世界チャンプでも、必ず<strong>「3種類のパーツ（センター・エッジ・コーナー）の役割」</strong>と<strong>「世界共通の回転記号（Notation）」</strong>をベースにキューブを捉えています。まずはこの章で一生使える基礎知識を身につけましょう。
+          7ステップに進む前に、パーツの種類・配色・回転記号の基本だけ押さえておきましょう。
         </p>
 
-        <!-- 1.1 パーツ構造 -->
-        <div class="sub-section" id="sec-structure">
-          <h3><span class="sub-title-badge">1.1</span>キューブを構成する「3種類のパーツ」と絶対ルール</h3>
+        <!-- 1. 3種類のパーツ -->
+        <div class="sub-section" id="sec-structure" data-toc-label="3種類のパーツ">
+          <h3><span class="sub-title-badge">1</span>3種類のパーツ</h3>
           <p>
-            3×3×3のルービックキューブは、外から見ると「9マス×6面＝54枚のシール（ステッカー）」に見えますが、内部の軸（コア）を中心に組み合わさった<strong>合計26個の立体パーツ（キュービー / Cubie）</strong>でできています。最も重要な鉄則は、<strong>「センターパーツは絶対に場所が入れ替わらない」「エッジがコーナーに化けたり、コーナーがエッジに移動したりすることは物理的に絶対にない」</strong>という点です。
+            キューブは54枚のシールではなく、<strong>「センター・エッジ・コーナー」の3種類・計26個の立体パーツ</strong>でできています。種類をまたいで場所が入れ替わることはありません。
           </p>
 
-          <div class="card-grid-3">
-            <div class="info-card">
-              <div class="info-card-title">① センターパーツ（全6個）</div>
-              <p style="font-size:0.9rem;">
-                各面のど真ん中にある<strong>1色だけ</strong>を持ったパーツです。内部の十字軸（コア）にネジで直接固定されているため、どんなにキューブを回しても<strong>6色の相対的な位置関係（白の反対は必ず黄色、など）は絶対に変わりません</strong>。<br>
-                <strong>★重要：その面が最終的に何色に揃うかは、このセンターパーツの色で決まります。</strong>
-              </p>
+          <div class="basics-part-grid">
+            <div class="basics-part-card">
+              <div class="basics-part-visual">
+                <div data-basics-svg="part-center"></div>
+              </div>
+              <div class="basics-part-body">
+                <div class="basics-part-meta">
+                  <h4 class="basics-part-title">① センター</h4>
+                  <span class="basics-part-pill pill-red">1色・全6個</span>
+                </div>
+                <p class="basics-part-desc">
+                  各面のど真ん中にある固定パーツ。どれだけ回しても位置関係は変わらず、<strong>その面の完成色</strong>を決めます。
+                </p>
+              </div>
             </div>
-            <div class="info-card">
-              <div class="info-card-title">② エッジパーツ（全12個）</div>
-              <p style="font-size:0.9rem;">
-                角と角の間（辺）にある<strong>2色</strong>を持ったパーツです（例：白-青、黄-赤など）。12個のエッジパーツは、どれだけ回転させてもエッジ同士の12箇所の間でしか移動しません。<br>
-                <strong>★重要：1つのパーツにつき「2通りの向き（正しい向き／反転した向き＝EO）」が存在します。</strong>
-              </p>
+
+            <div class="basics-part-card">
+              <div class="basics-part-visual">
+                <div data-basics-svg="part-edge"></div>
+              </div>
+              <div class="basics-part-body">
+                <div class="basics-part-meta">
+                  <h4 class="basics-part-title">② エッジ</h4>
+                  <span class="basics-part-pill pill-blue">2色・全12個</span>
+                </div>
+                <p class="basics-part-desc">
+                  辺の真ん中にある2色パーツ。エッジ同士の12箇所でのみ移動し、向きは2通り（正常／反転）あります。
+                </p>
+              </div>
             </div>
-            <div class="info-card">
-              <div class="info-card-title">③ コーナーパーツ（全8個）</div>
-              <p style="font-size:0.9rem;">
-                立方体の8つの頂点（角）にある<strong>3色</strong>を持ったパーツです（例：白-青-赤など）。コーナーパーツも8箇所の角同士でしか場所を交換できません。<br>
-                <strong>★重要：1つのパーツにつき「3通りの向き（正常／時計回りねじれ／反時計回りねじれ＝CO）」が存在します。</strong>
-              </p>
+
+            <div class="basics-part-card">
+              <div class="basics-part-visual">
+                <div data-basics-svg="part-corner"></div>
+              </div>
+              <div class="basics-part-body">
+                <div class="basics-part-meta">
+                  <h4 class="basics-part-title">③ コーナー</h4>
+                  <span class="basics-part-pill pill-green">3色・全8個</span>
+                </div>
+                <p class="basics-part-desc">
+                  8つの角にある3色パーツ。角同士の8箇所でのみ移動し、向きは3通りあります。
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="callout callout-important">
-            <span class="callout-title">初心者が最初に陥りやすい最大の誤解：「1面だけ揃える」の罠</span>
-            初めてルービックキューブを触る人の多くは「まず白い面だけを9枚真っ白にし、次に隣の青い面を揃えよう」として、せっかく揃えた白面が崩れて挫折してしまいます。しかし、白い面の周囲にあるパーツは<strong>側面の色も同時に持っている立体パーツ</strong>です。そのため、<strong>「面のシールを揃える」のではなく「パーツを正しい位置（Permutation）に、正しい向き（Orientation）で1段ずつ積み上げる」</strong>と考えるのが、すべての解法に共通する大原則です。
+          <div class="basics-trap-box">
+            <h4 class="basics-trap-heading">初心者が最初に陥りやすい「1面だけ揃える」の罠</h4>
+            <p class="basics-trap-lead">
+              白い面だけを9枚揃えても、横の色がバラバラだと次の段で必ず崩れてしまいます。<strong>「面の色」ではなく「横の色まで含めたパーツごと1段目」</strong>を揃えるのが鉄則です。
+            </p>
+            <div class="basics-trap-grid">
+              <div class="basics-trap-card is-ng">
+                <span class="basics-trap-badge badge-ng">× NG：白の面だけ揃えた状態</span>
+                <div data-basics-svg="trap-ng"></div>
+                <p>上面は真っ白でも、側面の色がセンターと合っていないため、この先は進めません。</p>
+              </div>
+              <div class="basics-trap-card is-ok">
+                <span class="basics-trap-badge badge-ok">○ OK：1段目の側面まで揃えた状態</span>
+                <div data-basics-svg="trap-ok"></div>
+                <p>白面と同時に側面もセンター色と一致（T字）させれば、そのまま2段目へ進めます。</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 1.2 世界配色と日本配色 -->
-        <div class="sub-section" id="sec-colorscheme">
-          <h3><span class="sub-title-badge">1.2</span>「世界標準配色（Western）」と「日本配色（Japanese）」の見分け方</h3>
+        <!-- 2. 世界配色、日本配色 -->
+        <div class="sub-section" id="sec-colorscheme" data-toc-label="世界配色、日本配色">
+          <h3><span class="sub-title-badge">2</span>世界配色、日本配色</h3>
           <p>
-            現在流通しているほぼすべての競技用スピードキューブおよび公式ルービックキューブ（2013年以降の現行モデル）は<strong>「世界標準配色（Western Color Scheme / BOY配色）」</strong>を採用しています。一方、昔から日本国内で販売されていた旧型ルービックキューブには「日本配色」が存在するため、手元のキューブがどちらかを確認しておきましょう。
+            現行の競技用・公式キューブはほぼすべて<strong>世界標準配色</strong>です（旧国内モデルのみ日本配色）。手元のキューブの対面色を確認しておきましょう。
           </p>
 
           <div class="table-wrap">
@@ -171,14 +208,11 @@
           </div>
         </div>
 
-        <!-- 1.3 完成不可能な状態 -->
-        <div class="sub-section" id="sec-impossible">
-          <h3><span class="sub-title-badge">1.3</span>数学的に絶対に揃わない状態（物理的パリティと1/12の法則）</h3>
+        <!-- 3. パリティ -->
+        <div class="sub-section" id="sec-impossible" data-toc-label="パリティ">
+          <h3><span class="sub-title-badge">3</span>パリティ（物理的に揃わない状態）</h3>
           <p>
-            もし手元のキューブを落としてバラバラになった後に適当に組み立て直したり、角のパーツが1個だけクルッとねじれたり（コーナートイスト）、シールを貼り替えたりした場合、<strong>どんなに正しい手順を回しても絶対に6面が揃わない状態（完成不可能状態）</strong>に陥ることがあります。
-          </p>
-          <p>
-            ランダムにパーツを分解して組み立てた場合、通常の回転操作だけで6面完成できる確率は<strong>わずか12分の1（約8.3%）</strong>しかありません。残りの11/12は以下の3つの物理的パリティ（不変量違反）のいずれかに該当します。
+            分解後に適当に組み立てたり角が1個だけねじれたりすると、通常の回転だけでは絶対に揃わない状態になります（ランダム組立で揃う確率は<strong>1/12</strong>）。以下の3つに当てはまる場合は、そのパーツだけ手で直します。
           </p>
           <div class="card-grid-3">
             <div class="info-card">
@@ -202,16 +236,16 @@
           </div>
         </div>
 
-        <!-- 1.4 回転記号（Notation）完全図解 -->
-        <div class="sub-section" id="sec-notation">
-          <h3><span class="sub-title-badge">1.4</span>回転記号（Notation）完全マスター図解＆3Dアニメーション</h3>
+        <!-- 4. 回転記号 -->
+        <div class="sub-section" id="sec-notation" data-toc-label="回転記号">
+          <h3><span class="sub-title-badge">4</span>回転記号</h3>
           <p>
-            世界中の解説サイト・手順表・スクランブルで使われる<strong>回転記号（Singmaster Notation）</strong>です。最初は難しく見えますが、<strong>英語の頭文字6つ（R・L・U・D・F・B）</strong>と<strong>「<code>'</code>（プライム＝反時計回り）」「<code>2</code>（180度回転）」</strong>のルールを知るだけで、すべての手順が楽譜のように読めるようになります。下の各カードでは<strong>回転方向のイラスト図解</strong>と<strong>リアルタイム3Dアニメーション（GIF風ループ＋手動ボタン）</strong>で視覚的に動きを確認できます。
+            手順を読むための世界共通記号です。<strong>6面の頭文字（R・L・U・D・F・B）</strong>に、反時計回りの <code>'</code> と180°回転の <code>2</code> を組み合わせて表します。
           </p>
 
           <div class="callout callout-tip">
-            <span class="callout-title">回転の向きで迷わないための黄金ルール</span>
-            「時計回り（無印）」「反時計回り（<code>'</code>付き）」は、<strong>必ず「その回す面を正面からまっすぐ見つめたときの時計の針の向き」</strong>を指します。特に奥の面（<code>B</code>）や下の面（<code>D</code>）、左の面（<code>L</code>）は、手前（F面）から見た感覚と逆になりやすいので、各カードの図解矢印と3Dアニメーションで確認しましょう。
+            <span class="callout-title">回転の向きで迷わないルール</span>
+            無印＝<strong>その面を正面から見た時計回り90°</strong>、<code>'</code>＝反時計回り90°、<code>2</code>＝180°回転です。下の図解と3Dループで動きを確認できます。
           </div>
 
           <h4 style="margin:18px 0 10px;font-size:1.05rem;">① 基本6面の回転記号（図解＆3Dループアニメーション）</h4>
@@ -470,11 +504,11 @@
           </div>
         </div>
 
-        <!-- 1.5 手数の数え方（HTM / QTM / STM / ETM）と世界記録のTPS分析 -->
-        <div class="sub-section" id="sec-metrics">
-          <h3><span class="sub-title-badge">1.5</span>手数の数え方（Turn Metrics: HTM / QTM / STM）と世界記録のTPS分析</h3>
+        <!-- 5. 手数の数え方 -->
+        <div class="sub-section" id="sec-metrics" data-toc-label="手数の数え方">
+          <h3><span class="sub-title-badge">5</span>手数の数え方</h3>
           <p>
-            スピードキューブの理論や解法比較では、「この手順は何手か？」「1秒間に何回回しているか（TPS）」を正確に測るための<strong>手数基準（Turn Metric）</strong>が使われます。特にCFOP法とRoux法を比較する際は、中層回転（<code>M</code>）を1手と数えるか2手と数えるかで手数が変わるため、以下の違いを押さえておきましょう。
+            手順の短さや1秒あたりの回転数（TPS）を測る基準です。中層回転（<code>M</code>）や180°回転を何手と数えるかで種類が分かれます。
           </p>
 
           <div class="table-wrap">
