@@ -3444,6 +3444,7 @@ function initBasicsSvgs() {
   });
   initColorScheme3DCubes();
   initTurnMetric3DDemo();
+  initNotationPosterSheet();
 }
 
 function initColorScheme3DCubes() {
@@ -3675,6 +3676,374 @@ function initTurnMetric3DDemo() {
   jumpTo(0, false);
   startLoop();
 }
+
+/* --------------------------------------------------------------------------
+   16. One-Sheet PDF-Style All-in-One Visual Notation Poster (36 Isometric Cubes)
+   -------------------------------------------------------------------------- */
+function createNotationPosterSvg() {
+  const INK = "#0f2942";
+  const BASE_U = "#f1f5f9";
+  const BASE_F = "#cbd5e1";
+  const BASE_R = "#94a3b8";
+
+  // Helper to draw 1 of the 36 isometric 3x3x3 cubes centered at (ox, oy)
+  const drawMoveCube = (ox, oy, moveToken, displayLabel) => {
+    const s = 10.2;
+    const ux = s * 0.866;
+    const uy = -s * 0.5;
+    const vx = -s * 0.866;
+    const vy = -s * 0.5;
+    const dy = s;
+
+    const isPrime = moveToken.includes("'");
+    const isDouble = moveToken.includes("2");
+    const isWide = moveToken.includes("w") || /^[rludfb]$/.test(moveToken.replace(/['2]/g, ""));
+    const base = moveToken.replace(/['2w]/g, "");
+
+    // Color theme per move modifier (100% solid colors, original GACHI CUBE palette)
+    let hiU = "#93c5fd", hiF = "#60a5fa", hiR = "#3b82f6", arrowCol = "#1e3a8a", labelCol = "#0f2942";
+    if (isPrime) {
+      hiU = "#fed7aa"; hiF = "#fb923c"; hiR = "#f97316"; arrowCol = "#7c2d12"; labelCol = "#c2410c";
+    } else if (isDouble) {
+      hiU = "#bbf7d0"; hiF = "#4ade80"; hiR = "#22c55e"; arrowCol = "#14532d"; labelCol = "#15803d";
+    } else if (isWide) {
+      hiU = "#ddd6fe"; hiF = "#a78bfa"; hiR = "#8b5cf6"; arrowCol = "#3b0764"; labelCol = "#5b21b6";
+    }
+
+    // Determine which stickers on U(r,c), F(r,c), R(r,c) belong to the active moving layer(s)
+    const activeU = Array(9).fill(false);
+    const activeF = Array(9).fill(false);
+    const activeR = Array(9).fill(false);
+
+    const markU = (rCond, cCond) => {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (rCond(r) && cCond(c)) activeU[r * 3 + c] = true;
+    };
+    const markF = (rCond, cCond) => {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (rCond(r) && cCond(c)) activeF[r * 3 + c] = true;
+    };
+    const markR = (rCond, cCond) => {
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if (rCond(r) && cCond(c)) activeR[r * 3 + c] = true;
+    };
+
+    const B = base.toUpperCase();
+    if (base === "x" || base === "y" || base === "z") {
+      activeU.fill(true); activeF.fill(true); activeR.fill(true);
+    } else if (base === "M") {
+      markU(() => true, c => c === 1);
+      markF(() => true, c => c === 1);
+    } else if (base === "E") {
+      markF(r => r === 1, () => true);
+      markR(r => r === 1, () => true);
+    } else if (base === "S") {
+      markU(r => r === 1, () => true);
+      markR(() => true, c => c === 1);
+    } else if (B === "U") {
+      markU(() => true, () => true);
+      markF(r => isWide ? r <= 1 : r === 0, () => true);
+      markR(r => isWide ? r <= 1 : r === 0, () => true);
+    } else if (B === "D") {
+      markF(r => isWide ? r >= 1 : r === 2, () => true);
+      markR(r => isWide ? r >= 1 : r === 2, () => true);
+    } else if (B === "R") {
+      markU(() => true, c => isWide ? c >= 1 : c === 2);
+      markF(() => true, c => isWide ? c >= 1 : c === 2);
+      markR(() => true, () => true);
+    } else if (B === "L") {
+      markU(() => true, c => isWide ? c <= 1 : c === 0);
+      markF(() => true, c => isWide ? c <= 1 : c === 0);
+    } else if (B === "F") {
+      markU(r => isWide ? r >= 1 : r === 2, () => true);
+      markF(() => true, () => true);
+      markR(() => true, c => isWide ? c <= 1 : c === 0);
+    } else if (B === "B") {
+      markU(r => isWide ? r <= 1 : r === 0, () => true);
+      markR(() => true, c => isWide ? c >= 1 : c === 2);
+    }
+
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const poly = (p0, p1, p2, p3, fill) =>
+      `<polygon points="${pt(p0[0], p0[1])} ${pt(p1[0], p1[1])} ${pt(p2[0], p2[1])} ${pt(p3[0], p3[1])}" fill="${fill}" stroke="${INK}" stroke-width="0.95" stroke-linejoin="round"/>`;
+
+    let cubesSvg = "";
+    // Draw U face
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const bDist = 3 - r, lDist = 3 - c;
+        const p0 = [ox + lDist * vx + bDist * ux, oy + lDist * vy + bDist * uy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0] - ux, p1[1] - uy];
+        const p3 = [p0[0] - ux, p0[1] - uy];
+        cubesSvg += poly(p0, p1, p2, p3, activeU[r * 3 + c] ? hiU : BASE_U);
+      }
+    }
+    // Draw F face
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const lDist = 3 - c;
+        const p0 = [ox + lDist * vx, oy + lDist * vy + r * dy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        cubesSvg += poly(p0, p1, p2, p3, activeF[r * 3 + c] ? hiF : BASE_F);
+      }
+    }
+    // Draw R face
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const p0 = [ox + c * ux, oy + c * uy + r * dy];
+        const p1 = [p0[0] + ux, p0[1] + uy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        cubesSvg += poly(p0, p1, p2, p3, activeR[r * 3 + c] ? hiR : BASE_R);
+      }
+    }
+
+    // Center coordinates of each sticker for accurate 3D arrows
+    const cU = (r, c) => {
+      const bDist = 2.5 - r, lDist = 2.5 - c;
+      return [ox + lDist * vx + bDist * ux, oy + lDist * vy + bDist * uy];
+    };
+    const cF = (r, c) => {
+      const lDist = 2.5 - c, dDist = r + 0.5;
+      return [ox + lDist * vx, oy + lDist * vy + dDist * dy];
+    };
+    const cR = (r, c) => {
+      const bDist = c + 0.5, dDist = r + 0.5;
+      return [ox + bDist * ux, oy + bDist * uy + dDist * dy];
+    };
+
+    const drawArrow = (p1, p2, sw = 2.2) => {
+      const [x1, y1] = p1;
+      const [x2, y2] = p2;
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const hLen = 5.4;
+      const a1 = ang + Math.PI * 0.81;
+      const a2 = ang - Math.PI * 0.81;
+      const hx1 = x2 + Math.cos(a1) * hLen, hy1 = y2 + Math.sin(a1) * hLen;
+      const hx2 = x2 + Math.cos(a2) * hLen, hy2 = y2 + Math.sin(a2) * hLen;
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#ffffff" stroke-width="${sw + 1.4}" stroke-linecap="round"/>` +
+             `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${arrowCol}" stroke-width="${sw}" stroke-linecap="round"/>` +
+             `<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${hx1.toFixed(1)},${hy1.toFixed(1)} ${hx2.toFixed(1)},${hy2.toFixed(1)}" fill="${arrowCol}"/>`;
+    };
+
+    const dirArrow = (pA, pB, rev) => rev ? drawArrow(pB, pA) : drawArrow(pA, pB);
+
+    let arrowsSvg = "";
+    if (B === "R" && base !== "r" && !isWide) {
+      arrowsSvg += dirArrow(cF(2, 2), cF(0, 2), isPrime) + dirArrow(cU(2, 2), cU(0, 2), isPrime);
+    } else if (B === "R" && isWide) {
+      arrowsSvg += dirArrow(cF(2, 1), cF(0, 1), isPrime) + dirArrow(cF(2, 2), cF(0, 2), isPrime) +
+                   dirArrow(cU(2, 1), cU(0, 1), isPrime) + dirArrow(cU(2, 2), cU(0, 2), isPrime);
+    } else if (B === "L" && !isWide) {
+      arrowsSvg += dirArrow(cU(0, 0), cU(2, 0), isPrime) + dirArrow(cF(0, 0), cF(2, 0), isPrime);
+    } else if (B === "L" && isWide) {
+      arrowsSvg += dirArrow(cF(0, 0), cF(2, 0), isPrime) + dirArrow(cF(0, 1), cF(2, 1), isPrime) +
+                   dirArrow(cU(0, 0), cU(2, 0), isPrime) + dirArrow(cU(0, 1), cU(2, 1), isPrime);
+    } else if (B === "U" && !isWide) {
+      arrowsSvg += dirArrow(cF(0, 2), cF(0, 0), isPrime) + dirArrow(cR(0, 2), cR(0, 0), isPrime);
+    } else if (B === "U" && isWide) {
+      arrowsSvg += dirArrow(cF(0, 2), cF(0, 0), isPrime) + dirArrow(cF(1, 2), cF(1, 0), isPrime) +
+                   dirArrow(cR(0, 2), cR(0, 0), isPrime) + dirArrow(cR(1, 2), cR(1, 0), isPrime);
+    } else if (B === "D" && !isWide) {
+      arrowsSvg += dirArrow(cF(2, 0), cF(2, 2), isPrime) + dirArrow(cR(2, 0), cR(2, 2), isPrime);
+    } else if (B === "D" && isWide) {
+      arrowsSvg += dirArrow(cF(1, 0), cF(1, 2), isPrime) + dirArrow(cF(2, 0), cF(2, 2), isPrime) +
+                   dirArrow(cR(1, 0), cR(1, 2), isPrime) + dirArrow(cR(2, 0), cR(2, 2), isPrime);
+    } else if (B === "F" && !isWide) {
+      arrowsSvg += dirArrow(cU(2, 0), cU(2, 2), isPrime) + dirArrow(cR(0, 0), cR(2, 0), isPrime);
+    } else if (B === "F" && isWide) {
+      arrowsSvg += dirArrow(cU(1, 0), cU(1, 2), isPrime) + dirArrow(cU(2, 0), cU(2, 2), isPrime) +
+                   dirArrow(cR(0, 0), cR(2, 0), isPrime) + dirArrow(cR(0, 1), cR(2, 1), isPrime);
+    } else if (B === "B" && !isWide) {
+      arrowsSvg += dirArrow(cR(2, 2), cR(0, 2), isPrime) + dirArrow(cU(0, 2), cU(0, 0), isPrime);
+    } else if (B === "B" && isWide) {
+      arrowsSvg += dirArrow(cR(2, 1), cR(0, 1), isPrime) + dirArrow(cR(2, 2), cR(0, 2), isPrime) +
+                   dirArrow(cU(0, 2), cU(0, 0), isPrime) + dirArrow(cU(1, 2), cU(1, 0), isPrime);
+    } else if (base === "M") {
+      arrowsSvg += dirArrow(cU(0, 1), cU(2, 1), isPrime) + dirArrow(cF(0, 1), cF(2, 1), isPrime);
+    } else if (base === "E") {
+      arrowsSvg += dirArrow(cF(1, 0), cF(1, 2), isPrime) + dirArrow(cR(1, 0), cR(1, 2), isPrime);
+    } else if (base === "S") {
+      arrowsSvg += dirArrow(cU(1, 0), cU(1, 2), isPrime) + dirArrow(cR(0, 1), cR(2, 1), isPrime);
+    } else if (base === "x") {
+      for (let c = 0; c < 3; c++) {
+        arrowsSvg += dirArrow(cF(2, c), cF(0, c), isPrime) + dirArrow(cU(2, c), cU(0, c), isPrime);
+      }
+    } else if (base === "y") {
+      for (let r = 0; r < 3; r++) {
+        arrowsSvg += dirArrow(cF(r, 2), cF(r, 0), isPrime) + dirArrow(cR(r, 2), cR(r, 0), isPrime);
+      }
+    } else if (base === "z") {
+      for (let i = 0; i < 3; i++) {
+        arrowsSvg += dirArrow(cU(i, 0), cU(i, 2), isPrime) + dirArrow(cR(0, i), cR(2, i), isPrime);
+      }
+    }
+
+    let badge180 = "";
+    if (isDouble) {
+      badge180 = `
+        <rect x="${(ox - 18).toFixed(1)}" y="${(oy - 8).toFixed(1)}" width="36" height="16" rx="4" fill="#15803d" stroke="#ffffff" stroke-width="1.2"/>
+        <text x="${ox.toFixed(1)}" y="${(oy + 3.5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="900" fill="#ffffff">180°</text>
+      `;
+    }
+
+    return `
+      <g class="poster-cube-item" data-poster-move="${moveToken}">
+        <rect x="${(ox - 46).toFixed(1)}" y="${(oy - 36).toFixed(1)}" width="92" height="94" rx="8" fill="transparent"/>
+        ${cubesSvg}
+        ${arrowsSvg}
+        ${badge180}
+        <text x="${ox.toFixed(1)}" y="${(oy + 50).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="900" fill="${labelCol}">${displayLabel || moveToken}</text>
+      </g>
+    `;
+  };
+
+  let out = `<svg viewBox="0 0 960 885" width="960" height="885" role="img" aria-label="GACHI CUBE 回転記号一覧シート（全36種）">`;
+  // Outer Poster Frame
+  out += `<rect x="4" y="4" width="952" height="877" rx="16" fill="#0f2942"/>`;
+  out += `<rect x="18" y="54" width="924" height="813" rx="10" fill="#ffffff"/>`;
+
+  // Header Title & Color Legend inside dark bar
+  out += `<text x="30" y="35" font-family="Noto Sans JP, sans-serif" font-size="15.5" font-weight="900" fill="#ffffff">GACHI CUBE 回転記号一覧シート（クリックで3D回転）</text>`;
+
+  // Legend badges on right of header bar
+  out += `
+    <g font-family="Noto Sans JP, sans-serif" font-size="10.5" font-weight="800">
+      <rect x="485" y="17" width="104" height="22" rx="11" fill="#3b82f6"/>
+      <text x="537" y="32" text-anchor="middle" fill="#ffffff">青：時計回り90°</text>
+
+      <rect x="597" y="17" width="108" height="22" rx="11" fill="#f97316"/>
+      <text x="651" y="32" text-anchor="middle" fill="#ffffff">橙：反時計 ' 90°</text>
+
+      <rect x="713" y="17" width="104" height="22" rx="11" fill="#22c55e"/>
+      <text x="765" y="32" text-anchor="middle" fill="#ffffff">緑：2回 (180°)</text>
+
+      <rect x="825" y="17" width="110" height="22" rx="11" fill="#8b5cf6"/>
+      <text x="880" y="32" text-anchor="middle" fill="#ffffff">紫：2層同時 (w)</text>
+    </g>
+  `;
+
+  // Section 1: 6 Columns (U, F, R, D, B, L) x 4 Rows
+  const cols = [
+    { title: "Up（上面）", moves: [["U", "U"], ["U'", "U'"], ["U2", "U2"], ["u", "Uw (u)"]] },
+    { title: "Front（手前面）", moves: [["F", "F"], ["F'", "F'"], ["F2", "F2"], ["f", "Fw (f)"]] },
+    { title: "Right（右面）", moves: [["R", "R"], ["R'", "R'"], ["R2", "R2"], ["r", "Rw (r)"]] },
+    { title: "Down（下面）", moves: [["D", "D"], ["D'", "D'"], ["D2", "D2"], ["d", "Dw (d)"]] },
+    { title: "Back（奥面）", moves: [["B", "B"], ["B'", "B'"], ["B2", "B2"], ["b", "Bw (b)"]] },
+    { title: "Left（左面）", moves: [["L", "L"], ["L'", "L'"], ["L2", "L2"], ["l", "Lw (l)"]] }
+  ];
+
+  const rowYs = [142, 260, 378, 496];
+
+  cols.forEach((col, cIdx) => {
+    const cx = 105 + cIdx * 150;
+    // Column vertical separator
+    if (cIdx > 0) {
+      const sepX = 30 + cIdx * 150;
+      out += `<line x1="${sepX}" y1="68" x2="${sepX}" y2="564" stroke="#e2e8f0" stroke-width="1.2"/>`;
+    }
+    // Column Header Box
+    out += `<rect x="${cx - 60}" y="68" width="120" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>`;
+    out += `<text x="${cx}" y="85" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11.5" font-weight="900" fill="${INK}">${col.title}</text>`;
+
+    col.moves.forEach(([mv, lbl], rIdx) => {
+      out += drawMoveCube(cx, rowYs[rIdx], mv, lbl);
+    });
+  });
+
+  // Horizontal Separator 1
+  out += `<line x1="36" y1="574" x2="924" y2="574" stroke="#cbd5e1" stroke-width="1.6"/>`;
+
+  // Section 2: Middle Slice Moves (M / E / S)
+  const sliceGroups = [
+    { title: "Middle（縦中列・Lと同方向）", left: ["M", "M"], right: ["M'", "M'"] },
+    { title: "Equator（横中段・Dと同方向）", left: ["E", "E"], right: ["E'", "E'"] },
+    { title: "Standing（前後中層・Fと同方向）", left: ["S", "S"], right: ["S'", "S'"] }
+  ];
+
+  sliceGroups.forEach((grp, gIdx) => {
+    const gCx = 180 + gIdx * 300;
+    if (gIdx > 0) {
+      const sepX = 30 + gIdx * 300;
+      out += `<line x1="${sepX}" y1="586" x2="${sepX}" y2="710" stroke="#e2e8f0" stroke-width="1.2"/>`;
+    }
+    out += `<rect x="${gCx - 110}" y="584" width="220" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>`;
+    out += `<text x="${gCx}" y="600" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="900" fill="${INK}">${grp.title}</text>`;
+    out += drawMoveCube(gCx - 58, 650, grp.left[0], grp.left[1]);
+    out += drawMoveCube(gCx + 58, 650, grp.right[0], grp.right[1]);
+  });
+
+  // Horizontal Separator 2
+  out += `<line x1="36" y1="720" x2="924" y2="720" stroke="#cbd5e1" stroke-width="1.6"/>`;
+
+  // Section 3: Whole-Cube Rotations (x / y / z)
+  const rotGroups = [
+    { title: "x軸：全体縦回転（Rと同方向）", left: ["x", "x"], right: ["x'", "x'"] },
+    { title: "y軸：全体水平回転（Uと同方向）", left: ["y", "y"], right: ["y'", "y'"] },
+    { title: "z軸：全体傾け回転（Fと同方向）", left: ["z", "z"], right: ["z'", "z'"] }
+  ];
+
+  rotGroups.forEach((grp, gIdx) => {
+    const gCx = 180 + gIdx * 300;
+    if (gIdx > 0) {
+      const sepX = 30 + gIdx * 300;
+      out += `<line x1="${sepX}" y1="732" x2="${sepX}" y2="854" stroke="#e2e8f0" stroke-width="1.2"/>`;
+    }
+    out += `<rect x="${gCx - 110}" y="730" width="220" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>`;
+    out += `<text x="${gCx}" y="746" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="900" fill="${INK}">${grp.title}</text>`;
+    out += drawMoveCube(gCx - 58, 796, grp.left[0], grp.left[1]);
+    out += drawMoveCube(gCx + 58, 796, grp.right[0], grp.right[1]);
+  });
+
+  out += `</svg>`;
+  return out;
+}
+
+function initNotationPosterSheet() {
+  const posterSlot = document.getElementById("notation-poster-slot");
+  if (!posterSlot) return;
+
+  if (!posterSlot.querySelector("svg")) {
+    posterSlot.innerHTML = createNotationPosterSvg();
+  }
+
+  const vp = document.getElementById("notation-live-3d-viewport");
+  const symEl = document.getElementById("notation-live-symbol");
+  if (!vp) return;
+
+  const cube = new RubiksCubeState("yellowTop");
+  const renderer = new Cube3DRenderer(vp, cube, { rotX: -24, rotY: -34 });
+  let currentMove = "R";
+  let loopTimer = null;
+
+  const playMoveOnBar = (mv) => {
+    currentMove = mv;
+    if (symEl) symEl.textContent = `再生中: ${mv}`;
+    cube.reset("yellowTop");
+    renderer.render();
+    setTimeout(() => {
+      renderer.animateMoveToken(mv, 420);
+    }, 60);
+  };
+
+  loopTimer = setInterval(() => {
+    playMoveOnBar(currentMove);
+  }, 1500);
+
+  posterSlot.querySelectorAll("[data-poster-move]").forEach(g => {
+    g.addEventListener("click", () => {
+      const mv = g.getAttribute("data-poster-move") || "R";
+      clearInterval(loopTimer);
+      playMoveOnBar(mv);
+      loopTimer = setInterval(() => {
+        playMoveOnBar(currentMove);
+      }, 1500);
+    });
+  });
+
+  playMoveOnBar("R");
+}
+
 
 
 
