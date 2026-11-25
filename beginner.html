@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261123g">
+  <link rel="stylesheet" href="styles.css?v=20261125a">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
 
         <div class="toc-heading" style="margin-top:16px;">7ステップ目次</div>
         <ul class="toc-list">
-          <li><a href="#live-3d-dock" class="toc-link">・連動3Dキューブシミュレーター</a></li>
+          <li><a href="#beginner-roadmap" class="toc-link">・こんな順番で揃える（7ステップ全体図）</a></li>
           <li><a href="#step-1" class="toc-link">・STEP 1: 下の面（白）のクロス</a></li>
           <li><a href="#step-2" class="toc-link">・STEP 2: 下の面（白）の4コーナー</a></li>
           <li><a href="#step-3" class="toc-link">・STEP 3: 真ん中の段（中段）の4エッジ</a></li>
@@ -100,45 +100,142 @@
           最初から最後まで<strong>「黄色センターを真上（U面）、白センターを真下（D面）」</strong>に固定して持つため、途中で上下をひっくり返して混乱することが一切ありません！
         </p>
 
-        <!-- Embedded Live 3D Simulator Docked on Beginner Page -->
-        <div id="live-3d-dock" class="app-shell" style="margin:22px 0 30px;">
-          <div class="app-header-bar">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span class="sub-title-badge" style="background:var(--accent-red);color:#fff;">LIVE 3D LESSON CUBE</span>
-              <strong style="font-size:0.95rem;">各ステップの「▶ 3Dで再生」や「1: R」ボタンと完全連動！ドラッグで裏側も確認できます</strong>
+        <!-- ==============================================================
+             STEP 1〜STEP 7 全体ロードマップ（「こんな順番で揃える」図解）
+             ============================================================== -->
+        <div id="beginner-roadmap" class="beginner-roadmap-box" data-toc-label="こんな順番で揃える（7ステップ全体ロードマップ）">
+          <div class="beginner-roadmap-header">
+            <div class="beginner-roadmap-title-group">
+              <span class="beginner-roadmap-kicker">ROADMAP : STEP 1 → STEP 7</span>
+              <h3 class="beginner-roadmap-title">こんな順番で揃える！初心者向け7ステップ全体ロードマップ</h3>
             </div>
-            <span id="sim-status-label" style="font-family:var(--font-mono);font-size:0.82rem;color:#69f0ae;">ステップ: 0 / 7</span>
+            <div class="beginner-roadmap-hold-pill">
+              <span class="hold-dot hold-dot-yellow" aria-hidden="true"></span>
+              <span>上＝黄色</span>
+              <span class="hold-sep">/</span>
+              <span class="hold-dot hold-dot-white" aria-hidden="true"></span>
+              <span>下＝白 で最後まで固定</span>
+            </div>
           </div>
-          <div class="app-panel active" style="padding:18px;">
-            <div class="sim-layout">
-              <div class="sim-stage-box" style="padding:14px;">
-                <div id="sim-cube-viewport" class="cube-viewport" style="width:200px;height:200px;"></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-                  <button class="btn btn-sm btn-dark" id="sim-view-iso">斜め標準視点</button>
-                  <button class="btn btn-sm btn-dark" id="sim-view-front">正面視点</button>
-                  <button class="btn btn-sm btn-primary" id="sim-btn-reset">↺ 完成状態へリセット</button>
+
+          <p class="beginner-roadmap-lead">
+            ルービックキューブは「1面ずつ」ではなく、<strong>下の1段目 → 真ん中の2段目 → 上の3段目</strong>の順に下から積み上げて揃えます。各ステップのカードをクリックすると詳しい解説へジャンプします。
+          </p>
+
+          <!-- 前半：下2段（1段目・2段目）を完成させる (STEP 1 -> STEP 2 -> STEP 3) -->
+          <div class="roadmap-phase-block">
+            <div class="roadmap-phase-label">
+              <span class="phase-tag phase-tag-first">前半（STEP 1〜3）</span>
+              <strong>まず下2段（底面の白〜中段）を土台として完成させる</strong>
+            </div>
+            <div class="roadmap-flow-row roadmap-flow-row-3">
+              <a href="#step-1" class="roadmap-step-card">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 1</span>
+                  <span class="roadmap-step-layer">底面・十字</span>
                 </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step1"></div>
+                <div class="roadmap-step-name">下（白）のクロス</div>
+                <div class="roadmap-step-desc">下の面に白い十字を作り、側面4色もセンターと一致させる</div>
+              </a>
+
+              <div class="roadmap-flow-arrow" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="24" height="24"><path d="M5 14h16M15 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div>
-                <div style="margin-bottom:10px;">
-                  <label style="display:block;font-size:0.8rem;color:var(--text-muted-on-dark);margin-bottom:4px;">現在再生中の手順（自由に書き換えて「反映」もできます）</label>
-                  <div style="display:flex;gap:8px;">
-                    <input type="text" id="sim-alg-input" value="R U R' U R U2' R'" style="flex:1;background:#111315;border:1px solid #343a40;color:#fff;padding:8px 12px;border-radius:6px;font-family:var(--font-mono);font-size:0.92rem;">
-                    <button class="btn btn-sm btn-yellow" id="sim-btn-apply-input">手順を反映</button>
-                  </div>
+
+              <a href="#step-2" class="roadmap-step-card">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 2</span>
+                  <span class="roadmap-step-layer">1段目完成</span>
                 </div>
-                <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:12px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
-                    <span style="font-size:0.8rem;font-weight:700;color:var(--cube-yellow);">1手ずつコマ送り再生（ピルをクリックするとその手数へジャンプ）</span>
-                    <div style="display:flex;gap:6px;">
-                      <button class="btn btn-sm btn-dark" id="sim-btn-prev">│◀ 1手戻る</button>
-                      <button class="btn btn-sm btn-primary" id="sim-btn-play">▶ 自動再生 / 停止</button>
-                      <button class="btn btn-sm btn-dark" id="sim-btn-next">1手進む ▶│</button>
-                    </div>
-                  </div>
-                  <div id="sim-step-pills" class="alg-step-pills"></div>
-                </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step2"></div>
+                <div class="roadmap-step-name">下（白）の4コーナー</div>
+                <div class="roadmap-step-desc">白を含む角パーツ4つを入れて、下の1段目をすべて揃える</div>
+              </a>
+
+              <div class="roadmap-flow-arrow" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="24" height="24"><path d="M5 14h16M15 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
+
+              <a href="#step-3" class="roadmap-step-card">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 3</span>
+                  <span class="roadmap-step-layer">下2段完成</span>
+                </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step3"></div>
+                <div class="roadmap-step-name">中段（2段目）の4エッジ</div>
+                <div class="roadmap-step-desc">真ん中の段の辺4つを左右に入れて、下2段を完成させる</div>
+              </a>
+            </div>
+          </div>
+
+          <!-- 前半→後半の連結矢印 -->
+          <div class="roadmap-phase-connector" aria-hidden="true">
+            <div class="roadmap-connector-pill">
+              <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>下2段が揃ったら、残るは「上の段（3段目）」だけ！</span>
+              <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <!-- 後半：上の段（3段目）を揃えて6面完成！(STEP 4 -> STEP 5 -> STEP 6 -> STEP 7) -->
+          <div class="roadmap-phase-block">
+            <div class="roadmap-phase-label">
+              <span class="phase-tag phase-tag-second">後半（STEP 4〜7）</span>
+              <strong>上の面（黄色）を揃えてから、最後の横1周を合わせて6面完成！</strong>
+            </div>
+            <div class="roadmap-flow-row roadmap-flow-row-4">
+              <a href="#step-4" class="roadmap-step-card">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 4</span>
+                  <span class="roadmap-step-layer">上面・十字</span>
+                </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step4"></div>
+                <div class="roadmap-step-name">上（黄）のクロス</div>
+                <div class="roadmap-step-desc">1つの共通手順を繰り返して、上面に黄色の十字を作る</div>
+              </a>
+
+              <div class="roadmap-flow-arrow" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="20" height="20"><path d="M5 14h16M15 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <a href="#step-5" class="roadmap-step-card">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 5</span>
+                  <span class="roadmap-step-layer">上面完成</span>
+                </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step5"></div>
+                <div class="roadmap-step-name">上面をすべて黄色</div>
+                <div class="roadmap-step-desc">万能手順「スーン」だけで上の面9マスを真っ黄色にする</div>
+              </a>
+
+              <div class="roadmap-flow-arrow" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="18" height="18"><path d="M5 14h16M15 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <a href="#step-6" class="roadmap-step-card">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 6</span>
+                  <span class="roadmap-step-layer">上段・角</span>
+                </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step6"></div>
+                <div class="roadmap-step-name">上段の4コーナー</div>
+                <div class="roadmap-step-desc">同じ色の角2つ（ヘッドライト）を奥に置いて四隅を揃える</div>
+              </a>
+
+              <div class="roadmap-flow-arrow" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="18" height="18"><path d="M5 14h16M15 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <a href="#step-7" class="roadmap-step-card is-goal">
+                <div class="roadmap-step-top">
+                  <span class="roadmap-step-num">STEP 7</span>
+                  <span class="roadmap-step-layer">6面完成！</span>
+                </div>
+                <div class="roadmap-step-svg" data-beginner-svg="roadmap-step7"></div>
+                <div class="roadmap-step-name">上段の4エッジ</div>
+                <div class="roadmap-step-desc">最後の辺パーツを入れ替えてルービックキューブ6面完成！</div>
+              </a>
             </div>
           </div>
         </div>
@@ -615,7 +712,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261123g"></script>
-  <script src="app.js?v=20261123g"></script>
+  <script src="data.js?v=20261125a"></script>
+  <script src="app.js?v=20261125a"></script>
 </body>
 </html>

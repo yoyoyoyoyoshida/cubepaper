@@ -1709,6 +1709,286 @@ code, .alg-code, .code-tag {
   text-align: center;
 }
 
+/* Beginner Page: STEP 1 - STEP 7 Visual Roadmap ("こんな順番で揃える") */
+.beginner-roadmap-box {
+  background-color: #f8fbff;
+  border: 2px solid #b8d8f0;
+  border-radius: 12px;
+  padding: 20px 22px 22px;
+  margin: 22px 0 30px;
+  box-shadow: 0 6px 20px rgba(15, 41, 66, 0.05);
+}
+
+.beginner-roadmap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #d5e6f5;
+}
+
+.beginner-roadmap-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.beginner-roadmap-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--mt-primary);
+  letter-spacing: 0.05em;
+}
+
+.beginner-roadmap-title {
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #0a2540;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.beginner-roadmap-hold-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0f2942;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.hold-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.hold-dot-yellow {
+  background-color: #facc15;
+  border: 1px solid #eab308;
+}
+
+.hold-dot-white {
+  background-color: #ffffff;
+  border: 1px solid #94a3b8;
+}
+
+.hold-sep {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.beginner-roadmap-lead {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #334155;
+  margin: 0 0 16px;
+}
+
+.roadmap-phase-block {
+  background-color: #ffffff;
+  border: 1px solid #d5e3f0;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.roadmap-phase-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #0f2942;
+  margin-bottom: 12px;
+}
+
+.phase-tag {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.phase-tag-first {
+  background-color: #2563eb;
+}
+
+.phase-tag-second {
+  background-color: #ea580c;
+}
+
+.roadmap-flow-row {
+  display: grid;
+  align-items: stretch;
+}
+
+.roadmap-flow-row-3 {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.roadmap-flow-row-4 {
+  grid-template-columns: minmax(0, 1fr) 15px minmax(0, 1fr) 15px minmax(0, 1fr) 15px minmax(0, 1fr);
+  gap: 3px;
+}
+
+.roadmap-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+}
+
+.roadmap-phase-connector {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.roadmap-connector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e0f2fe;
+  border: 1px solid #93c5fd;
+  color: #0f2942;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.roadmap-connector-pill svg {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.roadmap-step-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 9px;
+  color: var(--text-primary);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.roadmap-step-card:hover {
+  transform: translateY(-2px);
+  background-color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.12);
+}
+
+.roadmap-step-card.is-goal {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+}
+
+.roadmap-step-card.is-goal:hover {
+  border-color: #16a34a;
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.16);
+}
+
+.roadmap-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.roadmap-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  background-color: #0f2942;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.roadmap-step-card.is-goal .roadmap-step-num {
+  background-color: #16a34a;
+}
+
+.roadmap-step-layer {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #1e40af;
+  background-color: #dbeafe;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.roadmap-step-card.is-goal .roadmap-step-layer {
+  color: #14532d;
+  background-color: #bbf7d0;
+}
+
+.roadmap-step-svg {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  margin-bottom: 8px;
+}
+
+.roadmap-step-svg svg {
+  display: block;
+  width: 100%;
+  max-width: 114px;
+  height: auto;
+}
+
+.roadmap-step-name {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #0a2540;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.roadmap-step-desc {
+  font-size: 0.75rem;
+  line-height: 1.48;
+  color: #475569;
+}
+
+@media (max-width: 760px) {
+  .roadmap-flow-row-3,
+  .roadmap-flow-row-4 {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .roadmap-flow-arrow {
+    height: 22px;
+  }
+  .roadmap-flow-arrow svg {
+    transform: rotate(90deg);
+  }
+}
+
 /* Basics Page: 3-Part Visual Anatomy Cards & 1-Face Trap Comparison */
 .basics-part-grid {
   display: grid;

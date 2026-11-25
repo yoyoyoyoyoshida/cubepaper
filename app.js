@@ -2490,7 +2490,7 @@ function initScrollSpyTOC() {
   // and add the ManabiTimes-style "レベル / 分野" metadata bar if not already present.
   const mainContent = document.querySelector(".main-content");
   if (mainContent && !document.querySelector(".inline-article-toc") && !document.body.classList.contains("home-page")) {
-    const headings = mainContent.querySelectorAll(".sub-section[id] h3, .step-card[id] .step-title");
+    const headings = mainContent.querySelectorAll(".beginner-roadmap-box[id] .beginner-roadmap-title, .sub-section[id] h3, .step-card[id] .step-title");
     if (headings.length > 0) {
       const tocBox = document.createElement("nav");
       tocBox.className = "inline-article-toc";
@@ -2800,7 +2800,212 @@ function createBeginnerStepSvg(key) {
     return svg;
   };
 
+  // Helper for the 7-Step Roadmap Overview Cards (with bottom-white peek & highlight overlays)
+  const drawRoadmapCube = (U, F, Rf, opts = {}) => {
+    const ox = opts.ox || 60;
+    const oy = opts.oy || 44;
+    const ux = 12.2, uy = -7.0;
+    const vx = -12.2, vy = -7.0;
+    const dy = 13.6;
+
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const poly = (p1, p2, p3, p4, fill, stroke = "#1e293b", sw = 1.25) =>
+      `<polygon points="${pt(p1[0],p1[1])} ${pt(p2[0],p2[1])} ${pt(p3[0],p3[1])} ${pt(p4[0],p4[1])}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+
+    let svg = `<svg viewBox="0 0 120 112" width="114" height="106" role="img" aria-label="${opts.label || "ステップ図解"}">`;
+
+    // Optional bottom-face (D face) white sticker reflection strips along lower edge
+    if (opts.bottomF) {
+      for (let c = 0; c < 3; c++) {
+        const col = opts.bottomF[c];
+        if (!col) continue;
+        const leftDist = 3 - c;
+        const b0 = [ox + leftDist * vx, oy + leftDist * vy + 3 * dy + 1.2];
+        const b1 = [b0[0] - vx, b0[1] - vy];
+        const b2 = [b1[0] - 4.2, b1[1] + 4.8];
+        const b3 = [b0[0] - 4.2, b0[1] + 4.8];
+        svg += poly(b0, b1, b2, b3, col, "#0f172a", 1.1);
+      }
+    }
+    if (opts.bottomR) {
+      for (let c = 0; c < 3; c++) {
+        const col = opts.bottomR[c];
+        if (!col) continue;
+        const b0 = [ox + c * ux, oy + c * uy + 3 * dy + 1.2];
+        const b1 = [b0[0] + ux, b0[1] + uy];
+        const b2 = [b1[0] + 4.2, b1[1] + 4.8];
+        const b3 = [b0[0] + 4.2, b0[1] + 4.8];
+        svg += poly(b0, b1, b2, b3, col, "#0f172a", 1.1);
+      }
+    }
+
+    // Top face (U)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const backDist = 3 - r;
+        const leftDist = 3 - c;
+        const p0 = [ox + leftDist * vx + backDist * ux, oy + leftDist * vy + backDist * uy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0] - ux, p1[1] - uy];
+        const p3 = [p0[0] - ux, p0[1] - uy];
+        svg += poly(p0, p1, p2, p3, U[r * 3 + c] || G);
+      }
+    }
+
+    // Front face (F)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const leftDist = 3 - c;
+        const p0 = [ox + leftDist * vx, oy + leftDist * vy + r * dy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        svg += poly(p0, p1, p2, p3, F[r * 3 + c] || G);
+      }
+    }
+
+    // Right face (R)
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const p0 = [ox + c * ux, oy + c * uy + r * dy];
+        const p1 = [p0[0] + ux, p0[1] + uy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        svg += poly(p0, p1, p2, p3, Rf[r * 3 + c] || G);
+      }
+    }
+
+    if (opts.extra) svg += opts.extra;
+    svg += `</svg>`;
+    return svg;
+  };
+
   switch (key) {
+    case "roadmap-step1":
+      return drawRoadmapCube(
+        [G, G, G, G, Y, G, G, G, G],
+        [G, G, G, G, B, G, G, B, G],
+        [G, G, G, G, R, G, G, R, G],
+        {
+          ox: 50,
+          oy: 44,
+          bottomF: [null, W, null],
+          bottomR: [null, W, null],
+          label: "STEP 1 下の面（白）のクロス",
+          extra: `
+            <!-- Mini Bottom White Cross Icon -->
+            <g transform="translate(88, 60)">
+              <rect x="0" y="0" width="27" height="27" rx="4" fill="#0f172a"/>
+              <rect x="10" y="2" width="7" height="7" rx="1.2" fill="${W}"/>
+              <rect x="2" y="10" width="7" height="7" rx="1.2" fill="${W}"/>
+              <rect x="10" y="10" width="7" height="7" rx="1.2" fill="${W}"/>
+              <rect x="18" y="10" width="7" height="7" rx="1.2" fill="${W}"/>
+              <rect x="10" y="18" width="7" height="7" rx="1.2" fill="${W}"/>
+            </g>
+            <text x="60" y="105" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f2942">底面に白十字＋横色一致</text>
+          `
+        }
+      );
+
+    case "roadmap-step2":
+      return drawRoadmapCube(
+        [G, G, G, G, Y, G, G, G, G],
+        [G, G, G, G, B, G, B, B, B],
+        [G, G, G, G, R, G, R, R, R],
+        {
+          bottomF: [W, W, W],
+          bottomR: [W, W, W],
+          label: "STEP 2 下の面の4コーナー（1段目完成）",
+          extra: `
+            <path d="M60 47 L60 73" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M60 47 L60 73" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="60,78 55,70 65,70" fill="#2563eb"/>
+            <text x="60" y="105" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f2942">角4つを入れて1段目完成</text>
+          `
+        }
+      );
+
+    case "roadmap-step3":
+      return drawRoadmapCube(
+        [G, G, G, G, Y, G, G, G, G],
+        [G, G, G, B, B, B, B, B, B],
+        [G, G, G, R, R, R, R, R, R],
+        {
+          bottomF: [W, W, W],
+          bottomR: [W, W, W],
+          label: "STEP 3 真ん中の段（2段目）の4エッジ",
+          extra: `
+            <path d="M46 47 Q57 50 64 60" stroke="#ffffff" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+            <path d="M46 47 Q57 50 64 60" stroke="#16a34a" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+            <polygon points="66,64 59,60 66,56" fill="#16a34a"/>
+            <text x="60" y="105" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f2942">中段4つで下2段が完成</text>
+          `
+        }
+      );
+
+    case "roadmap-step4":
+      return drawRoadmapCube(
+        [G, Y, G, Y, Y, Y, G, Y, G],
+        [G, G, G, B, B, B, B, B, B],
+        [G, G, G, R, R, R, R, R, R],
+        {
+          label: "STEP 4 上の面（黄）のクロス",
+          extra: `
+            <ellipse cx="60" cy="23" rx="23" ry="12.5" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="60" y="105" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f2942">上面に黄色の十字を作る</text>
+          `
+        }
+      );
+
+    case "roadmap-step5":
+      return drawRoadmapCube(
+        [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+        [G, G, G, B, B, B, B, B, B],
+        [G, G, G, R, R, R, R, R, R],
+        {
+          label: "STEP 5 上の面をすべて黄色にする",
+          extra: `
+            <polygon points="60,2 98,23 60,44 22,23" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round"/>
+            <text x="60" y="105" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f2942">上面9マスをすべて黄色に</text>
+          `
+        }
+      );
+
+    case "roadmap-step6":
+      return drawRoadmapCube(
+        [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+        [B, G, B, B, B, B, B, B, B],
+        [R, G, R, R, R, R, R, R, R],
+        {
+          label: "STEP 6 上段4コーナーの位置を揃える",
+          extra: `
+            <circle cx="29.5" cy="33.5" r="6.5" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+            <circle cx="29.5" cy="33.5" r="6.5" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <circle cx="53.9" cy="47.5" r="6.5" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+            <circle cx="53.9" cy="47.5" r="6.5" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="60" y="105" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f2942">上段の四隅（角）を揃える</text>
+          `
+        }
+      );
+
+    case "roadmap-step7":
+      return drawRoadmapCube(
+        [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+        [B, B, B, B, B, B, B, B, B],
+        [R, R, R, R, R, R, R, R, R],
+        {
+          label: "STEP 7 上段4エッジを移動させて6面完成！",
+          extra: `
+            <path d="M42 40 Q60 31 78 40" stroke="#ffffff" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+            <path d="M42 40 Q60 31 78 40" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <polygon points="81,41 74,36 75,43" fill="#dc2626"/>
+            <polygon points="39,41 46,36 45,43" fill="#dc2626"/>
+            <rect x="22" y="92" width="76" height="16" rx="8" fill="#16a34a"/>
+            <text x="60" y="103" text-anchor="middle" font-size="8.8" font-weight="900" fill="#ffffff">6面すべて完成！</text>
+          `
+        }
+      );
+
     case "step1-daisy":
       return drawTopGrid(
         [G, W, G, W, Y, W, G, W, G],
