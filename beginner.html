@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261125a">
+  <link rel="stylesheet" href="styles.css?v=20261125c">
 </head>
 <body>
 
@@ -328,17 +328,6 @@
                 <h4 class="beginner-pattern-title">① 白が正面</h4>
                 <p class="beginner-pattern-desc">上を左に逃がして、右を上げて入れます。</p>
                 <div class="beginner-alg-chip">U R U' R'</div>
-                <div class="inline-alg-player" data-alg="U R U' R'" data-setup="R U R' U'">
-                  <div class="alg-player-top">
-                    <span class="alg-title-tag">U R U' R'</span>
-                    <div class="alg-transport-btns">
-                      <button class="alg-btn" data-act="prev">│◀</button>
-                      <button class="alg-btn play-btn" data-act="play">▶</button>
-                      <button class="alg-btn" data-act="next">▶│</button>
-                    </div>
-                  </div>
-                  <div class="alg-step-pills"></div>
-                </div>
               </div>
 
               <div class="beginner-pattern-card">
@@ -349,17 +338,6 @@
                 <h4 class="beginner-pattern-title">② 白が右面</h4>
                 <p class="beginner-pattern-desc">右を上げて上を回し、右を下ろす3手。</p>
                 <div class="beginner-alg-chip">R U R'</div>
-                <div class="inline-alg-player" data-alg="R U R'" data-setup="R U' R'">
-                  <div class="alg-player-top">
-                    <span class="alg-title-tag">R U R'</span>
-                    <div class="alg-transport-btns">
-                      <button class="alg-btn" data-act="prev">│◀</button>
-                      <button class="alg-btn play-btn" data-act="play">▶</button>
-                      <button class="alg-btn" data-act="next">▶│</button>
-                    </div>
-                  </div>
-                  <div class="alg-step-pills"></div>
-                </div>
               </div>
 
               <div class="beginner-pattern-card">
@@ -370,18 +348,46 @@
                 <h4 class="beginner-pattern-title">③ 白が真上</h4>
                 <p class="beginner-pattern-desc">基本4手（R U R' U'）を3回くり返します。</p>
                 <div class="beginner-alg-chip">(R U R' U') × 3回</div>
-                <div class="inline-alg-player" data-alg="R U R' U' R U R' U' R U R' U'" data-setup="U R U' R' U R U' R' U R U' R'">
-                  <div class="alg-player-top">
-                    <span class="alg-title-tag">(R U R' U') × 3</span>
-                    <div class="alg-transport-btns">
-                      <button class="alg-btn" data-act="prev">│◀</button>
-                      <button class="alg-btn play-btn" data-act="play">▶</button>
-                      <button class="alg-btn" data-act="next">▶│</button>
-                    </div>
-                  </div>
-                  <div class="alg-step-pills"></div>
+              </div>
+            </div>
+
+            <div class="inline-alg-player" data-alg="U R U' R'" data-setup="R U R' U'">
+              <div class="alg-player-top">
+                <span class="alg-title-tag">① 白が正面：U R U' R'</span>
+                <div class="alg-transport-btns">
+                  <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
+                  <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
+                  <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
+                  <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
                 </div>
               </div>
+              <div class="alg-step-pills"></div>
+            </div>
+
+            <div class="inline-alg-player" data-alg="R U R'" data-setup="R U' R'">
+              <div class="alg-player-top">
+                <span class="alg-title-tag">② 白が右面：R U R'</span>
+                <div class="alg-transport-btns">
+                  <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
+                  <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
+                  <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
+                  <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
+                </div>
+              </div>
+              <div class="alg-step-pills"></div>
+            </div>
+
+            <div class="inline-alg-player" data-alg="R U R' U' R U R' U' R U R' U'" data-setup="U R U' R' U R U' R' U R U' R'">
+              <div class="alg-player-top">
+                <span class="alg-title-tag">③ 白が真上：(R U R' U') × 3</span>
+                <div class="alg-transport-btns">
+                  <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
+                  <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
+                  <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
+                  <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
+                </div>
+              </div>
+              <div class="alg-step-pills"></div>
             </div>
           </div>
         </div>
@@ -411,18 +417,7 @@
                 </div>
                 <h4 class="beginner-pattern-title">パターンA：右の中段へ入れる</h4>
                 <p class="beginner-pattern-desc">最初に上を<strong>左（U）＝目的地と反対</strong>へ逃がします。</p>
-                <div class="inline-alg-player" data-alg="U R U' R' U' F' U F" data-setup="F' U' F U R U R' U'">
-                  <div class="alg-player-top">
-                    <span class="alg-title-tag">右: (U R U' R') (U' F' U F)</span>
-                    <div class="alg-transport-btns">
-                      <button class="alg-btn" data-act="prev">│◀</button>
-                      <button class="alg-btn play-btn" data-act="play">▶</button>
-                      <button class="alg-btn" data-act="next">▶│</button>
-                      <button class="alg-btn" data-act="reset">↺</button>
-                    </div>
-                  </div>
-                  <div class="alg-step-pills"></div>
-                </div>
+                <div class="beginner-alg-chip">(U R U' R') (U' F' U F)</div>
               </div>
 
               <div class="beginner-pattern-card">
@@ -432,19 +427,34 @@
                 </div>
                 <h4 class="beginner-pattern-title">パターンB：左の中段へ入れる</h4>
                 <p class="beginner-pattern-desc">最初に上を<strong>右（U'）＝目的地と反対</strong>へ逃がします。</p>
-                <div class="inline-alg-player" data-alg="U' L' U L U F U' F'" data-setup="F U F' U' L' U' L U">
-                  <div class="alg-player-top">
-                    <span class="alg-title-tag">左: (U' L' U L) (U F U' F')</span>
-                    <div class="alg-transport-btns">
-                      <button class="alg-btn" data-act="prev">│◀</button>
-                      <button class="alg-btn play-btn" data-act="play">▶</button>
-                      <button class="alg-btn" data-act="next">▶│</button>
-                      <button class="alg-btn" data-act="reset">↺</button>
-                    </div>
-                  </div>
-                  <div class="alg-step-pills"></div>
+                <div class="beginner-alg-chip">(U' L' U L) (U F U' F')</div>
+              </div>
+            </div>
+
+            <div class="inline-alg-player" data-alg="U R U' R' U' F' U F" data-setup="F' U' F U R U R' U'">
+              <div class="alg-player-top">
+                <span class="alg-title-tag">パターンA（右へ入れる）：(U R U' R') (U' F' U F)</span>
+                <div class="alg-transport-btns">
+                  <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
+                  <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
+                  <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
+                  <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
                 </div>
               </div>
+              <div class="alg-step-pills"></div>
+            </div>
+
+            <div class="inline-alg-player" data-alg="U' L' U L U F U' F'" data-setup="F U F' U' L' U' L U">
+              <div class="alg-player-top">
+                <span class="alg-title-tag">パターンB（左へ入れる）：(U' L' U L) (U F U' F')</span>
+                <div class="alg-transport-btns">
+                  <button class="alg-btn" data-act="prev" title="1手戻る">│◀</button>
+                  <button class="alg-btn play-btn" data-act="play" title="自動再生">▶</button>
+                  <button class="alg-btn" data-act="next" title="1手進む">▶│</button>
+                  <button class="alg-btn" data-act="reset" title="最初に戻す">↺</button>
+                </div>
+              </div>
+              <div class="alg-step-pills"></div>
             </div>
           </div>
         </div>
@@ -712,7 +722,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261125a"></script>
-  <script src="app.js?v=20261125a"></script>
+  <script src="data.js?v=20261125c"></script>
+  <script src="app.js?v=20261125c"></script>
 </body>
 </html>

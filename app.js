@@ -1144,7 +1144,7 @@ function initInlineStepPlayers() {
         if (currentStep === stepNum) cls += " active";
         else if (currentStep > stepNum) cls += " done";
         pill.className = cls;
-        pill.textContent = `${stepNum}: ${tok}`;
+        pill.textContent = `${stepNum}:${tok}`;
         pill.addEventListener("click", () => jumpToStep(stepNum));
         pillsContainer.appendChild(pill);
       });

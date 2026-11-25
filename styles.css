@@ -1585,14 +1585,14 @@ code, .alg-code, .code-tag {
 .inline-player-flex {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .inline-mini-3d-wrap {
   background-color: #1d2833;
   border-radius: 6px;
-  width: 124px;
-  height: 124px;
+  width: 92px;
+  height: 92px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -1602,9 +1602,9 @@ code, .alg-code, .code-tag {
 }
 
 .inline-mini-viewport {
-  width: 120px !important;
-  height: 120px !important;
-  transform: scale(0.58);
+  width: 92px !important;
+  height: 92px !important;
+  transform: scale(0.45);
   transform-origin: center center;
 }
 
@@ -1623,12 +1623,14 @@ code, .alg-code, .code-tag {
   }
 }
 
+.beginner-pattern-grid .inline-player-flex,
 .card-grid-2 .inline-player-flex,
 .card-grid-3 .inline-player-flex {
   flex-direction: column;
   align-items: stretch;
 }
 
+.beginner-pattern-grid .inline-mini-3d-wrap,
 .card-grid-2 .inline-mini-3d-wrap,
 .card-grid-3 .inline-mini-3d-wrap {
   margin: 0 auto;
@@ -1648,8 +1650,8 @@ code, .alg-code, .code-tag {
 
 .beginner-pattern-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+  gap: 12px;
   margin: 14px 0;
 }
 
@@ -2254,7 +2256,7 @@ code, .alg-code, .code-tag {
 
 .alg-title-tag {
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: var(--mt-primary-dark);
 }
@@ -2262,8 +2264,9 @@ code, .alg-code, .code-tag {
 .alg-transport-btns {
   display: flex;
   align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 4px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .alg-btn {
@@ -2271,12 +2274,14 @@ code, .alg-code, .code-tag {
   color: #333333;
   border: 1px solid #cbd5e1;
   border-radius: 4px;
-  padding: 4px 10px;
+  padding: 3px 8px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.14s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .alg-btn:hover {
@@ -2294,21 +2299,27 @@ code, .alg-code, .code-tag {
 .alg-step-pills {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 3px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
 }
 
 .alg-move-pill {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 3px 4.5px;
   border-radius: 4px;
   background-color: #ffffff;
   color: #475569;
   border: 1px solid #cbd5e1;
   cursor: pointer;
   transition: all 0.14s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: -0.03em;
 }
 
 .alg-move-pill.active {
