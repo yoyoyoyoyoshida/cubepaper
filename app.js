@@ -659,8 +659,6 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
               <div id="floating-3d-speed-group" style="display:flex;gap:4px;">
                 <button type="button" class="btn btn-sm" data-sim-speed="0.5">0.5x ゆっくり</button>
                 <button type="button" class="btn btn-sm btn-primary" data-sim-speed="1">1.0x 標準</button>
-                <button type="button" class="btn btn-sm" data-sim-speed="1.5">1.5x 速い</button>
-                <button type="button" class="btn btn-sm" data-sim-speed="2">2.0x 高速</button>
               </div>
             </div>
             <div id="floating-3d-pills" class="alg-step-pills"></div>
@@ -704,8 +702,7 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
   const speedMap = {
     "0.5": { animMs: 460, stepMs: 700 },
     "1": { animMs: 240, stepMs: 360 },
-    "1.5": { animMs: 150, stepMs: 230 },
-    "2": { animMs: 100, stepMs: 150 }
+
   };
   let activeSpeedKey = window.__floatingSimSpeed || "1";
 
@@ -1077,6 +1074,23 @@ function initNotationVisualAnimations() {
 /* --------------------------------------------------------------------------
    2. Inline Algorithm Step-by-Step Players with Embedded Mini 3D Cube
    -------------------------------------------------------------------------- */
+const ALG_SPEEDS = [1, 0.75, 0.5, 0.25];
+const ALG_SPEED_KEY = "gachicube_alg_speed_v1";
+const algSpeedListeners = [];
+function getAlgSpeed() {
+  let v = parseFloat(window.__algPlaybackSpeed);
+  if (!v) {
+    try { v = parseFloat(localStorage.getItem(ALG_SPEED_KEY)); } catch (e) {}
+  }
+  if (!v || v > 1) v = 1;
+  return Math.max(0.1, v);
+}
+function setAlgSpeed(v) {
+  window.__algPlaybackSpeed = Math.min(1, v);
+  try { localStorage.setItem(ALG_SPEED_KEY, String(window.__algPlaybackSpeed)); } catch (e) {}
+  algSpeedListeners.forEach(fn => fn());
+}
+
 function initInlineStepPlayers() {
   document.querySelectorAll(".inline-alg-player").forEach(playerEl => {
     const algStr = playerEl.getAttribute("data-alg") || "U R U' R'";
@@ -1110,11 +1124,11 @@ function initInlineStepPlayers() {
 
     const syncInlineCube = (stepIdx, prevIdx = null) => {
       if (inlineRenderer && prevIdx !== null && stepIdx === prevIdx + 1) {
-        inlineRenderer.animateMoveToken(tokens[prevIdx], 250);
+        inlineRenderer.animateMoveToken(tokens[prevIdx], 250 / getAlgSpeed());
         return;
       }
       if (inlineRenderer && prevIdx !== null && stepIdx === prevIdx - 1) {
-        inlineRenderer.animateMoveToken(RubiksCubeState.invertToken(tokens[stepIdx]), 250);
+        inlineRenderer.animateMoveToken(RubiksCubeState.invertToken(tokens[stepIdx]), 250 / getAlgSpeed());
         return;
       }
       inlineCube.reset("yellowTop");
@@ -1197,20 +1211,47 @@ function initInlineStepPlayers() {
       if (typeof window.__internalSyncSimStep === "function") {
         window.__internalSyncSimStep(algStr, setupStr, currentStep);
       }
-      playInterval = setInterval(() => {
-        if (currentStep >= tokens.length) {
-          stopAutoPlay();
-          return;
-        }
-        const prev = currentStep;
-        currentStep++;
-        syncInlineCube(currentStep, prev);
-        renderPills();
-        if (typeof window.__internalSyncSimStep === "function") {
-          window.__internalSyncSimStep(algStr, setupStr, currentStep);
-        }
-      }, 420);
+      playInterval = setInterval(playTick, 420 / getAlgSpeed());
     };
+
+    const playTick = () => {
+      if (currentStep >= tokens.length) {
+        stopAutoPlay();
+        return;
+      }
+      const prev = currentStep;
+      currentStep++;
+      syncInlineCube(currentStep, prev);
+      renderPills();
+      if (typeof window.__internalSyncSimStep === "function") {
+        window.__internalSyncSimStep(algStr, setupStr, currentStep);
+      }
+    };
+
+    // Slow-only speed control (shared across all players)
+    const topEl = playerEl.querySelector(".alg-player-top");
+    const speedRow = document.createElement("div");
+    speedRow.className = "alg-speed-row";
+    speedRow.innerHTML = `<span class="alg-speed-label">スピード</span>` +
+      ALG_SPEEDS.map(s => `<button type="button" class="alg-speed-btn" data-speed="${s}">${s === 1 ? "1.0" : s}×</button>`).join("");
+    const speedHost = pillsContainer ? pillsContainer.parentNode : playerEl;
+    speedHost.insertBefore(speedRow, pillsContainer || null);
+    const refreshSpeedUI = () => {
+      speedRow.querySelectorAll(".alg-speed-btn").forEach(b => {
+        b.classList.toggle("active", parseFloat(b.dataset.speed) === getAlgSpeed());
+      });
+      if (playInterval) {
+        clearInterval(playInterval);
+        playInterval = setInterval(playTick, 420 / getAlgSpeed());
+      }
+    };
+    speedRow.addEventListener("click", e => {
+      const b = e.target.closest(".alg-speed-btn");
+      if (!b) return;
+      setAlgSpeed(parseFloat(b.dataset.speed));
+    });
+    algSpeedListeners.push(refreshSpeedUI);
+    refreshSpeedUI();
 
     if (btnPrev) btnPrev.addEventListener("click", () => jumpToStep(currentStep - 1));
     if (btnNext) btnNext.addEventListener("click", () => jumpToStep(currentStep + 1));

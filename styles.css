@@ -3479,3 +3479,9 @@ code, .alg-code, .code-tag {
     gap: 5px;
   }
 }
+
+/* Slow-only playback speed control */
+.alg-speed-row { display: flex; align-items: center; gap: 4px; margin: 4px 0; flex-wrap: nowrap; white-space: nowrap; }
+.alg-speed-label { font-size: 0.7rem; font-weight: 700; color: #64748b; margin-right: 2px; }
+.alg-speed-btn { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
+.alg-speed-btn.active { background: var(--mt-primary, #2563eb); border-color: var(--mt-primary, #2563eb); color: #fff; }
