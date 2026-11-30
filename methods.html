@@ -100,32 +100,52 @@
         <!-- 4.1 5つの主要技術 -->
         <div class="sub-section" id="sec-5tech">
           <h3><span class="sub-title-badge">4.1</span>すべての解法の土台となる「5つの主要技術」</h3>
-          <div class="card-grid-3">
+          <div class="methods-tech-grid">
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="tech-lbl"></div>
+                <div class="methods-svg-caption">1段目 → 2段目 → 3段目へ下から順に積み上げる</div>
+              </div>
               <div class="info-card-title">① LBL（Layer By Layer：層別アプローチ）</div>
               <p style="font-size:0.88rem;">
                 1段目（D層）→ 2段目（中層）→ 3段目（U層）と、下から1段ずつ順番に積み上げて完成させる最も直感的で視覚的にわかりやすい手法。簡易CFOP法やCFOP法の骨格となっています。
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="tech-block"></div>
+                <div class="methods-svg-caption">自由回転を使って1×2×3や2×2×3の塊を先に作る</div>
+              </div>
               <div class="info-card-title">② ブロックビルディング（Block Building）</div>
               <p style="font-size:0.88rem;">
                 クロスを作らず、<code>1×2×2</code>や <code>1×2×3</code>、<code>2×2×3</code>といった直方体の塊（ブロック）を自由な面回転を使って最小手数で組み上げていく手法。Roux法・Petrus法・APB法の核となる技術です。
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="tech-eo"></div>
+                <div class="methods-svg-caption">Bad Edgeの向きを統一し、後半を3面回転だけで解く</div>
+              </div>
               <div class="info-card-title">③ EO（Edge Orientation：エッジ向き統一）</div>
               <p style="font-size:0.88rem;">
                 12個のエッジの向き（Good Edge / Bad Edge）を早い段階で正しく統一する技術。一度EOが完了すると、以降は<strong>持ち替えや <code>F / B</code>回転を一切使わず <code>&lt;R, U, L&gt;</code>だけで最後まで高速に解き切れる（人間工学的なメリット）</strong>ほか、最終層のパターン数が劇的に減ります。
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="tech-cf"></div>
+                <div class="methods-svg-caption">8つのコーナーを先に揃え、後から中層(M/E)でエッジを挿入</div>
+              </div>
               <div class="info-card-title">④ コーナーファースト（Corners First）</div>
               <p style="font-size:0.88rem;">
                 8つの角（コーナーパーツ）を最初にすべて揃えてしまい、後から中層スライス回転（<code>M, E, S</code>）を駆使して12個のエッジを自由に入れていく手法。1980年代の世界大会を席巻し、現代のRoux法（CMLL→LSE）にもその思想が受け継がれています。
               </p>
             </div>
-            <div class="info-card" style="grid-column: span 2;">
+            <div class="info-card methods-tech-wide">
+              <div class="methods-svg-box">
+                <div data-methods-svg="tech-option"></div>
+                <div class="methods-svg-caption">盤面を見て最適なサブセットをリアルタイムに選択する分岐イメージ</div>
+              </div>
               <div class="info-card-title">⑤ Option Select（状況に応じた分岐選択）</div>
               <p style="font-size:0.88rem;">
                 現代の最先端解法（APB法やZBLL採用CFOPなど）で重視される概念。常に固定の1ルートを通るのではなく、その場のパーツ配置を見て<strong>「少ない手数でスキップできる最も有利なサブセット（例：LXSかEOPairか、COLLかZBLLか）」をリアルタイムに選択（Option Select）</strong>して平均手数を極限まで削る技術です。
@@ -140,6 +160,28 @@
           <p>
             日本国内の書籍・商品同梱冊子・Webサイトで紹介されている初心者向け解法は大きく4系統あります。それぞれの特徴と、将来スピード解法へ進む際の移行しやすさを比較しました。
           </p>
+          <div class="methods-mini-grid-4">
+            <div class="methods-mini-card">
+              <div data-methods-svg="beg-lbl"></div>
+              <h4 class="methods-mini-title">① 簡易CFOP（推奨）</h4>
+              <p class="methods-mini-sub">白を下にしたまま下から1段ずつ積み上げる王道ルート</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="beg-takahashi"></div>
+              <h4 class="methods-mini-title">② 高橋メソッド</h4>
+              <p class="methods-mini-sub">実質2つの基本手順の組み合わせだけで7ステップを完走</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="beg-tsukuda"></div>
+              <h4 class="methods-mini-title">③ ツクダ式</h4>
+              <p class="methods-mini-sub">最初に白い面を上で揃え、途中で全体を上下反転させる</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="beg-cf"></div>
+              <h4 class="methods-mini-title">④ コーナーファースト</h4>
+              <p class="methods-mini-sub">8つの角を先に完成させ、中層(M列)でエッジを差し込む</p>
+            </div>
+          </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -191,6 +233,39 @@
           <p>
             世界のスピードキューブ界には「Big 4」と呼ばれる4大伝統解法（<strong>CFOP・Roux・ZZ・Petrus</strong>）があり、さらに近年ではそれらの長所を融合した新世代ハイブリッド解法（<strong>APB法・ZBRoux法</strong>）が開発されています。
           </p>
+
+          <div class="methods-mini-grid-3">
+            <div class="methods-mini-card">
+              <div data-methods-svg="m-cfop"></div>
+              <h4 class="methods-mini-title">CFOP法</h4>
+              <p class="methods-mini-sub">下2段をF2Lで揃えてOLL・PLLへ</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="m-roux"></div>
+              <h4 class="methods-mini-title">Roux法</h4>
+              <p class="methods-mini-sub">左右ブロックを作り中層M列で仕上げ</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="m-zz"></div>
+              <h4 class="methods-mini-title">ZZ法</h4>
+              <p class="methods-mini-sub">最初にEOを揃えてR・U・Lだけで解く</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="m-petrus"></div>
+              <h4 class="methods-mini-title">Petrus法</h4>
+              <p class="methods-mini-sub">2×2×3ブロックを拡張しEO後にF2L</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="m-apb"></div>
+              <h4 class="methods-mini-title">APB法</h4>
+              <p class="methods-mini-sub">2×2×3＋ペアからEOPair・LXSで一括処理</p>
+            </div>
+            <div class="methods-mini-card">
+              <div data-methods-svg="m-zbroux"></div>
+              <h4 class="methods-mini-title">ZBRoux法</h4>
+              <p class="methods-mini-sub">Rouxのブロック＋EOからZBLLへ合流</p>
+            </div>
+          </div>
 
           <div class="table-wrap">
             <table class="data-table">
@@ -252,6 +327,10 @@
 
           <div class="card-grid-2" style="margin-top:20px;">
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="apb-step"></div>
+                <div class="methods-svg-caption">2×2×3＋ペアからEOPair・LXSでR/Uのみを一気に揃える</div>
+              </div>
               <div class="info-card-title">最新トレンド深掘り①：『APB（Athefre's Pair &amp; Block）法』の5ステップとOption Select</div>
               <p style="font-size:0.88rem;">
                 従来のPetrus法は「<code>2×2×3</code>を作った後のEOと残り2スロットの処理で判断が止まりやすい」という弱点がありました。これを解決したのが<strong>APB法</strong>です。
@@ -266,6 +345,10 @@
             </div>
 
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="eo-judge"></div>
+                <div class="methods-svg-caption">U/D面に黄・白が向くのがGood、側面に向くのがBad（F/B 90°で反転）</div>
+              </div>
               <div class="info-card-title">最新トレンド深掘り②：『EO（Good Edge / Bad Edge）』の判定基準とは？</div>
               <p style="font-size:0.88rem;">
                 ZZ法・Petrus法・APB法で鍵となる<strong>EO（エッジの向き）</strong>とは、「<strong><code>F</code>（前面）と <code>B</code>（後面）の90度回転を使わずに、<code>&lt;R, L, U, D&gt;</code>の回転だけでそのエッジを正しい向きで本来の場所に入れられるか？</strong>」という性質です。
@@ -297,24 +380,40 @@
           <h3><span class="sub-title-badge">4.4</span>Roux法の4ステップ詳細フロー</h3>
           <div class="card-grid-2">
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="roux-fb"></div>
+                <div class="methods-svg-caption">左面(L)側から見た1×2×3ブロック完成イメージ</div>
+              </div>
               <div class="info-card-title">Step 1: FB（First Block / 左側の1×2×3ブロック）</div>
               <p style="font-size:0.88rem;">
                 左手側（L面の下2段＝<code>1×2×3</code>の6パーツ）のブロックを組み立てます。まだ他の面が何も揃っていないため、<code>R, U, F, B, M, r</code>などあらゆる回転を自由に使って<strong>平均7〜9手</strong>で完成できます。15秒のインスペクション中にこのFBの完成まで（上級者はさらにSBの1ペア目まで）を完全に読み切ります。
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="roux-sb"></div>
+                <div class="methods-svg-caption">左のFBを崩さず右面(R)側にも1×2×3を作る</div>
+              </div>
               <div class="info-card-title">Step 2: SB（Second Block / 右側の1×2×3ブロック）</div>
               <p style="font-size:0.88rem;">
                 左で作ったFBを崩さないように、主に <strong><code>&lt;R, Rw(r), U, M&gt;</code>の4種類の回転だけ</strong>を使って右手側にも <code>1×2×3</code>のブロックを作ります（平均12〜14手）。まずDRエッジ（右下エッジ）を入れて<code>1×2×2</code>を作り、続けて最後のペアを入れるのが基本です。中層（M列）が空いているため、CFOPのF2Lよりも遥かに短い手数でペアを作れます。
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="roux-cmll"></div>
+                <div class="methods-svg-caption">中層(M列)を気にせず上面の4コーナーを揃える</div>
+              </div>
               <div class="info-card-title">Step 3: CMLL（Corners of the Last Layer / 上段4コーナー）</div>
               <p style="font-size:0.88rem;">
                 左右のブロックが完成したら、M列のエッジは無視して<strong>上段（U層）の4つのコーナーの「向き」と「位置」を同時に</strong>揃えます。全<strong>42手順</strong>（2-Look CMLLならわずか<strong>9手順</strong>：スーン系7種＋T-Perm/Y-Permの2種だけ！）で完成します。M列がまだ自由なため、CFOPのCOLLよりも短く回しやすい手順が使えます。
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="roux-lse"></div>
+                <div class="methods-svg-caption">M列とU面だけで残る6エッジとセンターを一気に揃える</div>
+              </div>
               <div class="info-card-title">Step 4: LSE / L6E（Last Six Edges / 残り6エッジの高速処理）</div>
               <p style="font-size:0.88rem;">
                 Roux法のハイライト！残った「U面の4エッジ」と「D面の前・奥2エッジ（DF/DB）」の計6個のエッジ、および4個のセンターを、<strong><code>M</code>（中層縦回転）と <code>U</code>（上面回転）の2種類だけ（<code>&lt;M, U&gt;</code>2-gen）</strong>で一気に揃えます。<br>
@@ -333,7 +432,6 @@
                 <button class="alg-btn play-btn" data-act="play">▶</button>
                 <button class="alg-btn" data-act="next">▶│</button>
                 <button class="alg-btn" data-act="reset">↺</button>
-                <button class="alg-btn" data-act="load-sim" style="color:var(--cube-yellow);">▶ 3Dで再生</button>
               </div>
             </div>
             <div class="alg-step-pills"></div>
@@ -365,6 +463,10 @@
 
           <div class="card-grid-2">
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="2x2-lbl"></div>
+                <div class="methods-svg-caption">下段の側面まで揃えてから、上面・上段を仕上げる</div>
+              </div>
               <div class="info-card-title">方法A：3×3の知識だけで解く「初心者3ステップ（LBL法）」</div>
               <ol style="padding-left:18px;font-size:0.88rem;color:var(--text-secondary);">
                 <li><strong>Step 1（下面4コーナー完全完成）：</strong>白を含むコーナー1個を基準にし、隣り合う側面の色が一致するように残り3個の白コーナーを <code>U R U' R'</code>や <code>R U R'</code>で入れていきます（下段の側面色が1周すべて揃った状態）。</li>
@@ -374,6 +476,10 @@
             </div>
 
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="2x2-ortega"></div>
+                <div class="methods-svg-caption">最初は白1面だけ作り、最後に上下の側面をまとめて揃える</div>
+              </div>
               <div class="info-card-title">方法B：2×2専用スピード解法「オルテガ（Ortega）法」で平均3〜5秒へ！</div>
               <p style="font-size:0.86rem;">
                 最初から1段目の側面色まで揃えるのは手数がかかるため、オルテガ法では<strong>「①まず下面を側面の色は無視してとにかく白1面だけ作る（平均3〜4手） → ②上面を黄色にする（OLL 7手順） → ③上下両段の横の色をまとめて一発で揃える（PBL 5手順）」</strong>という超効率ルートを採ります。
@@ -382,11 +488,29 @@
                 <strong>【オルテガ法 特有のPBL（上下同時交換）代表3手順】</strong><br>
                 ・上下とも隣接交換（手前にバー2本）：<strong><code>R2 U' B2 U2 R2 U' R2</code></strong><br>
                 ・上下とも対角交換（バーなし）：<strong><code>R2 F2 R2</code></strong>（たった3手！）<br>
-                ・上が隣接・下が対角（上奥にバー）：<strong><code>R U' R F2 R' U R'</code></strong>
+                ・上が隣接・下が対角（上手前にバー）：<strong><code>R U' R F2 R' U R'</code></strong>
               </div>
               <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;margin-bottom:0;">
                 ※さらに上を目指す世界トップ層は、1面を作った直後にOLLとPBLを1手順で同時に終わらせる<strong>「CLL（42手順）」</strong>や<strong>「EG-1 / EG-2（計128手順）」</strong>を使い、平均1〜2秒台で揃えます。
               </p>
+            </div>
+          </div>
+
+          <div class="methods-pbl-grid">
+            <div class="methods-pbl-card">
+              <div data-methods-svg="pbl-adj-adj"></div>
+              <h4 class="methods-mini-title">① 上下とも隣接交換</h4>
+              <div class="methods-alg-pill">R2 U' B2 U2 R2 U' R2</div>
+            </div>
+            <div class="methods-pbl-card">
+              <div data-methods-svg="pbl-diag-diag"></div>
+              <h4 class="methods-mini-title">② 上下とも対角交換</h4>
+              <div class="methods-alg-pill">R2 F2 R2</div>
+            </div>
+            <div class="methods-pbl-card">
+              <div data-methods-svg="pbl-u-adj-d-diag"></div>
+              <h4 class="methods-mini-title">③ 上隣接・下対角</h4>
+              <div class="methods-alg-pill">R U' R F2 R' U R'</div>
             </div>
           </div>
         </div>
@@ -400,6 +524,10 @@
 
           <div class="card-grid-2">
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="4x4-centers"></div>
+                <div class="methods-svg-caption">2×2センターの配置と世界標準（BOY）配色順</div>
+              </div>
               <div class="info-card-title">① 6面センター作成と「世界配色の絶対暗記法」</div>
               <p style="font-size:0.88rem;">
                 4×4ではセンターの位置が固定されていないため、自分で正しい配色通りにセンターを作る必要があります。<br>
@@ -408,6 +536,10 @@
               </p>
             </div>
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="4x4-yau"></div>
+                <div class="methods-svg-caption">白クロスを先に作ることで3×3パートへ即移行できる</div>
+              </div>
               <div class="info-card-title">② 競技者の標準「Yau（ヤウ）法」とは？</div>
               <p style="font-size:0.88rem;">
                 通常の還元法（6面センターすべて→12エッジすべて→3×3）を改良し、現在世界の4×4選手のほぼ全員が採用しているのが<strong>Yau法</strong>です。<br>
@@ -423,6 +555,10 @@
 
           <div class="card-grid-2">
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="4x4-oll-parity"></div>
+                <div class="methods-svg-caption">手前上(UF)の1ペアだけを正面に置いて手順を回す</div>
+              </div>
               <div class="info-card-title">① OLLパリティ（黄色クロスのエッジが1箇所だけ反転している！）</div>
               <p style="font-size:0.86rem;">
                 上面の黄色クロスを作ろうとしたとき、黄色エッジが<strong>「1個だけ」または「3個だけ」</strong>上を向いており、手前1箇所のペアエッジだけが裏返っている状態です。その裏返っているエッジを<strong>手前上（UF）</strong>に置いて以下の手順を回します。
@@ -436,6 +572,10 @@
             </div>
 
             <div class="info-card">
+              <div class="methods-svg-box">
+                <div data-methods-svg="4x4-pll-parity"></div>
+                <div class="methods-svg-caption">向かい合う2箇所(UFとUB)を前後に置いて6手回す</div>
+              </div>
               <div class="info-card-title">② PLLパリティ（最後の最後にエッジ2箇所だけが交換されている！）</div>
               <p style="font-size:0.86rem;">
                 上面がすべて黄色になり、コーナーもすべて揃ったのに、<strong>「向かい合う2つのエッジ（UFとUB）だけ」</strong>または<strong>「隣り合う2つのエッジだけ」</strong>が入れ替わっている状態です。向かい合う2箇所を前後（UFとUB）に置いて以下の6手を回します。

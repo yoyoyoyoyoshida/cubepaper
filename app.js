@@ -345,6 +345,7 @@ class Cube3DRenderer {
       const tok = this.pendingToken;
       this.pendingToken = null;
       this.cube.applyMoveToken(tok);
+      if (this.maskCube) this.maskCube.applyMoveToken(tok);
     }
     if (this.pivot && this.cubies) {
       this.pivot.style.transition = "none";
@@ -366,7 +367,8 @@ class Cube3DRenderer {
         if (!info) continue;
         if (info.idx >= 0) {
           const colorCode = this.cube.faces[dir][info.idx];
-          info.stickerEl.className = `sticker sticker-${colorCode}`;
+          const hidden = this.maskCube && this.maskCube.faces[dir][info.idx] !== "1";
+          info.stickerEl.className = `sticker sticker-${hidden ? "M" : colorCode}`;
         } else {
           info.stickerEl.className = "sticker sticker-X";
         }
@@ -429,6 +431,7 @@ class Cube3DRenderer {
     const spec = Cube3DRenderer.getMoveAxisSpec(token);
     if (!spec) {
       this.cube.applyMoveToken(token);
+      if (this.maskCube) this.maskCube.applyMoveToken(token);
       this.render();
       if (onDone) onDone();
       return;
@@ -450,6 +453,7 @@ class Cube3DRenderer {
       this.animTimer = null;
       this.pendingToken = null;
       this.cube.applyMoveToken(token);
+      if (this.maskCube) this.maskCube.applyMoveToken(token);
       this.pivot.style.transition = "none";
       this.pivot.style.transform = "none";
       activeCubies.forEach(c => this.scene.appendChild(c.el));
@@ -603,6 +607,7 @@ document.addEventListener("DOMContentLoaded", () =>{
   initHomeThumbnails();
   initBasicsSvgs();
   initBeginnerPatternSvgs();
+  initMethodsSvgs();
   handleQueryRouting();
 });
 
@@ -1122,6 +1127,21 @@ function initInlineStepPlayers() {
       inlineRenderer = new Cube3DRenderer(vp, inlineCube);
     }
 
+    // data-mask="f2l-corner": show only white cross + centers + the DFR corner being inserted (others gray)
+    let maskCube = null;
+    const buildMask = () => {
+      maskCube.reset("yellowTop");
+      for (const f of ["U", "D", "F", "B", "L", "R"]) maskCube.faces[f] = Array(9).fill("0");
+      for (const f of ["U", "D", "F", "B", "L", "R"]) maskCube.faces[f][4] = "1";
+      [1, 3, 5, 7].forEach(i => { maskCube.faces.D[i] = "1"; });
+      ["F", "B", "L", "R"].forEach(f => { maskCube.faces[f][7] = "1"; });
+      maskCube.faces.D[2] = "1"; maskCube.faces.F[8] = "1"; maskCube.faces.R[6] = "1";
+    };
+    if (playerEl.getAttribute("data-mask") === "f2l-corner" && inlineRenderer) {
+      maskCube = new RubiksCubeState("yellowTop");
+      inlineRenderer.maskCube = maskCube;
+    }
+
     const syncInlineCube = (stepIdx, prevIdx = null) => {
       if (inlineRenderer && prevIdx !== null && stepIdx === prevIdx + 1) {
         inlineRenderer.animateMoveToken(tokens[prevIdx], 250 / getAlgSpeed());
@@ -1135,6 +1155,11 @@ function initInlineStepPlayers() {
       if (setupStr) inlineCube.applyAlg(setupStr);
       for (let i = 0; i < stepIdx; i++) {
         inlineCube.applyMoveToken(tokens[i]);
+      }
+      if (maskCube) {
+        buildMask();
+        if (setupStr) maskCube.applyAlg(setupStr);
+        for (let i = 0; i < stepIdx; i++) maskCube.applyMoveToken(tokens[i]);
       }
       if (inlineRenderer) inlineRenderer.render();
     };
@@ -1336,11 +1361,6 @@ const LESSON_SLIDE_DECKS = {
         heading: "2. 初心者におすすめの『デイジー（ヒナギク）法』",
         body: "いきなり下の面で側面の色まで合わせるのが難しい場合は、まず上の黄色センターの周りに白いエッジを4つ集めて「花びら（デイジー）」を作ります。その後、花びらの側面の色とセンターの色を合わせてから、その面を180度（F2）回して下に落とすと確実に揃います。",
         tip: "慣れてきたら花びらを経由せず、直接D面に白エッジを入れる『D面ダイレクトクロス』に挑戦しましょう。"
-      },
-      {
-        heading: "3. 白が横を向いて反転しているときの3手修正",
-        body: "白エッジが下段や中段で裏返っている場合は、『F' R' D'』のように横の面を経由して押し出すだけで、すでに揃えた他の白クロスを壊さずに正しい向きで入れ直すことができます。",
-        tip: "3Dシミュレーターで「▶ 3Dで再生」を押して動きを確認してみましょう！"
       }
     ]
   },
@@ -3172,6 +3192,582 @@ function initBeginnerPatternSvgs() {
     const key = el.getAttribute("data-beginner-svg");
     if (!key) return;
     el.innerHTML = createBeginnerStepSvg(key);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   13b. Methods Page Visual SVG Diagrams (data-methods-svg)
+   -------------------------------------------------------------------------- */
+function createMethodsSvg(key) {
+  const G = "#cbd5e1";
+  const GL = "#e2e8f0";
+  const W = "#ffffff";
+  const Y = "#facc15";
+  const B = "#2563eb";
+  const BL = "#dbeafe";
+  const R = "#ef4444";
+  const O = "#f97316";
+  const GR = "#22c55e";
+  const GRL = "#dcfce7";
+  const INK = "#0f2942";
+  const MUTED = "#64748b";
+
+  const drawIso = (ox, oy, n, s, U, F, Rf, strokeW = 1.15) => {
+    const ux = s * 0.866;
+    const uy = -s * 0.5;
+    const vx = -s * 0.866;
+    const vy = -s * 0.5;
+    const dy = s;
+    const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+    const poly = (p0, p1, p2, p3, fill) =>
+      `<polygon points="${pt(p0[0], p0[1])} ${pt(p1[0], p1[1])} ${pt(p2[0], p2[1])} ${pt(p3[0], p3[1])}" fill="${fill}" stroke="${INK}" stroke-width="${strokeW}" stroke-linejoin="round"/>`;
+    let out = "";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const backDist = n - r;
+        const leftDist = n - c;
+        const p0 = [ox + leftDist * vx + backDist * ux, oy + leftDist * vy + backDist * uy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0] - ux, p1[1] - uy];
+        const p3 = [p0[0] - ux, p0[1] - uy];
+        out += poly(p0, p1, p2, p3, U[r * n + c] || G);
+      }
+    }
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const leftDist = n - c;
+        const p0 = [ox + leftDist * vx, oy + leftDist * vy + r * dy];
+        const p1 = [p0[0] - vx, p0[1] - vy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        out += poly(p0, p1, p2, p3, F[r * n + c] || G);
+      }
+    }
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        const p0 = [ox + c * ux, oy + c * uy + r * dy];
+        const p1 = [p0[0] + ux, p0[1] + uy];
+        const p2 = [p1[0], p1[1] + dy];
+        const p3 = [p0[0], p0[1] + dy];
+        out += poly(p0, p1, p2, p3, Rf[r * n + c] || G);
+      }
+    }
+    return out;
+  };
+
+  // 4x4 top-down grid with side sticker strips (for 4x4 OLL/PLL parity diagrams)
+  const drawTopGrid4 = (cells, sides = {}, extra = "") => {
+    const cell = 17;
+    const gap = 2.5;
+    const step = cell + gap; // 19.5
+    const x0 = 38, y0 = 30;
+    const boxSize = step * 4 - gap + 8; // 83.5
+    let out = `<rect x="${x0 - 4}" y="${y0 - 4}" width="${boxSize}" height="${boxSize}" rx="6" fill="#1e293b"/>`;
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const fill = cells[r * 4 + c] || G;
+        out += `<rect x="${x0 + c * step}" y="${y0 + r * step}" width="${cell}" height="${cell}" rx="2.5" fill="${fill}" stroke="#334155" stroke-width="0.9"/>`;
+      }
+    }
+    if (sides.top) {
+      sides.top.forEach((col, c) => {
+        if (col) out += `<rect x="${x0 + c * step}" y="${y0 - 13}" width="${cell}" height="6" rx="1.8" fill="${col}" stroke="#334155" stroke-width="0.8"/>`;
+      });
+    }
+    if (sides.bottom) {
+      sides.bottom.forEach((col, c) => {
+        if (col) out += `<rect x="${x0 + c * step}" y="${y0 + 4 * step + 4}" width="${cell}" height="6" rx="1.8" fill="${col}" stroke="#334155" stroke-width="0.8"/>`;
+      });
+    }
+    if (sides.left) {
+      sides.left.forEach((col, r) => {
+        if (col) out += `<rect x="${x0 - 13}" y="${y0 + r * step}" width="6" height="${cell}" rx="1.8" fill="${col}" stroke="#334155" stroke-width="0.8"/>`;
+      });
+    }
+    if (sides.right) {
+      sides.right.forEach((col, r) => {
+        if (col) out += `<rect x="${x0 + 4 * step + 4}" y="${y0 + r * step}" width="6" height="${cell}" rx="1.8" fill="${col}" stroke="#334155" stroke-width="0.8"/>`;
+      });
+    }
+    return out + extra;
+  };
+
+  switch (key) {
+    /* ---------- 4.1 5つの主要技術 ---------- */
+    case "tech-lbl":
+      return `<svg viewBox="0 0 180 116" width="180" height="116" role="img" aria-label="LBL層別アプローチ図解">
+        ${drawIso(66, 56, 3, 12,
+          [G, G, G, G, Y, G, G, G, G],
+          [G, G, G, B, B, B, B, B, B],
+          [G, G, G, R, R, R, R, R, R]
+        )}
+        <g font-family="Noto Sans JP, sans-serif">
+          <path d="M 118 82 L 118 32" stroke="${B}" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="118,26 113,34 123,34" fill="${B}"/>
+          <rect x="128" y="25" width="44" height="18" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+          <text x="150" y="37" text-anchor="middle" font-size="8.5" font-weight="800" fill="${INK}">3段目</text>
+          <rect x="128" y="49" width="44" height="18" rx="4" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="150" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="${INK}">2段目</text>
+          <rect x="128" y="73" width="44" height="18" rx="4" fill="${GRL}" stroke="${GR}" stroke-width="1"/>
+          <text x="150" y="85" text-anchor="middle" font-size="8.5" font-weight="800" fill="${INK}">1段目</text>
+        </g>
+      </svg>`;
+
+    case "tech-block":
+      return `<svg viewBox="0 0 180 116" width="180" height="116" role="img" aria-label="ブロックビルディング図解">
+        ${drawIso(66, 56, 3, 12,
+          [G, G, G, G, G, G, G, G, G],
+          [G, G, G, B, B, B, B, B, B],
+          [G, G, G, R, R, G, R, R, G]
+        )}
+        <g font-family="Noto Sans JP, sans-serif">
+          <rect x="114" y="33" width="58" height="22" rx="5" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="143" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="${B}">2×2×3</text>
+          <text x="143" y="71" text-anchor="middle" font-size="8.5" font-weight="800" fill="${INK}">塊でまとめて</text>
+          <text x="143" y="83" text-anchor="middle" font-size="8.5" font-weight="800" fill="${INK}">最小手数構築</text>
+        </g>
+      </svg>`;
+
+    case "tech-eo":
+      return `<svg viewBox="0 0 180 116" width="180" height="116" role="img" aria-label="EOエッジ向き統一図解">
+        ${drawIso(64, 56, 3, 12,
+          [G, Y, G, Y, Y, Y, G, B, G],
+          [G, Y, G, G, B, R, G, B, G],
+          [G, R, G, B, R, G, G, R, G]
+        )}
+        <circle cx="53" cy="54" r="7" fill="none" stroke="${R}" stroke-width="2"/>
+        <circle cx="81" cy="68" r="7" fill="none" stroke="${R}" stroke-width="2"/>
+        <g font-family="Noto Sans JP, sans-serif">
+          <rect x="112" y="28" width="60" height="20" rx="5" fill="#fee2e2" stroke="${R}" stroke-width="1"/>
+          <text x="142" y="41" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">F/Bで向き修正</text>
+          <path d="M 142 52 L 142 66" stroke="${GR}" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="142,70 138,63 146,63" fill="${GR}"/>
+          <rect x="112" y="72" width="60" height="22" rx="5" fill="${GRL}" stroke="${GR}" stroke-width="1"/>
+          <text x="142" y="86" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#15803d">&lt;R,U,L&gt;のみ</text>
+        </g>
+      </svg>`;
+
+    case "tech-cf":
+      return `<svg viewBox="0 0 180 116" width="180" height="116" role="img" aria-label="コーナーファースト図解">
+        ${drawIso(66, 56, 3, 12,
+          [Y, G, Y, G, Y, G, Y, G, Y],
+          [B, G, B, G, B, G, B, G, B],
+          [R, G, R, G, R, G, R, G, R]
+        )}
+        <path d="M 55 38 L 55 82" stroke="${B}" stroke-width="2.2" stroke-dasharray="3 2" stroke-linecap="round"/>
+        <g font-family="Noto Sans JP, sans-serif">
+          <rect x="112" y="34" width="60" height="20" rx="5" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="142" y="47" text-anchor="middle" font-size="8.5" font-weight="800" fill="${INK}">① 8角を完成</text>
+          <rect x="112" y="64" width="60" height="22" rx="5" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="142" y="78" text-anchor="middle" font-size="8.5" font-weight="800" fill="${MUTED}">② M/E列で辺</text>
+        </g>
+      </svg>`;
+
+    case "tech-option":
+      return `<svg viewBox="0 0 500 94" width="500" height="94" role="img" aria-label="Option Select状況分岐図解">
+        <g font-family="Noto Sans JP, sans-serif">
+          <rect x="10" y="29" width="112" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="66" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="${INK}">現在のパーツ配置</text>
+          <text x="66" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="${MUTED}">EO・ペアを瞬間判定</text>
+
+          <path d="M 124 41 Q 146 24 166 24" fill="none" stroke="${B}" stroke-width="2.2"/>
+          <polygon points="170,24 163,20 163,28" fill="${B}"/>
+          <path d="M 124 53 Q 146 70 166 70" fill="none" stroke="${O}" stroke-width="2.2"/>
+          <polygon points="170,70 163,66 163,74" fill="${O}"/>
+
+          <rect x="172" y="8" width="194" height="32" rx="7" fill="${BL}" stroke="${B}" stroke-width="1.2"/>
+          <text x="269" y="22" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">ルートA：ペア有り → EOPair + LXS</text>
+          <text x="269" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="${INK}">→ ZBLL (1ルック完成)</text>
+
+          <rect x="172" y="54" width="194" height="32" rx="7" fill="#ffedd5" stroke="${O}" stroke-width="1.2"/>
+          <text x="269" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#c2410c">ルートB：良配置 → そのままF2L</text>
+          <text x="269" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="${INK}">→ COLL + EPLL</text>
+
+          <path d="M 368 24 Q 388 24 402 41" fill="none" stroke="${B}" stroke-width="2.2"/>
+          <path d="M 368 70 Q 388 70 402 53" fill="none" stroke="${O}" stroke-width="2.2"/>
+          <polygon points="406,47 398,42 399,52" fill="${GR}"/>
+
+          <rect x="408" y="29" width="82" height="36" rx="8" fill="${GRL}" stroke="${GR}" stroke-width="1.4"/>
+          <text x="449" y="45" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">最短手数</text>
+          <text x="449" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">6面完成</text>
+        </g>
+      </svg>`;
+
+    /* ---------- 4.2 初心者向け4大解法 ---------- */
+    case "beg-lbl":
+      return `<svg viewBox="0 0 130 98" width="130" height="98" role="img" aria-label="簡易CFOP図解">
+        ${drawIso(65, 48, 3, 11,
+          [G, G, G, G, Y, G, G, G, G],
+          [G, G, G, G, B, G, B, B, B],
+          [G, G, G, G, R, G, R, R, R]
+        )}
+        <rect x="33" y="82" width="64" height="14" rx="4" fill="${BL}"/>
+        <text x="65" y="92" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="#1d4ed8">白下のまま上へ</text>
+      </svg>`;
+
+    case "beg-takahashi":
+      return `<svg viewBox="0 0 130 98" width="130" height="98" role="img" aria-label="高橋メソッド図解">
+        ${drawIso(46, 46, 3, 10,
+          [G, Y, G, Y, Y, Y, Y, Y, G],
+          [G, G, G, B, B, B, B, B, B],
+          [G, G, G, R, R, R, R, R, R]
+        )}
+        <g font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="800">
+          <rect x="78" y="22" width="48" height="18" rx="4" fill="#eef6fc" stroke="${B}" stroke-width="0.9"/>
+          <text x="102" y="34" text-anchor="middle" fill="${B}">R U R' U'</text>
+          <rect x="78" y="46" width="48" height="18" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="0.9"/>
+          <text x="102" y="58" text-anchor="middle" fill="#a16207">Sune</text>
+        </g>
+        <text x="65" y="92" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">基本2手順だけ</text>
+      </svg>`;
+
+    case "beg-tsukuda":
+      return `<svg viewBox="0 0 130 98" width="130" height="98" role="img" aria-label="ツクダ式図解">
+        ${drawIso(56, 46, 3, 10.5,
+          [W, W, W, W, W, W, W, W, W],
+          [B, B, B, G, B, G, G, G, G],
+          [R, R, R, G, R, G, G, G, G]
+        )}
+        <path d="M 96 34 C 110 38 110 62 96 66" fill="none" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="94,67 100,61 102,69" fill="${O}"/>
+        <text x="108" y="53" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="7.5" font-weight="900" fill="${O}">反転</text>
+        <text x="65" y="92" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="#c2410c">白上→途中で裏返す</text>
+      </svg>`;
+
+    case "beg-cf":
+      return `<svg viewBox="0 0 130 98" width="130" height="98" role="img" aria-label="初心者コーナーファースト図解">
+        ${drawIso(65, 48, 3, 11,
+          [Y, G, Y, G, Y, G, Y, G, Y],
+          [B, G, B, G, B, G, B, G, B],
+          [R, G, R, G, R, G, R, G, R]
+        )}
+        <path d="M 55 34 L 55 68" stroke="${B}" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="55,29 51,36 59,36" fill="${B}"/>
+        <polygon points="55,73 51,66 59,66" fill="${B}"/>
+        <text x="65" y="92" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">8角→M列で辺</text>
+      </svg>`;
+
+    /* ---------- 4.3 中・上級6大解法 ---------- */
+    case "m-cfop":
+      return `<svg viewBox="0 0 130 94" width="130" height="94" role="img" aria-label="CFOP法の中間状態">
+        ${drawIso(65, 48, 3, 11,
+          [G, Y, G, Y, Y, Y, G, Y, G],
+          [G, G, G, B, B, B, B, B, B],
+          [G, G, G, R, R, R, R, R, R]
+        )}
+        <text x="65" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="800" fill="${INK}">Cross → F2L → LL</text>
+      </svg>`;
+
+    case "m-roux":
+      return `<svg viewBox="0 0 130 94" width="130" height="94" role="img" aria-label="Roux法の中間状態">
+        ${drawIso(65, 48, 3, 11,
+          [G, G, G, G, G, G, G, G, G],
+          [G, G, G, B, G, B, B, G, B],
+          [G, G, G, R, R, R, R, R, R]
+        )}
+        <path d="M 55 33 L 55 68" stroke="${B}" stroke-width="2.2" stroke-linecap="round"/>
+        <polygon points="55,28 51,35 59,35" fill="${B}"/>
+        <polygon points="55,73 51,66 59,66" fill="${B}"/>
+        <text x="65" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="800" fill="${B}">FB + SB → CMLL → LSE</text>
+      </svg>`;
+
+    case "m-zz":
+      return `<svg viewBox="0 0 130 94" width="130" height="94" role="img" aria-label="ZZ法の中間状態">
+        ${drawIso(65, 48, 3, 11,
+          [G, Y, G, Y, Y, Y, G, Y, G],
+          [G, B, G, G, B, G, G, B, G],
+          [G, R, G, G, R, G, G, R, G]
+        )}
+        <circle cx="96" cy="24" r="8" fill="${GR}"/>
+        <text x="96" y="27" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="7.5" font-weight="900" fill="${W}">EO</text>
+        <text x="65" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="800" fill="#15803d">EOLine → &lt;R,U,L&gt;</text>
+      </svg>`;
+
+    case "m-petrus":
+      return `<svg viewBox="0 0 130 94" width="130" height="94" role="img" aria-label="Petrus法の中間状態">
+        ${drawIso(65, 48, 3, 11,
+          [G, G, G, G, G, G, G, G, G],
+          [G, G, G, B, B, B, B, B, B],
+          [G, G, G, R, R, G, R, R, G]
+        )}
+        <text x="65" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="800" fill="${INK}">2×2×3 → EO → F2L</text>
+      </svg>`;
+
+    case "m-apb":
+      return `<svg viewBox="0 0 130 94" width="130" height="94" role="img" aria-label="APB法の中間状態">
+        ${drawIso(65, 48, 3, 11,
+          [G, G, G, G, G, G, G, G, Y],
+          [G, G, B, B, B, G, B, B, G],
+          [R, G, G, G, R, G, G, R, G]
+        )}
+        <rect x="86" y="13" width="38" height="14" rx="4" fill="${BL}" stroke="${B}" stroke-width="0.9"/>
+        <text x="105" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="800" fill="${B}">Pair</text>
+        <text x="65" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="800" fill="${B}">2×2×3 + Pair → LXS</text>
+      </svg>`;
+
+    case "m-zbroux":
+      return `<svg viewBox="0 0 130 94" width="130" height="94" role="img" aria-label="ZBRoux法の中間状態">
+        ${drawIso(65, 48, 3, 11,
+          [G, Y, G, Y, Y, Y, G, Y, G],
+          [G, G, G, B, G, G, B, B, G],
+          [G, G, G, G, R, R, G, R, R]
+        )}
+        <text x="65" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.8" font-weight="800" fill="${INK}">FB+SB-1 → EO → ZBLL</text>
+      </svg>`;
+
+    /* ---------- 4.3 深掘り① APB法 / ② EO判定 ---------- */
+    case "apb-step":
+      return `<svg viewBox="0 0 280 108" width="280" height="108" role="img" aria-label="APB法の2×2×3からLXS・ZBLLへの流れ">
+        ${drawIso(56, 50, 3, 10.5,
+          [G, G, G, G, G, G, G, G, Y],
+          [G, G, B, B, B, G, B, B, G],
+          [R, G, G, G, R, G, G, G, G]
+        )}
+        <text x="56" y="98" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="${INK}">2×2×3 + Pair</text>
+
+        <path d="M 102 48 L 166 48" stroke="${B}" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="172,48 164,43 164,53" fill="${B}"/>
+        <text x="135" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="${B}">EOPair</text>
+        <text x="135" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="${B}">+ LXS</text>
+
+        ${drawIso(222, 50, 3, 10.5,
+          [G, Y, G, Y, Y, Y, G, Y, G],
+          [G, G, G, B, B, B, B, B, B],
+          [G, G, G, R, R, R, R, R, R]
+        )}
+        <text x="222" y="98" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="#15803d">F2L + EO完成 → ZBLL</text>
+      </svg>`;
+
+    case "eo-judge":
+      return `<svg viewBox="0 0 280 112" width="280" height="112" role="img" aria-label="Good EdgeとBad Edgeの判定">
+        ${drawIso(62, 50, 3, 10.5,
+          [G, G, G, G, Y, G, G, Y, G],
+          [G, B, G, G, B, G, G, G, G],
+          [G, G, G, G, R, G, G, G, G]
+        )}
+        <circle cx="96" cy="22" r="9" fill="${GR}"/>
+        <text x="96" y="25.5" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" font-weight="900" fill="${W}">○</text>
+        <text x="62" y="96" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="#15803d">Good Edge（黄/白が上）</text>
+        <text x="62" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="${MUTED}">&lt;R,U,L,D&gt;で揃う</text>
+
+        ${drawIso(212, 50, 3, 10.5,
+          [G, G, G, G, Y, G, G, B, G],
+          [G, Y, G, G, B, G, G, G, G],
+          [G, G, G, G, R, G, G, G, G]
+        )}
+        <circle cx="246" cy="22" r="9" fill="${R}"/>
+        <text x="246" y="25.5" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="9" font-weight="900" fill="${W}">×</text>
+        <path d="M 186 72 Q 178 55 190 42" fill="none" stroke="${R}" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="194,39 186,41 191,47" fill="${R}"/>
+        <text x="212" y="96" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800" fill="#dc2626">Bad Edge（黄/白が横）</text>
+        <text x="212" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="${MUTED}">F / B 90°で4本反転</text>
+      </svg>`;
+
+    /* ---------- 4.4 Roux法 4ステップ ---------- */
+    case "roux-fb":
+      // Top + Left + Front view: left side of iso = L face (Orange), right side of iso = F face (Blue)
+      return `<svg viewBox="0 0 180 118" width="180" height="118" role="img" aria-label="Roux Step 1 FB 左側1x2x3ブロック">
+        ${drawIso(90, 56, 3, 12.5,
+          [G, G, G, G, G, G, G, G, G],
+          [G, G, G, O, O, O, O, O, O],
+          [G, G, G, B, G, G, B, G, G]
+        )}
+        <g font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800">
+          <rect x="14" y="64" width="32" height="16" rx="4" fill="#ffedd5" stroke="${O}" stroke-width="1"/>
+          <text x="30" y="75" text-anchor="middle" fill="#c2410c">L面</text>
+          <rect x="134" y="64" width="32" height="16" rx="4" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="150" y="75" text-anchor="middle" fill="#1d4ed8">F面</text>
+          <text x="90" y="110" text-anchor="middle" fill="${INK}">左手側 1×2×3 ブロック完成</text>
+        </g>
+      </svg>`;
+
+    case "roux-sb":
+      return `<svg viewBox="0 0 180 118" width="180" height="118" role="img" aria-label="Roux Step 2 SB 右側1x2x3ブロック">
+        ${drawIso(90, 56, 3, 12.5,
+          [G, G, G, G, G, G, G, G, G],
+          [G, G, G, B, G, B, B, G, B],
+          [G, G, G, R, R, R, R, R, R]
+        )}
+        <g font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800">
+          <rect x="14" y="64" width="32" height="16" rx="4" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="30" y="75" text-anchor="middle" fill="#1d4ed8">F面</text>
+          <rect x="134" y="64" width="32" height="16" rx="4" fill="#fee2e2" stroke="${R}" stroke-width="1"/>
+          <text x="150" y="75" text-anchor="middle" fill="#dc2626">R面</text>
+          <text x="90" y="110" text-anchor="middle" fill="${INK}">左右に1×2×3が2本揃う</text>
+        </g>
+      </svg>`;
+
+    case "roux-cmll":
+      return `<svg viewBox="0 0 180 118" width="180" height="118" role="img" aria-label="Roux Step 3 CMLL 上段4コーナー完成">
+        ${drawIso(90, 56, 3, 12.5,
+          [Y, G, Y, G, G, G, Y, G, Y],
+          [B, G, B, B, G, B, B, G, B],
+          [R, G, R, R, R, R, R, R, R]
+        )}
+        <path d="M 79 38 L 79 80" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2"/>
+        <g font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800">
+          <rect x="128" y="20" width="44" height="16" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+          <text x="150" y="31" text-anchor="middle" fill="#a16207">4角完成</text>
+          <text x="90" y="110" text-anchor="middle" fill="${INK}">M列は無視して上段4コーナー揃え</text>
+        </g>
+      </svg>`;
+
+    case "roux-lse":
+      return `<svg viewBox="0 0 180 118" width="180" height="118" role="img" aria-label="Roux Step 4 LSE 残り6エッジ処理">
+        ${drawIso(90, 56, 3, 12.5,
+          [Y, Y, Y, Y, Y, Y, Y, Y, Y],
+          [B, B, B, B, B, B, B, B, B],
+          [R, R, R, R, R, R, R, R, R]
+        )}
+        <path d="M 79 38 L 79 80" stroke="${B}" stroke-width="2.6" stroke-linecap="round"/>
+        <polygon points="79,32 74,40 84,40" fill="${B}"/>
+        <polygon points="79,86 74,78 84,78" fill="${B}"/>
+        <path d="M 65 24 Q 90 14 115 24" fill="none" stroke="${O}" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="119,26 111,27 115,20" fill="${O}"/>
+        <g font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800">
+          <rect x="130" y="22" width="42" height="18" rx="4" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="151" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" fill="${B}">&lt;M, U&gt;</text>
+          <text x="90" y="110" text-anchor="middle" fill="${INK}">M列とU面だけで残り6エッジ完成</text>
+        </g>
+      </svg>`;
+
+    /* ---------- 4.5 2x2x2 ---------- */
+    case "2x2-lbl":
+      return `<svg viewBox="0 0 260 96" width="260" height="96" role="img" aria-label="2x2初心者LBL法の流れ">
+        ${drawIso(44, 44, 2, 12, [G, G, G, G], [G, G, B, B], [G, G, R, R])}
+        <text x="44" y="84" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">① 1段目側面一致</text>
+        <path d="M 76 44 L 94 44" stroke="${B}" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="98,44 92,40 92,48" fill="${B}"/>
+        ${drawIso(130, 44, 2, 12, [Y, Y, Y, Y], [G, G, B, B], [G, G, R, R])}
+        <text x="130" y="84" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">② 上面を黄色</text>
+        <path d="M 162 44 L 180 44" stroke="${B}" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="184,44 178,40 178,48" fill="${B}"/>
+        ${drawIso(216, 44, 2, 12, [Y, Y, Y, Y], [B, B, B, B], [R, R, R, R])}
+        <text x="216" y="84" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="#15803d">③ T-Permで完成</text>
+      </svg>`;
+
+    case "2x2-ortega":
+      return `<svg viewBox="0 0 260 96" width="260" height="96" role="img" aria-label="2x2オルテガ法の流れ">
+        ${drawIso(44, 44, 2, 12, [G, G, G, G], [G, G, O, B], [G, G, R, GR])}
+        <text x="44" y="84" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">① 白1面(横無視)</text>
+        <path d="M 76 44 L 94 44" stroke="${O}" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="98,44 92,40 92,48" fill="${O}"/>
+        ${drawIso(130, 44, 2, 12, [Y, Y, Y, Y], [B, B, B, B], [R, GR, R, GR])}
+        <text x="130" y="84" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">② 上面黄色(OLL)</text>
+        <path d="M 162 44 L 180 44" stroke="${O}" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="184,44 178,40 178,48" fill="${O}"/>
+        ${drawIso(216, 44, 2, 12, [Y, Y, Y, Y], [B, B, B, B], [R, R, R, R])}
+        <text x="216" y="84" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="#c2410c">③ PBL上下同時</text>
+      </svg>`;
+
+    case "pbl-adj-adj":
+      return `<svg viewBox="0 0 140 96" width="140" height="96" role="img" aria-label="PBL 上下とも隣接交換">
+        ${drawIso(70, 48, 2, 14, [Y, Y, Y, Y], [B, B, B, B], [R, GR, R, GR])}
+        <text x="70" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">手前の上下に青バー2本</text>
+      </svg>`;
+
+    case "pbl-diag-diag":
+      return `<svg viewBox="0 0 140 96" width="140" height="96" role="img" aria-label="PBL 上下とも対角交換">
+        ${drawIso(70, 48, 2, 14, [Y, Y, Y, Y], [GR, B, GR, B], [R, O, R, O])}
+        <text x="70" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">バーなし（全面対角）</text>
+      </svg>`;
+
+    case "pbl-u-adj-d-diag":
+      return `<svg viewBox="0 0 140 96" width="140" height="96" role="img" aria-label="PBL 上隣接・下対角">
+        ${drawIso(70, 48, 2, 14, [Y, Y, Y, Y], [B, B, GR, B], [R, GR, R, O])}
+        <text x="70" y="90" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">上だけ手前バー・下は対角</text>
+      </svg>`;
+
+    /* ---------- 4.6 4x4x4 ---------- */
+    case "4x4-centers": {
+      const cU = Array(16).fill(G); [5, 6, 9, 10].forEach(i => cU[i] = Y);
+      const cF = Array(16).fill(G); [5, 6, 9, 10].forEach(i => cF[i] = B);
+      const cR = Array(16).fill(G); [5, 6, 9, 10].forEach(i => cR[i] = R);
+      return `<svg viewBox="0 0 220 112" width="220" height="112" role="img" aria-label="4x4 センター2x2ブロックと世界配色">
+        ${drawIso(58, 52, 4, 9.5, cU, cF, cR, 1)}
+        <g font-family="Noto Sans JP, sans-serif" font-size="8.5" font-weight="800">
+          <rect x="112" y="20" width="98" height="24" rx="5" fill="${W}" stroke="#cbd5e1" stroke-width="1"/>
+          <rect x="120" y="26" width="12" height="12" rx="2" fill="${W}" stroke="${INK}" stroke-width="0.9"/>
+          <text x="137" y="35" fill="${INK}">白 ↔</text>
+          <rect x="162" y="26" width="12" height="12" rx="2" fill="${Y}" stroke="${INK}" stroke-width="0.9"/>
+          <text x="179" y="35" fill="${INK}">黄</text>
+
+          <rect x="112" y="52" width="98" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="161" y="66" text-anchor="middle" font-size="8" fill="${MUTED}">白を左に持ち時計回り</text>
+          <rect x="122" y="72" width="10" height="10" rx="2" fill="${B}" stroke="${INK}" stroke-width="0.7"/>
+          <text x="137" y="80" font-size="8" fill="${INK}">→</text>
+          <rect x="145" y="72" width="10" height="10" rx="2" fill="${R}" stroke="${INK}" stroke-width="0.7"/>
+          <text x="160" y="80" font-size="8" fill="${INK}">→</text>
+          <rect x="168" y="72" width="10" height="10" rx="2" fill="${GR}" stroke="${INK}" stroke-width="0.7"/>
+          <text x="183" y="80" font-size="8" fill="${INK}">→</text>
+          <rect x="191" y="72" width="10" height="10" rx="2" fill="${O}" stroke="${INK}" stroke-width="0.7"/>
+        </g>
+        <text x="58" y="104" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">2×2センター構築</text>
+      </svg>`;
+    }
+
+    case "4x4-yau": {
+      const yU = Array(16).fill(G); [5, 6, 9, 10].forEach(i => yU[i] = Y);
+      const yF = Array(16).fill(G); [5, 6, 9, 10].forEach(i => yF[i] = B); yF[13] = B; yF[14] = B;
+      const yR = Array(16).fill(G); [5, 6, 9, 10].forEach(i => yR[i] = R); yR[13] = R; yR[14] = R;
+      return `<svg viewBox="0 0 220 112" width="220" height="112" role="img" aria-label="4x4 Yau法 センター＋クロスエッジ">
+        ${drawIso(58, 52, 4, 9.5, yU, yF, yR, 1)}
+        <g font-family="Noto Sans JP, sans-serif" font-size="8.2" font-weight="800">
+          <rect x="112" y="18" width="98" height="20" rx="4" fill="${BL}" stroke="${B}" stroke-width="1"/>
+          <text x="161" y="31" text-anchor="middle" fill="#1d4ed8">① 白・黄センター</text>
+          <rect x="112" y="44" width="98" height="20" rx="4" fill="${GRL}" stroke="${GR}" stroke-width="1"/>
+          <text x="161" y="57" text-anchor="middle" fill="#15803d">② 白クロス3本</text>
+          <rect x="112" y="70" width="98" height="20" rx="4" fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+          <text x="161" y="83" text-anchor="middle" fill="#a16207">③ 残センター→4本目</text>
+        </g>
+        <text x="58" y="104" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="${INK}">クロスが先に完成</text>
+      </svg>`;
+    }
+
+    case "4x4-oll-parity": {
+      const cells = [
+        G, Y, Y, G,
+        Y, Y, Y, Y,
+        Y, Y, Y, Y,
+        G, B, B, G
+      ];
+      return `<svg viewBox="0 0 196 138" width="196" height="138" role="img" aria-label="4x4 OLLパリティ 上面図">
+        ${drawTopGrid4(cells, { bottom: [null, Y, Y, null] })}
+        <rect x="55" y="86" width="41" height="33" rx="6" fill="none" stroke="${R}" stroke-width="2.2" stroke-dasharray="4 2"/>
+        <rect x="128" y="92" width="60" height="18" rx="4" fill="#fee2e2" stroke="${R}" stroke-width="1"/>
+        <text x="158" y="104" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="7.8" font-weight="900" fill="#dc2626">ここだけ反転</text>
+        <text x="76" y="133" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="#dc2626">黄エッジが奇数個（1本裏返り）</text>
+      </svg>`;
+    }
+
+    case "4x4-pll-parity": {
+      const cells = Array(16).fill(Y);
+      return `<svg viewBox="0 0 196 138" width="196" height="138" role="img" aria-label="4x4 PLLパリティ 上面図">
+        ${drawTopGrid4(cells, {
+          top: [GR, B, B, GR],
+          bottom: [B, GR, GR, B],
+          left: [O, O, O, O],
+          right: [R, R, R, R]
+        })}
+        <path d="M 76 23 L 76 113" stroke="${R}" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="76,18 71,26 81,26" fill="${R}"/>
+        <polygon points="76,118 71,110 81,110" fill="${R}"/>
+        <rect x="132" y="58" width="56" height="22" rx="4" fill="#fee2e2" stroke="${R}" stroke-width="1"/>
+        <text x="160" y="72" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="900" fill="#dc2626">UF ↔ UB</text>
+        <text x="76" y="133" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="8" font-weight="800" fill="#dc2626">対面2エッジだけ交換</text>
+      </svg>`;
+    }
+
+    default:
+      return "";
+  }
+}
+
+function initMethodsSvgs() {
+  document.querySelectorAll("[data-methods-svg]").forEach(el => {
+    const key = el.getAttribute("data-methods-svg");
+    if (!key) return;
+    el.innerHTML = createMethodsSvg(key);
   });
 }
 
