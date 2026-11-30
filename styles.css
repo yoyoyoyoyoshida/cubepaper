@@ -3642,4 +3642,246 @@ code, .alg-code, .code-tag {
   margin-top: 2px;
 }
 
+/* F2L 4-Slot Interactive 3D Preview Panel & Card Controls */
+.f2l-preview-panel {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 18px;
+  background-color: #f8fbff;
+  border: 1.5px solid #bfd8ee;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 14px 0 18px;
+  align-items: start;
+}
+.f2l-preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.f2l-preview-cube-wrap {
+  width: 100%;
+  background: #1d2833;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#f2l-preview-viewport {
+  width: 205px;
+  height: 205px;
+}
+.f2l-preview-slot-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f2l-slot-map {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  width: 100%;
+}
+.f2l-slot-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.f2l-slot-btn span {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.f2l-slot-btn:hover {
+  border-color: var(--mt-primary);
+  color: var(--mt-primary-dark);
+}
+.f2l-slot-btn.active {
+  background: var(--mt-primary);
+  border-color: var(--mt-primary);
+  color: #ffffff;
+}
+.f2l-preview-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.f2l-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+.f2l-preview-hint {
+  font-size: 0.72rem;
+  color: #64748b;
+  text-align: center;
+}
+.f2l-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.f2l-preview-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.f2l-slot-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.f2l-preview-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #0a2540;
+}
+.f2l-preview-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.f2l-preview-alg-box {
+  background: #ffffff;
+  border: 1px solid #d5e3f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.f2l-preview-alg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f2l-preview-alg-code {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.f2l-preview-alts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+.f2l-alt-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+}
+.f2l-alt-chip.active {
+  border-color: var(--mt-primary);
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.f2l-preview-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f2l-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+.f2l-global-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.f2l-toolbar-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0a2540;
+  margin-right: 4px;
+}
+.f2l-card-diagram {
+  width: 86px;
+  height: 86px;
+  padding: 3px;
+}
+.f2l-card-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.f2l-card-slot-tab {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 4px;
+  padding: 3px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.f2l-card-slot-tab:hover {
+  border-color: var(--mt-primary);
+  color: var(--mt-primary);
+}
+.f2l-card-slot-tab.active {
+  background: var(--mt-primary);
+  border-color: var(--mt-primary);
+  color: #ffffff;
+}
+.alg-case-card.is-preview-active {
+  border-color: var(--mt-primary);
+  box-shadow: 0 0 0 2px rgba(43, 123, 185, 0.18);
+}
+@media (max-width: 768px) {
+  .f2l-preview-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 

@@ -584,6 +584,123 @@ function createPLLSvg(pllCase) {
   return svg;
 }
 
+function buildF2LMaskCube() {
+  const m = new RubiksCubeState("yellowTop");
+  for (const f of ["U", "D", "F", "B", "L", "R"]) {
+    m.faces[f] = Array(9).fill("0");
+  }
+  // Centers + D cross + all 4 F2L slots visible; 8 LL pieces masked ("0")
+  ["U", "D", "F", "B", "L", "R"].forEach(f => { m.faces[f][4] = "1"; });
+  m.faces.D = Array(9).fill("1");
+  ["F", "B", "L", "R"].forEach(f => {
+    [3, 5, 6, 7, 8].forEach(idx => { m.faces[f][idx] = "1"; });
+  });
+  return m;
+}
+
+function createF2LSvg(algStr, slot = "FR") {
+  const PALETTE = {
+    W: "#ffffff",
+    Y: "#facc15",
+    B: "#2563eb",
+    G: "#22c55e",
+    R: "#ef4444",
+    O: "#f97316",
+    M: "#94a3b8"
+  };
+
+  const cleanAlg = (algStr || "").split("(")[0].trim();
+  const setup = RubiksCubeState.invertAlg(cleanAlg);
+  const cube = new RubiksCubeState("yellowTop");
+  const mask = buildF2LMaskCube();
+  if (setup) {
+    cube.applyAlg(setup);
+    mask.applyAlg(setup);
+  }
+
+  const getColor = (face, idx) => {
+    if (mask.faces[face][idx] !== "1") return PALETTE.M;
+    return PALETTE[cube.faces[face][idx]] || PALETTE.M;
+  };
+
+  const uColors = Array.from({ length: 9 }, (_, i) => getColor("U", i));
+  const fColors = Array.from({ length: 9 }, (_, i) => getColor("F", i));
+  const rColors = Array.from({ length: 9 }, (_, i) => getColor("R", i));
+  const bColors = Array.from({ length: 9 }, (_, i) => getColor("B", i));
+  const lColors = Array.from({ length: 9 }, (_, i) => getColor("L", i));
+
+  let Uvis = uColors;
+  let Lvis = fColors;
+  let Rvis = rColors;
+  if (slot === "FL") {
+    Uvis = [uColors[2], uColors[5], uColors[8], uColors[1], uColors[4], uColors[7], uColors[0], uColors[3], uColors[6]];
+    Lvis = lColors;
+    Rvis = fColors;
+  } else if (slot === "BR") {
+    Uvis = [uColors[6], uColors[3], uColors[0], uColors[7], uColors[4], uColors[1], uColors[8], uColors[5], uColors[2]];
+    Lvis = rColors;
+    Rvis = bColors;
+  } else if (slot === "BL") {
+    Uvis = [uColors[8], uColors[7], uColors[6], uColors[5], uColors[4], uColors[3], uColors[2], uColors[1], uColors[0]];
+    Lvis = bColors;
+    Rvis = lColors;
+  }
+
+  const ox = 52, oy = 54, s = 12.2;
+  const ux = s * 0.866, uy = -s * 0.5;
+  const vx = -s * 0.866, vy = -s * 0.5;
+  const dy = s;
+  const pt = (x, y) => `${x.toFixed(1)},${y.toFixed(1)}`;
+  const poly = (p0, p1, p2, p3, fill) =>
+    `<polygon points="${pt(p0[0], p0[1])} ${pt(p1[0], p1[1])} ${pt(p2[0], p2[1])} ${pt(p3[0], p3[1])}" fill="${fill}" stroke="#0f2942" stroke-width="1.05" stroke-linejoin="round"/>`;
+
+  let svg = `<svg viewBox="0 0 100 100" width="80" height="80" role="img" aria-label="F2L ${slot} プレビュー">`;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const backDist = 3 - r;
+      const leftDist = 3 - c;
+      const p0 = [ox + leftDist * vx + backDist * ux, oy + leftDist * vy + backDist * uy];
+      const p1 = [p0[0] - vx, p0[1] - vy];
+      const p2 = [p1[0] - ux, p1[1] - uy];
+      const p3 = [p0[0] - ux, p0[1] - uy];
+      svg += poly(p0, p1, p2, p3, Uvis[r * 3 + c]);
+    }
+  }
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const leftDist = 3 - c;
+      const p0 = [ox + leftDist * vx, oy + leftDist * vy + r * dy];
+      const p1 = [p0[0] - vx, p0[1] - vy];
+      const p2 = [p1[0], p1[1] + dy];
+      const p3 = [p0[0], p0[1] + dy];
+      svg += poly(p0, p1, p2, p3, Lvis[r * 3 + c]);
+    }
+  }
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const p0 = [ox + c * ux, oy + c * uy + r * dy];
+      const p1 = [p0[0] + ux, p0[1] + uy];
+      const p2 = [p1[0], p1[1] + dy];
+      const p3 = [p0[0], p0[1] + dy];
+      svg += poly(p0, p1, p2, p3, Rvis[r * 3 + c]);
+    }
+  }
+
+  // Tiny 2x2 slot indicator in top-left corner (BL/BR top, FL/FR bottom)
+  const cells = [
+    ["BL", 4, 4], ["BR", 12, 4],
+    ["FL", 4, 12], ["FR", 12, 12]
+  ];
+  svg += `<rect x="2" y="2" width="19" height="19" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>`;
+  cells.forEach(([key, cx, cy]) => {
+    const active = key === slot;
+    svg += `<rect x="${cx}" y="${cy}" width="6.5" height="6.5" rx="1.2" fill="${active ? "#2563eb" : "#e2e8f0"}"/>`;
+  });
+
+  svg += `</svg>`;
+  return svg;
+}
+
 /* ==========================================================================
    Main Initialization on DOMContentLoaded
    ========================================================================== */
@@ -1647,36 +1764,375 @@ function initAlgorithmDatabaseRender() {
 
   const f2lContainer = document.getElementById("f2l-database-grid");
   if (f2lContainer && window.CUBE_DATA) {
-    f2lContainer.innerHTML = "";
-    window.CUBE_DATA.f2lCases.forEach(item =>{
-      const cleanMainAlg = item.alg.split("(")[0].trim();
-      const setup = RubiksCubeState.invertAlg(cleanMainAlg);
-      const card = document.createElement("div");
-      card.className = "alg-case-card";
-      card.innerHTML = `
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span class="sub-title-badge">${item.group}</span>
-          </div>
-          <h4 style="font-size:1rem;margin-bottom:8px;">${item.name}</h4>
-          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:10px;">${item.desc}</p>
-        </div>
-        <div>
-          <div style="background:var(--bg-elevated);padding:8px 10px;border-radius:6px;font-family:var(--font-mono);font-size:0.84rem;font-weight:700;margin-bottom:4px;color:var(--accent-red);">
-            表スロット: ${item.alg}
-          </div>
-          <div style="background:var(--accent-blue-soft);padding:6px 10px;border-radius:6px;font-family:var(--font-mono);font-size:0.78rem;font-weight:700;margin-bottom:8px;color:var(--accent-blue);">
-            裏F2L: ${item.backAlg}
-          </div>
-          <div style="display:flex;gap:6px;justify-content:space-between;">
-            <button class="btn btn-sm" data-copy-alg="${cleanMainAlg}">コピー</button>
-            <button class="btn btn-sm btn-primary" data-sim-alg="${cleanMainAlg}" data-sim-setup="${setup}">▶ 3Dで再生</button>
-          </div>
-        </div>
-      `;
-      f2lContainer.appendChild(card);
+    const SLOT_LABELS = {
+      FR: "FR（右手前）",
+      FL: "FL（左手前）",
+      BR: "BR（右奥）",
+      BL: "BL（左奥）"
+    };
+    const SLOT_ANGLES = {
+      FR: [-26, -34],
+      FL: [-26, 34],
+      BR: [-28, -142],
+      BL: [-28, 142]
+    };
+
+    const previewVp = document.getElementById("f2l-preview-viewport");
+    const previewPanel = document.getElementById("f2l-live-preview");
+    const previewNum = document.getElementById("f2l-preview-num");
+    const previewGroup = document.getElementById("f2l-preview-group");
+    const previewSlotBadge = document.getElementById("f2l-preview-slot-badge");
+    const previewTitle = document.getElementById("f2l-preview-title");
+    const previewDesc = document.getElementById("f2l-preview-desc");
+    const previewAlgEl = document.getElementById("f2l-preview-alg");
+    const previewAltsEl = document.getElementById("f2l-preview-alts");
+    const previewCopyBtn = document.getElementById("f2l-preview-copy");
+    const previewPillsEl = document.getElementById("f2l-preview-pills");
+    const maskToggle = document.getElementById("f2l-mask-toggle");
+    const autoCamToggle = document.getElementById("f2l-autocam-toggle");
+    const speedRow = document.getElementById("f2l-speed-row");
+
+    let globalSlot = "FR";
+    let activeFilter = "ALL";
+    let activeCase = window.CUBE_DATA.f2lCases[0];
+    let activeSlot = "FR";
+    let activeAlgStr = activeCase.slots ? activeCase.slots.FR : activeCase.alg;
+    let previewTokens = RubiksCubeState.parseAlg(activeAlgStr);
+    let previewStep = 0;
+    let previewTimer = null;
+
+    const previewCube = new RubiksCubeState("yellowTop");
+    const previewMask = buildF2LMaskCube();
+    let previewRenderer = null;
+    if (previewVp) {
+      previewRenderer = new Cube3DRenderer(previewVp, previewCube, { rotX: -26, rotY: -34 });
+      previewRenderer.maskCube = (!maskToggle || maskToggle.checked) ? previewMask : null;
+    }
+
+    const stopPreviewPlay = () => {
+      if (previewTimer) {
+        clearInterval(previewTimer);
+        previewTimer = null;
+      }
+    };
+
+    const syncPreviewCube = (stepIdx, prevIdx = null) => {
+      if (!previewRenderer) return;
+      const useMask = !maskToggle || maskToggle.checked;
+      previewRenderer.maskCube = useMask ? previewMask : null;
+      if (prevIdx !== null && stepIdx === prevIdx + 1) {
+        previewRenderer.animateMoveToken(previewTokens[prevIdx], 250 / getAlgSpeed());
+        return;
+      }
+      if (prevIdx !== null && stepIdx === prevIdx - 1) {
+        previewRenderer.animateMoveToken(RubiksCubeState.invertToken(previewTokens[stepIdx]), 250 / getAlgSpeed());
+        return;
+      }
+      const setupStr = RubiksCubeState.invertAlg(activeAlgStr);
+      previewCube.reset("yellowTop");
+      if (setupStr) previewCube.applyAlg(setupStr);
+      for (let i = 0; i < stepIdx; i++) previewCube.applyMoveToken(previewTokens[i]);
+      if (useMask) {
+        const fresh = buildF2LMaskCube();
+        for (const f of ["U", "D", "F", "B", "L", "R"]) previewMask.faces[f] = [...fresh.faces[f]];
+        if (setupStr) previewMask.applyAlg(setupStr);
+        for (let i = 0; i < stepIdx; i++) previewMask.applyMoveToken(previewTokens[i]);
+      }
+      previewRenderer.render();
+    };
+
+    const renderPreviewPills = () => {
+      if (!previewPillsEl) return;
+      previewPillsEl.innerHTML = "";
+      const startPill = document.createElement("span");
+      startPill.className = `alg-move-pill ${previewStep === 0 ? "active" : "done"}`;
+      startPill.textContent = "START";
+      startPill.addEventListener("click", () => jumpPreviewStep(0));
+      previewPillsEl.appendChild(startPill);
+
+      previewTokens.forEach((tok, i) => {
+        const pill = document.createElement("span");
+        const stepNum = i + 1;
+        pill.className = `alg-move-pill ${previewStep === stepNum ? "active" : previewStep > stepNum ? "done" : ""}`;
+        pill.textContent = `${stepNum}:${tok}`;
+        pill.addEventListener("click", () => jumpPreviewStep(stepNum));
+        previewPillsEl.appendChild(pill);
+      });
+
+      const goalPill = document.createElement("span");
+      goalPill.className = `alg-move-pill ${previewStep === previewTokens.length ? "active" : ""}`;
+      goalPill.textContent = "GOAL";
+      goalPill.addEventListener("click", () => jumpPreviewStep(previewTokens.length));
+      previewPillsEl.appendChild(goalPill);
+    };
+
+    const jumpPreviewStep = (target) => {
+      stopPreviewPlay();
+      const prev = previewStep;
+      previewStep = Math.max(0, Math.min(previewTokens.length, target));
+      syncPreviewCube(previewStep, prev);
+      renderPreviewPills();
+    };
+
+    const startPreviewPlay = () => {
+      if (previewTimer) {
+        stopPreviewPlay();
+        return;
+      }
+      if (previewStep >= previewTokens.length) {
+        previewStep = 0;
+        syncPreviewCube(0, null);
+        renderPreviewPills();
+      }
+      previewTimer = setInterval(() => {
+        if (previewStep >= previewTokens.length) {
+          stopPreviewPlay();
+          return;
+        }
+        const prev = previewStep;
+        previewStep++;
+        syncPreviewCube(previewStep, prev);
+        renderPreviewPills();
+      }, 440 / getAlgSpeed());
+    };
+
+    const renderAltButtons = () => {
+      if (!previewAltsEl) return;
+      const primary = activeCase.slots ? activeCase.slots[activeSlot] : activeCase.alg;
+      const extraAlts = (activeCase.alts && activeCase.alts[activeSlot]) || [];
+      const candidates = [primary, ...extraAlts.filter(a => a !== primary)];
+      if (candidates.length <= 1) {
+        previewAltsEl.innerHTML = `<span style="color:var(--text-muted);">※ 上の4ボタンで FR / FL / BR / BL への挿入手順を切り替えられます</span>`;
+        return;
+      }
+      previewAltsEl.innerHTML = `<span>別解：</span>`;
+      candidates.forEach((algOption, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `f2l-alt-chip ${algOption === activeAlgStr ? "active" : ""}`;
+        b.textContent = idx === 0 ? `主流: ${algOption}` : algOption;
+        b.addEventListener("click", () => {
+          stopPreviewPlay();
+          activeAlgStr = algOption;
+          previewTokens = RubiksCubeState.parseAlg(activeAlgStr);
+          previewStep = 0;
+          if (previewAlgEl) previewAlgEl.textContent = activeAlgStr;
+          syncPreviewCube(0, null);
+          renderPreviewPills();
+          renderAltButtons();
+        });
+        previewAltsEl.appendChild(b);
+      });
+    };
+
+    const loadCaseIntoPreview = (item, slot, autoPlay = false) => {
+      stopPreviewPlay();
+      activeCase = item;
+      activeSlot = slot || "FR";
+      activeAlgStr = (item.slots && item.slots[activeSlot]) ? item.slots[activeSlot] : item.alg;
+      previewTokens = RubiksCubeState.parseAlg(activeAlgStr);
+      previewStep = 0;
+
+      if (previewNum) previewNum.textContent = item.num || item.id;
+      if (previewGroup) previewGroup.textContent = item.group;
+      if (previewSlotBadge) previewSlotBadge.textContent = `挿入先：${SLOT_LABELS[activeSlot] || activeSlot}`;
+      if (previewTitle) previewTitle.textContent = item.name;
+      if (previewDesc) previewDesc.textContent = item.desc;
+      if (previewAlgEl) previewAlgEl.textContent = activeAlgStr;
+
+      document.querySelectorAll("[data-f2l-preview-slot]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-f2l-preview-slot") === activeSlot);
+      });
+
+      if (previewRenderer && (!autoCamToggle || autoCamToggle.checked)) {
+        const [rx, ry] = SLOT_ANGLES[activeSlot] || [-26, -34];
+        previewRenderer.setViewAngle(rx, ry);
+      }
+
+      syncPreviewCube(0, null);
+      renderPreviewPills();
+      renderAltButtons();
+
+      f2lContainer.querySelectorAll(".alg-case-card").forEach(cardEl => {
+        cardEl.classList.toggle("is-preview-active", cardEl.dataset.f2lId === item.id);
+      });
+
+      if (autoPlay) {
+        setTimeout(() => startPreviewPlay(), 120);
+      }
+    };
+
+    // Preview panel controls
+    document.querySelectorAll("[data-f2l-preview-slot]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        loadCaseIntoPreview(activeCase, btn.getAttribute("data-f2l-preview-slot"), false);
+      });
     });
-    attachCardActionHandlers(f2lContainer);
+    if (maskToggle) {
+      maskToggle.addEventListener("change", () => syncPreviewCube(previewStep, null));
+    }
+    if (autoCamToggle) {
+      autoCamToggle.addEventListener("change", () => {
+        if (previewRenderer) {
+          const [rx, ry] = autoCamToggle.checked ? (SLOT_ANGLES[activeSlot] || [-26, -34]) : [-26, -34];
+          previewRenderer.setViewAngle(rx, ry);
+        }
+      });
+    }
+    if (previewCopyBtn) {
+      previewCopyBtn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(activeAlgStr);
+        const orig = previewCopyBtn.textContent;
+        previewCopyBtn.textContent = "✓ コピー完了";
+        setTimeout(() => { previewCopyBtn.textContent = orig; }, 1300);
+      });
+    }
+    document.getElementById("f2l-prev")?.addEventListener("click", () => jumpPreviewStep(previewStep - 1));
+    document.getElementById("f2l-next")?.addEventListener("click", () => jumpPreviewStep(previewStep + 1));
+    document.getElementById("f2l-reset")?.addEventListener("click", () => jumpPreviewStep(0));
+    document.getElementById("f2l-play")?.addEventListener("click", startPreviewPlay);
+
+    if (speedRow) {
+      speedRow.innerHTML = `<span class="alg-speed-label">スピード</span>` +
+        ALG_SPEEDS.map(s => `<button type="button" class="alg-speed-btn" data-speed="${s}">${s === 1 ? "1.0" : s}×</button>`).join("");
+      const refreshF2LSpeed = () => {
+        speedRow.querySelectorAll(".alg-speed-btn").forEach(b => {
+          b.classList.toggle("active", parseFloat(b.dataset.speed) === getAlgSpeed());
+        });
+        if (previewTimer) {
+          clearInterval(previewTimer);
+          previewTimer = setInterval(() => {
+            if (previewStep >= previewTokens.length) {
+              stopPreviewPlay();
+              return;
+            }
+            const prev = previewStep;
+            previewStep++;
+            syncPreviewCube(previewStep, prev);
+            renderPreviewPills();
+          }, 440 / getAlgSpeed());
+        }
+      };
+      speedRow.addEventListener("click", e => {
+        const b = e.target.closest(".alg-speed-btn");
+        if (!b) return;
+        setAlgSpeed(parseFloat(b.dataset.speed));
+      });
+      algSpeedListeners.push(refreshF2LSpeed);
+      refreshF2LSpeed();
+    }
+
+    const renderF2LCards = () => {
+      f2lContainer.innerHTML = "";
+      const list = window.CUBE_DATA.f2lCases.filter(item =>
+        activeFilter === "ALL" ? true : item.group.includes(activeFilter)
+      );
+
+      list.forEach(item => {
+        let cardSlot = globalSlot;
+        const getSlotAlg = (sl) => (item.slots && item.slots[sl]) ? item.slots[sl] : item.alg;
+
+        const card = document.createElement("div");
+        card.className = "alg-case-card";
+        if (activeCase && activeCase.id === item.id) card.classList.add("is-preview-active");
+        card.dataset.f2lId = item.id;
+
+        const initAlg = getSlotAlg(cardSlot);
+        card.innerHTML = `
+          <div>
+            <div class="alg-case-top">
+              <div class="case-diagram-box f2l-card-diagram" data-f2l-diagram title="クリックで3Dプレビューに読み込み" style="cursor:pointer;">
+                ${createF2LSvg(initAlg, cardSlot)}
+              </div>
+              <div>
+                <span class="sub-title-badge">${item.num || item.id}</span>
+                <span class="glossary-cat-badge">${item.group}</span>
+                <h4 style="margin-top:4px;font-size:0.98rem;">${item.name}</h4>
+              </div>
+            </div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin:10px 0 8px;">${item.desc}</p>
+          </div>
+          <div>
+            <div class="f2l-card-slots" role="group" aria-label="挿入先スロット選択">
+              ${["FR", "FL", "BR", "BL"].map(sl =>
+                `<button type="button" class="f2l-card-slot-tab ${sl === cardSlot ? "active" : ""}" data-card-slot="${sl}">${sl}</button>`
+              ).join("")}
+            </div>
+            <div data-f2l-card-alg style="background:var(--bg-elevated);padding:8px 10px;border-radius:6px;font-family:var(--font-mono);font-size:0.84rem;font-weight:700;margin-bottom:8px;color:var(--accent-red);">
+              ${cardSlot}: ${initAlg}
+            </div>
+            <div style="display:flex;gap:6px;justify-content:space-between;">
+              <button type="button" class="btn btn-sm" data-f2l-copy>コピー</button>
+              <button type="button" class="btn btn-sm btn-primary" data-f2l-play-btn>▶ 3Dプレビュー</button>
+            </div>
+          </div>
+        `;
+
+        const diagramEl = card.querySelector("[data-f2l-diagram]");
+        const algBox = card.querySelector("[data-f2l-card-alg]");
+        const copyBtn = card.querySelector("[data-f2l-copy]");
+        const playBtn = card.querySelector("[data-f2l-play-btn]");
+
+        card.querySelectorAll("[data-card-slot]").forEach(tab => {
+          tab.addEventListener("click", () => {
+            cardSlot = tab.getAttribute("data-card-slot");
+            card.querySelectorAll("[data-card-slot]").forEach(t => {
+              t.classList.toggle("active", t.getAttribute("data-card-slot") === cardSlot);
+            });
+            const nextAlg = getSlotAlg(cardSlot);
+            if (diagramEl) diagramEl.innerHTML = createF2LSvg(nextAlg, cardSlot);
+            if (algBox) algBox.textContent = `${cardSlot}: ${nextAlg}`;
+          });
+        });
+
+        copyBtn?.addEventListener("click", () => {
+          const curAlg = getSlotAlg(cardSlot);
+          navigator.clipboard?.writeText(curAlg);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "✓ コピー完了";
+          setTimeout(() => { copyBtn.textContent = orig; }, 1300);
+        });
+
+        const triggerPreview = () => {
+          loadCaseIntoPreview(item, cardSlot, true);
+          if (previewPanel) {
+            const rect = previewPanel.getBoundingClientRect();
+            if (rect.top < 60 || rect.bottom > window.innerHeight) {
+              previewPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }
+        };
+
+        playBtn?.addEventListener("click", triggerPreview);
+        diagramEl?.addEventListener("click", triggerPreview);
+
+        f2lContainer.appendChild(card);
+      });
+    };
+
+    document.querySelectorAll("[data-f2l-global-slot]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        globalSlot = btn.getAttribute("data-f2l-global-slot") || "FR";
+        document.querySelectorAll("[data-f2l-global-slot]").forEach(b => {
+          b.classList.toggle("btn-primary", b.getAttribute("data-f2l-global-slot") === globalSlot);
+        });
+        renderF2LCards();
+        loadCaseIntoPreview(activeCase, globalSlot, false);
+      });
+    });
+
+    document.querySelectorAll("[data-f2l-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.getAttribute("data-f2l-filter") || "ALL";
+        document.querySelectorAll("[data-f2l-filter]").forEach(b => {
+          b.classList.toggle("btn-dark", b.getAttribute("data-f2l-filter") === activeFilter);
+        });
+        renderF2LCards();
+      });
+    });
+
+    loadCaseIntoPreview(activeCase, "FR", false);
+    renderF2LCards();
   }
 }
 

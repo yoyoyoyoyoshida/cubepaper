@@ -79,20 +79,283 @@ window.CUBE_DATA = {
     { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを左手前に置いて回します。", arrows: [[0,2],[2,8],[8,0],[1,7],[7,5],[5,1]] }
   ],
 
-  // Representative F2L Core & Advanced Patterns (IT化 / 基本41種体系)
+  // Full 41 SpeedCubeDB F2L Cases + Keyhole (4-slot FR/FL/BR/BL support)
   f2lCases: [
-    { id: "F2L-01", name: "F2L 01: 基本I型（右スロットイン）", group: "基本IT型 (01-04)", alg: "U R U' R'", backAlg: "U' R' U R (BR裏スロット)", desc: "コーナーとエッジが既に1×1×2のペア（I型）になっている状態。Uで逃がし、Rでスロットを上げ、U'で入れてR'で戻します。" },
-    { id: "F2L-02", name: "F2L 02: 基本I型（正面スロットイン）", group: "基本IT型 (01-04)", alg: "U' F' U F  (または y' U' R' U R / R' F R F')", backAlg: "U L U' L' (BL裏スロット)", desc: "F面側から入れるI型。持ち替えたくない場合はスレッジハンマー（R' F R F'）で入れるとEOも操作可能です。" },
-    { id: "F2L-03", name: "F2L 03: 基本T型（飛び込みイン）", group: "基本IT型 (01-04)", alg: "R U R'", backAlg: "R' U' R (BR裏スロット)", desc: "U面のコーナーとエッジの上面色が「違う色」で離れているT型。Rで迎えに行くと自動でペアリングされ3手で揃います。" },
-    { id: "F2L-04", name: "F2L 04: 基本T型（正面飛び込み）", group: "基本IT型 (01-04)", alg: "F' U' F  (または y' R' U' R)", backAlg: "L U L' (BL裏スロット)", desc: "F2L 03の対称形。F2Lの全41パターンは、すべてこの「01〜04のI型またはT型」に帰着させる（＝IT化）のが本質です！" },
-    { id: "F2L-05", name: "F2L 05: 上面同色・離れ → T化", group: "U面分離型 (05-16)", alg: "U' R U R' U2 R U' R'", backAlg: "U' R' U R U' R' U R (BR)", desc: "U面を向いている色が「同じ色」の時は、空きスロットを使ってコーナーを一旦下に隠してからエッジを動かすとI型・T型になります。" },
-    { id: "F2L-07", name: "F2L 07: 上面同色・遠距離 → I化", group: "U面分離型 (05-16)", alg: "U' R U2' R' U2 R U' R'", backAlg: "U' R' U2 R U' R' U R (BR)", desc: "コーナーを隠している間にU2でエッジを真上に連れてくると、綺麗なI型ペアが完成します。" },
-    { id: "F2L-17", name: "F2L 17: 白が上向き（U面）・くっつき", group: "白上向き型 (17-24)", alg: "R U2' R' U' R U R'", backAlg: "R' U2 R U R' U' R (BR)", desc: "コーナーの白が真上を向いている時は、「エッジの側面色とセンター色を合わせて横に倒し、その上にコーナーを被せる」とI型になります！" },
-    { id: "F2L-19", name: "F2L 19: 白が上向き・離れ（側面色一致）", group: "白上向き型 (17-24)", alg: "U R U2' R' U R U' R'", backAlg: "U' R' U2 R U' R' U R (BR)", desc: "エッジを奥に倒しながらコーナーを真上に乗せてI型ペアを作り、そのままスロットインします。" },
-    { id: "F2L-25", name: "F2L 25: コーナーがスロット内・エッジがU面", group: "スロット埋まり型 (25-36)", alg: "U' R' F R F' R U R'", backAlg: "R' U' R' U' R' U R U R", desc: "スレッジハンマーでエッジを巻き込みながらT型を作る高速手順。セクシー系でも処理可能です。" },
-    { id: "F2L-37", name: "F2L 37: 両方スロット内（エッジ反転）", group: "完全スロット内 (37-41)", alg: "R U' R' d R' U2 R U2' R' U R", backAlg: "R U2' R' U R U2' R' U F' U' F", desc: "コーナーは揃っているがエッジだけが反転している形。一度U面に出してIT化します。" },
-    { id: "F2L-38", name: "F2L 38: 両方スロット内（コーナーねじれ・同色）", group: "完全スロット内 (37-41)", alg: "R U R' U' R U2' R' U' R U R'", backAlg: "R U' R' U' R U R' U2 R U' R'", desc: "セクシームーブでU面に抜き出すと同時に、次のT型・I型への移行をノンストップで行います。" },
-    { id: "F2L-Adv1", name: "応用F2L: キーホール (Keyhole)", group: "上級テクニック", alg: "D R U R' D'", backAlg: "D' R' U' R D", desc: "隣の空きスロット（まだ揃っていないスロット）を利用し、D面をずらして3手（R U R'）でコーナーやエッジを直接差し込む中〜上級必須技術。" }
+    // --- 基本IT型 (01-04) ---
+    {
+      id: "F2L-01", num: "F2L 01", name: "基本I型（右スロットイン）", group: "基本IT型 (01-04)",
+      slots: { FR: "U R U' R'", FL: "U' L' U L", BR: "U' R' U R", BL: "U L U' L'" },
+      alts: { FR: ["R' F R F'"] },
+      alg: "U R U' R'", backAlg: "U' R' U R",
+      desc: "コーナーとエッジが揃ったI型ペアが上段にある基本形。スロットを引き上げてペアを落とし込みます。"
+    },
+    {
+      id: "F2L-02", num: "F2L 02", name: "基本I型（正面スロットイン）", group: "基本IT型 (01-04)",
+      slots: { FR: "U' F' U F", FL: "U F U' F'", BR: "y U R U' R'", BL: "y' U' L' U L" },
+      alts: { FR: ["y' U' R' U R", "R' F R F'"] },
+      alg: "U' F' U F", backAlg: "y U R U' R'",
+      desc: "白が正面側を向いたI型ペア。持ち替えなしの F系、または持ち替えて裏スロットへ入れる手順がよく使われます。"
+    },
+    {
+      id: "F2L-03", num: "F2L 03", name: "基本T型（正面飛び込み）", group: "基本IT型 (01-04)",
+      slots: { FR: "F' U' F", FL: "F U F'", BR: "y R U R'", BL: "y' L' U' L" },
+      alts: { FR: ["y' R' U' R"] },
+      alg: "F' U' F", backAlg: "y R U R'",
+      desc: "上面色が異色で離れたT型ペア。3手だけでペアを作りながらスロットへ収まります。"
+    },
+    {
+      id: "F2L-04", num: "F2L 04", name: "基本T型（右飛び込み）", group: "基本IT型 (01-04)",
+      slots: { FR: "R U R'", FL: "L' U' L", BR: "R' U' R", BL: "L U L'" },
+      alg: "R U R'", backAlg: "R' U' R",
+      desc: "F2Lで最もよく使う3手インサート。全41ケースはこの01〜04（I型／T型）へ帰着させるのが基本です。"
+    },
+
+    // --- U面分離型 (05-16) ---
+    {
+      id: "F2L-05", num: "F2L 05", name: "上面同色・離れ → T化", group: "U面分離型 (05-16)",
+      slots: { FR: "U' R U R' U2 R U' R'", FL: "U L' U' L U2 L' U L", BR: "U R' U' R U2 R' U R", BL: "U' L U L' U2 L U' L'" },
+      alg: "U' R U R' U2 R U' R'", backAlg: "U R' U' R U2 R' U R",
+      desc: "上面が同じ色のときはコーナーを一度下へ隠し、U2でエッジを離してからI型を作ります。"
+    },
+    {
+      id: "F2L-06", num: "F2L 06", name: "上面同色・離れ（白正面）", group: "U面分離型 (05-16)",
+      slots: { FR: "U' r U' R' U R U r'", FL: "U l' U L U' L' U' l", BR: "U r' U R U' R' U' r", BL: "U' l U' L' U L U l'" },
+      alts: { FR: ["y' U R' U' R U2' R' U R"] },
+      alg: "U' r U' R' U R U r'", backAlg: "U r' U R U' R' U' r",
+      desc: "ワイド回転（r / l）を使うと持ち替えなしで奥のペアリングから直接スロットインできます。"
+    },
+    {
+      id: "F2L-07", num: "F2L 07", name: "上面同色・遠距離 → I化", group: "U面分離型 (05-16)",
+      slots: { FR: "U' R U2' R' U2 R U' R'", FL: "U L' U2 L U2 L' U L", BR: "U R' U2 R U2 R' U R", BL: "U' L U2' L' U2 L U' L'" },
+      alg: "U' R U2' R' U2 R U' R'", backAlg: "U R' U2 R U2 R' U R",
+      desc: "コーナーを逃がしている間にU2でエッジを手前まで連れてきてI型ペアにまとめます。"
+    },
+    {
+      id: "F2L-08", num: "F2L 08", name: "上面同色・遠距離（白正面）", group: "U面分離型 (05-16)",
+      slots: { FR: "r' U2' R2 U R2' U r", FL: "l U2 L2 U' L2 U' l'", BR: "r U2 R2 U' R2 U' r'", BL: "l' U2 L2 U L2 U l" },
+      alts: { FR: ["y' U R' U2 R U2' R' U R"] },
+      alg: "r' U2' R2 U R2' U r", backAlg: "r U2 R2 U' R2 U' r'",
+      desc: "白が正面を向くケース07の対称形。r'始動の2-gen系手順なら持ち替え不要です。"
+    },
+    {
+      id: "F2L-09", num: "F2L 09", name: "上面異色・隣り合わせ", group: "U面分離型 (05-16)",
+      slots: { FR: "U' R U' R' U F' U' F", FL: "U L' U L U' F U F'", BR: "y U' R U' R' U F' U' F", BL: "y' U L' U L U' F U F'" },
+      alts: { FR: ["y' U R' U R U' R' U' R"] },
+      alg: "U' R U' R' U F' U' F", backAlg: "y U' R U' R' U F' U' F",
+      desc: "ペアを崩す位置にコーナーを落とし、反対側のエッジを合わせて正面からT型で入れます。"
+    },
+    {
+      id: "F2L-10", num: "F2L 10", name: "上面同色・すぐ近く（R U R'系）", group: "U面分離型 (05-16)",
+      slots: { FR: "U' R U R' U R U R'", FL: "U L' U' L U' L' U' L", BR: "U R' U' R U' R' U' R", BL: "U' L U L' U L U L'" },
+      alg: "U' R U R' U R U R'", backAlg: "U R' U' R U' R' U' R",
+      desc: "最初だけU'で逃がしてコーナーを抜きつつT型を作り、最後のR U R'で収める滑らかな手順です。"
+    },
+    {
+      id: "F2L-11", num: "F2L 11", name: "白横向き・くっつき逆向き（正面）", group: "U面分離型 (05-16)",
+      slots: { FR: "U' R U2' R' U F' U' F", FL: "U L' U2 L U' F U F'", BR: "U R' U2 R U' y R U R'", BL: "U' L U2' L' U y' L' U' L" },
+      alg: "U' R U2' R' U F' U' F", backAlg: "U R' U2 R U' y R U R'",
+      desc: "コーナーとエッジが逆向きでくっついている状態。一度U2で引き離してからT型にします。"
+    },
+    {
+      id: "F2L-12", num: "F2L 12", name: "白横向き・くっつき逆向き（右）", group: "U面分離型 (05-16)",
+      slots: { FR: "R' U2 R2 U R2' U R", FL: "L U2 L2 U' L2 U' L'", BR: "R U2 R2 U' R2 U' R'", BL: "L' U2 L2 U L2' U L" },
+      alts: { FR: ["R U' R' U R U' R' U2 R U' R'"] },
+      alg: "R' U2 R2 U R2' U R", backAlg: "R U2 R2 U' R2 U' R'",
+      desc: "RとUだけで完結する高速トリガー。BRスロットが空いていなくても問題なく使えます。"
+    },
+    {
+      id: "F2L-13", num: "F2L 13", name: "上面異色・くっつき（白正面）", group: "U面分離型 (05-16)",
+      slots: { FR: "y' U R' U R U' R' U' R", FL: "y U' L U' L' U L U L'", BR: "y U R U' R' U R U R'", BL: "y' U' L' U L U' L' U' L" },
+      alg: "y' U R' U R U' R' U' R", backAlg: "y U R U' R' U R U R'",
+      desc: "白が正面にありエッジと誤ってペア化されている形。y回転で裏/表スロットの位置を整えて分離します。"
+    },
+    {
+      id: "F2L-14", num: "F2L 14", name: "上面異色・くっつき（白右向き）", group: "U面分離型 (05-16)",
+      slots: { FR: "U' R U' R' U R U R'", FL: "U L' U L U' L' U' L", BR: "U R' U R U' R' U' R", BL: "U' L U' L' U L U L'" },
+      alg: "U' R U' R' U R U R'", backAlg: "U R' U R U' R' U' R",
+      desc: "U'で逃がした後にR U' R'でペアをバラし、UでT型に組んでR U R'で落とす定番手順です。"
+    },
+    {
+      id: "F2L-15", num: "F2L 15", name: "誤ペア分離（D面またはM列活用）", group: "U面分離型 (05-16)",
+      slots: { FR: "R' D' R U' R' D R U R U' R'", FL: "L D L' U L D' L' U' L' U L", BR: "R D R' U R D' R' U' R' U R", BL: "L' D' L U' L' D L U L U' L'" },
+      alts: { FR: ["R U R' U2 R U' R' U R U' R'"] },
+      alg: "R' D' R U' R' D R U R U' R'", backAlg: "R D R' U R D' R' U' R' U R",
+      desc: "コーナーとエッジがくっついているが向きが合わない形。D面を活用すると最小手数で分離・挿入できます。"
+    },
+    {
+      id: "F2L-16", num: "F2L 16", name: "白正面・上面異色・正面イン", group: "U面分離型 (05-16)",
+      slots: { FR: "R U' R' U2 F' U' F", FL: "L' U L U2 F U F'", BR: "R' U R U2' y R U R'", BL: "L U' L' U2 y' L' U' L" },
+      alg: "R U' R' U2 F' U' F", backAlg: "R' U R U2' y R U R'",
+      desc: "R U' R'でコーナーを外しながらエッジを反対へ送り、F' U' Fで一気に揃えます。"
+    },
+
+    // --- 白上向き型 (17-24) ---
+    {
+      id: "F2L-17", num: "F2L 17", name: "白が真上・くっつき（右揃え）", group: "白上向き型 (17-24)",
+      slots: { FR: "R U2' R' U' R U R'", FL: "L' U2 L U L' U' L", BR: "R' U2 R U R' U' R", BL: "L U2' L' U' L U L'" },
+      alg: "R U2' R' U' R U R'", backAlg: "R' U2 R U R' U' R",
+      desc: "白が真上のときは「エッジを横に倒し、U2で上にコーナーを被せる」とI型ペアになります。"
+    },
+    {
+      id: "F2L-18", num: "F2L 18", name: "白が真上・くっつき（奥側）", group: "白上向き型 (17-24)",
+      slots: { FR: "y' R' U2 R U R' U' R", FL: "y L U2' L' U' L U L'", BR: "y R U2' R' U' R U R'", BL: "y' L' U2 L U L' U' L" },
+      alg: "y' R' U2 R U R' U' R", backAlg: "y R U2' R' U' R U R'",
+      desc: "F2L 17の左右対称形。y'でエッジの位置を合わせれば同じR U2系のリズムで入ります。"
+    },
+    {
+      id: "F2L-19", num: "F2L 19", name: "白が真上・離れ（側面色一致）", group: "白上向き型 (17-24)",
+      slots: { FR: "U R U2' R' U R U' R'", FL: "U' L' U2 L U' L' U L", BR: "U' R' U2 R U' R' U R", BL: "U L U2' L' U L U' L'" },
+      alg: "U R U2' R' U R U' R'", backAlg: "U' R' U2 R U' R' U R",
+      desc: "エッジを奥へ倒しつつコーナーを真上に乗せ、綺麗なI型ペアでスロットインします。"
+    },
+    {
+      id: "F2L-20", num: "F2L 20", name: "白が真上・離れ（対称形）", group: "白上向き型 (17-24)",
+      slots: { FR: "y' U' R' U2 R U' R' U R", FL: "y U L U2' L' U L U' L'", BR: "y U' R U2' R' U R U' R'", BL: "y' U L' U2 L U' L' U L" },
+      alg: "y' U' R' U2 R U' R' U R", backAlg: "y U' R U2' R' U R U' R'",
+      desc: "F2L 19のミラー配置。持ち替えて同じU2系手順で素早くペアリングできます。"
+    },
+    {
+      id: "F2L-21", num: "F2L 21", name: "白が真上・すぐ近く（R面寄せ）", group: "白上向き型 (17-24)",
+      slots: { FR: "U2 R U R' U R U' R'", FL: "U2 L' U' L U' L' U L", BR: "U2 R' U' R U' R' U R", BL: "U2 L U L' U L U' L'" },
+      alg: "U2 R U R' U R U' R'", backAlg: "U2 R' U' R U' R' U R",
+      desc: "U2の後にR U R'でエッジを横へ引き出すと同時にコーナーをI型に合体させます。"
+    },
+    {
+      id: "F2L-22", num: "F2L 22", name: "白が真上・ワイド回転ショートカット", group: "白上向き型 (17-24)",
+      slots: { FR: "r U' r' U2 r U r'", FL: "l' U l U2 l' U' l", BR: "r' U r U2 r' U' r", BL: "l U' l' U2 l U l'" },
+      alts: { FR: ["y' U2 R' U' R U' R' U R"] },
+      alg: "r U' r' U2 r U r'", backAlg: "r' U r U2 r' U' r",
+      desc: "ワイド回転（r / l）を使った7手の超短縮手順。持ち替えなしでそのままスロットインできます。"
+    },
+    {
+      id: "F2L-23", num: "F2L 23", name: "白が真上・誤ペア（セクシー系）", group: "白上向き型 (17-24)",
+      slots: { FR: "R U R' U2 R U R' U' R U R'", FL: "L' U' L U2 L' U' L U L' U' L", BR: "R' U' R U2 R' U' R U R' U' R", BL: "L U L' U2 L U L' U' L U L'" },
+      alts: { FR: ["U2 R2 U2 R' U' R U' R2"] },
+      alg: "R U R' U2 R U R' U' R U R'", backAlg: "R' U' R U2 R' U' R U R' U' R",
+      desc: "コーナーとエッジが逆向きにくっついた状態から、R U R'で分離してT型で仕上げます。"
+    },
+    {
+      id: "F2L-24", num: "F2L 24", name: "白が真上・誤ペア（EO変換型）", group: "白上向き型 (17-24)",
+      slots: { FR: "F U R U' R' F' R U' R'", FL: "F' U' L' U L F L' U L", BR: "y R U R' U2 R U R' U' R U R'", BL: "y' L' U' L U2 L' U' L U L' U' L" },
+      alg: "F U R U' R' F' R U' R'", backAlg: "y R U R' U2 R U R' U' R U R'",
+      desc: "Fでエッジの向きを変えつつU R U' R'を絡め、そのままI型として差し込みます。"
+    },
+
+    // --- コーナーがスロット内 (25-30) ---
+    {
+      id: "F2L-25", num: "F2L 25", name: "角スロット内(白上)・辺がU面", group: "コーナーがスロット内 (25-30)",
+      slots: { FR: "U' R' F R F' R U R'", FL: "U L F' L' F L' U' L", BR: "y U' R' F R F' R U R'", BL: "y' U L F' L' F L' U' L" },
+      alg: "U' R' F R F' R U R'", backAlg: "y U' R' F R F' R U R'",
+      desc: "スレッジハンマー（R' F R F'）でエッジを巻き込みながらT型を作り3手で入れます。"
+    },
+    {
+      id: "F2L-26", num: "F2L 26", name: "角スロット内(白上)・辺が奥", group: "コーナーがスロット内 (25-30)",
+      slots: { FR: "U R U' R' U' F' U F", FL: "U' L' U L U F U' F'", BR: "U' R' U R y U R U' R'", BL: "U L U' L' y' U' L' U L" },
+      alg: "U R U' R' U' F' U F", backAlg: "U' R' U R y U R U' R'",
+      desc: "コーナーを抜きつつエッジの向きと位置を整え、最後に正面から差し込みます。"
+    },
+    {
+      id: "F2L-27", num: "F2L 27", name: "角スロット内(白右)・辺がU面", group: "コーナーがスロット内 (25-30)",
+      slots: { FR: "R U' R' U R U' R'", FL: "L' U L U' L' U L", BR: "R' U R U' R' U R", BL: "L U' L' U L U' L'" },
+      alg: "R U' R' U R U' R'", backAlg: "R' U R U' R' U R",
+      desc: "下段のねじれたコーナーを抜いてそのままI型に結合する超高速6手手順です。"
+    },
+    {
+      id: "F2L-28", num: "F2L 28", name: "角スロット内(白正面)・辺が奥", group: "コーナーがスロット内 (25-30)",
+      slots: { FR: "R U R' U' F R' F' R", FL: "L' U' L U F' L F L'", BR: "y R U R' U' F R' F' R", BL: "y' L' U' L U F' L F L'" },
+      alg: "R U R' U' F R' F' R", backAlg: "y R U R' U' F R' F' R",
+      desc: "セクシームーブ＋ヘッジスラマー（F R' F' R）で持ち替えなしに揃えます。"
+    },
+    {
+      id: "F2L-29", num: "F2L 29", name: "角スロット内(白正面)・辺が右", group: "コーナーがスロット内 (25-30)",
+      slots: { FR: "R' F R F' R' F R F'", FL: "L F' L' F L F' L' F", BR: "y R' F R F' R' F R F'", BL: "y' L F' L' F L F' L' F" },
+      alg: "R' F R F' R' F R F'", backAlg: "y R' F R F' R' F R F'",
+      desc: "ダブルスレッジハンマー。エッジのEOも同時に維持・反転できるため非常に実戦的です。"
+    },
+    {
+      id: "F2L-30", num: "F2L 30", name: "角スロット内(白右)・T化", group: "コーナーがスロット内 (25-30)",
+      slots: { FR: "R U R' U' R U R'", FL: "L' U' L U L' U' L", BR: "R' U' R U R' U' R", BL: "L U L' U' L U L'" },
+      alg: "R U R' U' R U R'", backAlg: "R' U' R U R' U' R",
+      desc: "セクシームーブ＋R U R' の2-gen 7手。全F2Lの中でも最速クラスの手順です。"
+    },
+
+    // --- エッジがスロット内 (31-36) ---
+    {
+      id: "F2L-31", num: "F2L 31", name: "辺スロット内(反転)・角が真上", group: "エッジがスロット内 (31-36)",
+      slots: { FR: "U' R' F R F' R U' R'", FL: "U L F' L' F L' U L", BR: "y U' R' F R F' R U' R'", BL: "y' U L F' L' F L' U L" },
+      alg: "U' R' F R F' R U' R'", backAlg: "y U' R' F R F' R U' R'",
+      desc: "中段で裏返ったエッジをスレッジハンマーで起こしつつ、そのままI型として入れます。"
+    },
+    {
+      id: "F2L-32", num: "F2L 32", name: "辺スロット内(正向き)・角が真上", group: "エッジがスロット内 (31-36)",
+      slots: { FR: "R U R' U' R U R' U' R U R'", FL: "L' U' L U L' U' L U L' U' L", BR: "R' U' R U R' U' R U R' U' R", BL: "L U L' U' L U L' U' L U L'" },
+      alg: "R U R' U' R U R' U' R U R'", backAlg: "R' U' R U R' U' R U R' U' R",
+      desc: "中段のエッジが正しい向きで入っている状態。トリプルセクシーで綺麗に収まります。"
+    },
+    {
+      id: "F2L-33", num: "F2L 33", name: "辺スロット内(正向き)・白右向き", group: "エッジがスロット内 (31-36)",
+      slots: { FR: "U' R U' R' U2 R U' R'", FL: "U L' U L U2 L' U L", BR: "U R' U R U2 R' U R", BL: "U' L U' L' U2 L U' L'" },
+      alg: "U' R U' R' U2 R U' R'", backAlg: "U R' U R U2 R' U R",
+      desc: "スロット内のエッジを一度抜きながらU面でI型ペアを作ってそのまま戻します。"
+    },
+    {
+      id: "F2L-34", num: "F2L 34", name: "辺スロット内(正向き)・白正面", group: "エッジがスロット内 (31-36)",
+      slots: { FR: "U R U R' U2 R U R'", FL: "U' L' U' L U2 L' U' L", BR: "U' R' U' R U2 R' U' R", BL: "U L U L' U2 L U L'" },
+      alg: "U R U R' U2 R U R'", backAlg: "U' R' U' R U2 R' U' R",
+      desc: "F2L 33の逆回転バージョン。2-genのみで持ち替えなし・高速に処理できます。"
+    },
+    {
+      id: "F2L-35", num: "F2L 35", name: "辺スロット内(反転)・白正面", group: "エッジがスロット内 (31-36)",
+      slots: { FR: "U' R U R' U F' U' F", FL: "U L' U' L U' F U F'", BR: "U R' U' R U' y R U R'", BL: "U' L U L' U y' L' U' L" },
+      alg: "U' R U R' U F' U' F", backAlg: "U R' U' R U' y R U R'",
+      desc: "エッジを抜き出した後に正面（または裏）からT型で流し込む標準的な処理です。"
+    },
+    {
+      id: "F2L-36", num: "F2L 36", name: "辺スロット内(反転)・白右向き", group: "エッジがスロット内 (31-36)",
+      slots: { FR: "U F' U' F U' R U R'", FL: "U' F U F' U L' U' L", BR: "y U F' U' F U' R U R'", BL: "y' U' F U F' U L' U' L" },
+      alg: "U F' U' F U' R U R'", backAlg: "y U F' U' F U' R U R'",
+      desc: "F面からエッジを押し出してU面上でT型を組み、R U R'で仕上げます。"
+    },
+
+    // --- 両方スロット内 (37-41) ---
+    {
+      id: "F2L-37", num: "F2L 37", name: "両方スロット内（エッジ反転）", group: "両方スロット内 (37-41)",
+      slots: { FR: "R U' R' d R' U2 R U2' R' U R", FL: "L' U L d' L U2 L' U2 L U' L'", BR: "R' U R d' R U2' R' U2 R U' R'", BL: "L U' L' d L' U2 L U2' L' U L" },
+      alg: "R U' R' d R' U2 R U2' R' U R", backAlg: "R' U R d' R U2' R' U2 R U' R'",
+      desc: "コーナーは揃っているがエッジだけが裏返っている形。d回転で視点を変えつつU2で処理します。"
+    },
+    {
+      id: "F2L-38", num: "F2L 38", name: "両方スロット内（白右・正辺）", group: "両方スロット内 (37-41)",
+      slots: { FR: "R U R' U' R U2' R' U' R U R'", FL: "L' U' L U L' U2 L U L' U' L", BR: "R' U' R U R' U2 R U R' U' R", BL: "L U L' U' L U2' L' U' L U L'" },
+      alg: "R U R' U' R U2' R' U' R U R'", backAlg: "R' U' R U R' U2 R U R' U' R",
+      desc: "白が右を向いてねじれている形。U2'で繋ぎながら2-genだけでノンストップ解決できます。"
+    },
+    {
+      id: "F2L-39", num: "F2L 39", name: "両方スロット内（白正面・正辺）", group: "両方スロット内 (37-41)",
+      slots: { FR: "R U' R' U R U2' R' U R U' R'", FL: "L' U L U' L' U2 L U' L' U L", BR: "R' U R U' R' U2 R U' R' U R", BL: "L U' L' U L U2' L' U L U' L'" },
+      alg: "R U' R' U R U2' R' U R U' R'", backAlg: "R' U R U' R' U2 R U' R' U R",
+      desc: "F2L 38のねじれ方向が逆のケース。こちらもRとU（LとU）だけで完結します。"
+    },
+    {
+      id: "F2L-40", num: "F2L 40", name: "両方スロット内（白右・反転辺）", group: "両方スロット内 (37-41)",
+      slots: { FR: "R U' R' F R U R' U' F' R U' R'", FL: "L' U L F' L' U' L U F L' U L", BR: "y R U' R' F R U R' U' F' R U' R'", BL: "y' L' U L F' L' U' L U F L' U L" },
+      alg: "R U' R' F R U R' U' F' R U' R'", backAlg: "y R U' R' F R U R' U' F' R U' R'",
+      desc: "コーナーとエッジの両方が向き違いで入っている最難関形。F系のフリップを絡めて一発処理します。"
+    },
+    {
+      id: "F2L-41", num: "F2L 41", name: "両方スロット内（白正面・反転辺）", group: "両方スロット内 (37-41)",
+      slots: { FR: "R U R' U' R U' R' U2 F' U' F", FL: "L' U' L U L' U L U2 F U F'", BR: "R' U' R U R' U R U2' y R U R'", BL: "L U L' U' L U' L' U2 y' L' U' L" },
+      alg: "R U R' U' R U' R' U2 F' U' F", backAlg: "R' U' R U R' U R U2' y R U R'",
+      desc: "セクシーでパーツを引き抜きながらT型の準備をして正面/裏から入れ直します。"
+    },
+
+    // --- 上級テクニック ---
+    {
+      id: "F2L-Adv1", num: "応用", name: "キーホール (Keyhole)", group: "上級テクニック",
+      slots: { FR: "D R U R' D'", FL: "D' L' U' L D", BR: "D' R' U' R D", BL: "D L U L' D'" },
+      alg: "D R U R' D'", backAlg: "D' R' U' R D",
+      desc: "隣の空きスロットを鍵穴として使い、D面をずらして3手（R U R'）で差し込む超短縮テクニックです。"
+    }
   ],
 
   // Famous Pattern Cube Recipes
