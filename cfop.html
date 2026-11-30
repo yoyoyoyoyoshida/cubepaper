@@ -154,69 +154,12 @@
             </div>
           </div>
 
-          <h4 style="margin:22px 0 10px;font-size:1.05rem;">F2L 全41ケース＋応用データベース（4スロット FR/FL/BR/BL 対応・3Dプレビュー）</h4>
+          <h4 style="margin:22px 0 10px;font-size:1.05rem;">F2L 全41ケース＋応用データベース（4スロット FR/FL/BR/BL 対応・各ケース3D再生付き）</h4>
           <p style="font-size:0.88rem;color:var(--text-secondary);">
-            SpeedCubeDB と同様に、すべてのケースで <strong>4つの挿入先スロット（FR 右手前 / FL 左手前 / BR 右奥 / BL 左奥）</strong> を切り替えながら、カード上の図解と下の3Dライブプレビューで動きを確認できます。
+            SpeedCubeDB と同様に、各ケースで <strong>4つの挿入先スロット（FR 右手前 / FL 左手前 / BR 右奥 / BL 左奥）</strong> を切り替えながら、その場の3Dキューブで1手ずつ動きを確認できます。
           </p>
 
-          <!-- Interactive 3D F2L Live Preview Panel -->
-          <div id="f2l-live-preview" class="f2l-preview-panel">
-            <div class="f2l-preview-stage">
-              <div class="f2l-preview-cube-wrap">
-                <div id="f2l-preview-viewport" class="cube-viewport"></div>
-              </div>
-              <div class="f2l-preview-slot-controls">
-                <div class="f2l-slot-map" aria-label="挿入先スロット位置図">
-                  <button type="button" class="f2l-slot-btn" data-f2l-preview-slot="BL" title="左奥 (Back-Left)">BL<br><span>左奥</span></button>
-                  <button type="button" class="f2l-slot-btn" data-f2l-preview-slot="BR" title="右奥 (Back-Right)">BR<br><span>右奥</span></button>
-                  <button type="button" class="f2l-slot-btn" data-f2l-preview-slot="FL" title="左手前 (Front-Left)">FL<br><span>左手前</span></button>
-                  <button type="button" class="f2l-slot-btn active" data-f2l-preview-slot="FR" title="右手前 (Front-Right)">FR<br><span>右手前</span></button>
-                </div>
-                <div class="f2l-preview-toggles">
-                  <label class="f2l-toggle-chip">
-                    <input type="checkbox" id="f2l-mask-toggle" checked>
-                    <span>上面(LL)をグレーマスク</span>
-                  </label>
-                  <label class="f2l-toggle-chip">
-                    <input type="checkbox" id="f2l-autocam-toggle" checked>
-                    <span>スロット側へカメラ回転</span>
-                  </label>
-                </div>
-              </div>
-              <span class="f2l-preview-hint">ドラッグで360度自由に視点を回せます</span>
-            </div>
-
-            <div class="f2l-preview-info">
-              <div class="f2l-preview-meta">
-                <span id="f2l-preview-num" class="sub-title-badge">F2L 01</span>
-                <span id="f2l-preview-group" class="glossary-cat-badge">基本IT型 (01-04)</span>
-                <span id="f2l-preview-slot-badge" class="f2l-slot-pill">挿入先：FR（右手前）</span>
-              </div>
-              <h4 id="f2l-preview-title" class="f2l-preview-title">基本I型（右スロットイン）</h4>
-              <p id="f2l-preview-desc" class="f2l-preview-desc"></p>
-
-              <div class="f2l-preview-alg-box">
-                <div class="f2l-preview-alg-row">
-                  <code id="f2l-preview-alg" class="f2l-preview-alg-code">U R U' R'</code>
-                  <button type="button" class="btn btn-sm" id="f2l-preview-copy">コピー</button>
-                </div>
-                <div id="f2l-preview-alts" class="f2l-preview-alts"></div>
-              </div>
-
-              <div class="f2l-preview-player-bar">
-                <div class="alg-transport-btns">
-                  <button type="button" class="alg-btn" id="f2l-prev" title="1手戻る">│◀</button>
-                  <button type="button" class="alg-btn play-btn" id="f2l-play" title="自動再生">▶</button>
-                  <button type="button" class="alg-btn" id="f2l-next" title="1手進む">▶│</button>
-                  <button type="button" class="alg-btn" id="f2l-reset" title="最初に戻す">↺</button>
-                </div>
-                <div id="f2l-speed-row" class="alg-speed-row"></div>
-              </div>
-              <div id="f2l-preview-pills" class="alg-step-pills"></div>
-            </div>
-          </div>
-
-          <!-- Global Slot Switcher & Category Filters -->
+          <!-- Global Slot Switcher, Mask Toggle & Category Filters -->
           <div class="f2l-toolbar">
             <div class="f2l-global-slots">
               <span class="f2l-toolbar-label">一覧の挿入スロット切替：</span>
@@ -224,6 +167,10 @@
               <button type="button" class="btn btn-sm" data-f2l-global-slot="FL">FL（左手前）</button>
               <button type="button" class="btn btn-sm" data-f2l-global-slot="BR">BR（右奥）</button>
               <button type="button" class="btn btn-sm" data-f2l-global-slot="BL">BL（左奥）</button>
+              <label class="f2l-toggle-chip" style="margin-left:auto;">
+                <input type="checkbox" id="f2l-mask-toggle" checked>
+                <span>上面(LL)をグレーマスク</span>
+              </label>
             </div>
             <div class="filter-bar" style="margin-bottom:0;">
               <button type="button" class="btn btn-sm btn-dark" data-f2l-filter="ALL">すべて表示 (42種)</button>
@@ -237,7 +184,7 @@
             </div>
           </div>
 
-          <div id="f2l-database-grid" class="alg-cards-grid"></div>
+          <div id="f2l-database-grid" class="f2l-list-grid"></div>
         </div>
 
         <!-- 5.3 OLL Database -->
