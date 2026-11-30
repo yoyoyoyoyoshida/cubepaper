@@ -3,80 +3,119 @@
    ========================================================================== */
 
 window.CUBE_DATA = {
-  // 2Look OLL & Full OLL 57 Cases
-  // uGrid: 9 elements (0..8) representing U face yellow orientation (1=Yellow, 0=Other)
-  // top/right/bottom/left: 3 elements each (0..2) indicating side yellow stickers
+  // 2Look EO (3) + Full OLL 57 Cases (SpeedCubeDB numbering & algs)
   ollCases: [
     // --- 2-Look Edge Orientation (EO) ---
-    { id: "EO-1", num: "EO 1", name: "L字型（時計の9時と12時）", category: "2Look-EO", alg: "f R U R' U' f'", setup: "f U R U' R' f'", desc: "黄色エッジがL字に並んでいる状態。L字を「左奥と左（9時と12時）」に向けて2層回しのfでセクシームーブを挟みます。", uGrid: [0,1,0, 1,1,0, 0,0,0], sides: { top:[0,0,0], right:[0,1,0], bottom:[0,1,0], left:[0,0,0] } },
-    { id: "EO-2", num: "EO 2", name: "直線型（横一文字）", category: "2Look-EO", alg: "F R U R' U' F'", setup: "F U R U' R' F'", desc: "黄色エッジが直線に並んでいる状態。直線を必ず「横向き」にしてF（1層回し）でセクシームーブを挟みます。", uGrid: [0,0,0, 1,1,1, 0,0,0], sides: { top:[0,1,0], right:[0,0,0], bottom:[0,1,0], left:[0,0,0] } },
-    { id: "EO-3", num: "EO 3", name: "ドット型（点のみ）", category: "2Look-EO", alg: "f R U R' U' f' U' F R U R' U' F'", setup: "F U R U' R' F' U f U R U' R' f'", desc: "黄色エッジが1つも上を向いていない状態。L字型の手順 → U' → 直線型の手順を連続で回すと一発で黄色十字が揃います。", uGrid: [0,0,0, 0,1,0, 0,0,0], sides: { top:[0,1,0], right:[0,1,0], bottom:[0,1,0], left:[0,1,0] } },
+    { id: "EO-1", num: "EO 1", name: "L字型（時計の9時と12時）", category: "2Look-EO", alg: "F U R U' R' F'", alts: ["f R U R' U' f'"], desc: "黄色エッジが9時と12時のL字に並んでいる状態。Fでセクシームーブの逆（U R U' R'）を挟むと一発で十字になります。" },
+    { id: "EO-2", num: "EO 2", name: "直線型（横一文字）", category: "2Look-EO", alg: "F R U R' U' F'", alts: [], desc: "黄色エッジが横一直線に並んでいる状態。Fをしてセクシームーブ（R U R' U'）を1回挟んで戻します。" },
+    { id: "EO-3", num: "EO 3", name: "ドット型（点のみ）", category: "2Look-EO", alg: "F R U R' U' F' f R U R' U' f'", alts: ["f R U R' U' f' U' F R U R' U' F'"], desc: "黄色エッジが1つも上を向いていないドット状態。直線型(F)と小L型(f)を連続で回すと一発で黄色十字になります。" },
 
-    // --- 十字OLL (OLL 21 - 27: 2-Look CO & Full OLL) ---
-    { id: "OLL-27", num: "OLL 27", name: "スーン (Sune)", category: "十字OLL (2Look必須)", alg: "R U R' U R U2' R'", setup: "R U2 R' U' R U' R'", desc: "黄色コーナーが1つだけ揃っており、左手前に置いたとき手前右側に黄色が見える形。最頻出かつ最重要の基本手順です。", uGrid: [0,1,0, 1,1,1, 1,1,0], sides: { top:[0,0,1], right:[0,0,1], bottom:[0,0,1], left:[0,0,0] } },
-    { id: "OLL-26", num: "OLL 26", name: "アンチスーン (Anti-Sune)", category: "十字OLL (2Look必須)", alg: "R U2' R' U' R U' R'", setup: "R U R' U R U2 R'", desc: "スーンの逆手順。揃っている1つの黄色コーナーを「右奥」に置いて回し始めます。", uGrid: [0,1,1, 1,1,1, 0,1,0], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,0,0], left:[1,0,0] } },
-    { id: "OLL-21", num: "OLL 21", name: "十字H (Cross H)", category: "十字OLL (2Look必須)", alg: "R U2' R' U' R U R' U' R U' R'", setup: "R U R' U R U' R' U R U2 R'", desc: "アンチスーンの4手目と5手目の間にセクシームーブを挟んだ手順。前後にヘッドライトが2組ある形です。", uGrid: [0,1,0, 1,1,1, 0,1,0], sides: { top:[1,0,1], right:[0,0,0], bottom:[1,0,1], left:[0,0,0] } },
-    { id: "OLL-22", num: "OLL 22", name: "十字π (Bruno / Pi)", category: "十字OLL (2Look必須)", alg: "R U2' R2' U' R2 U' R2' U2' R", setup: "R' U2 R2 U R2 U R2 U2 R'", desc: "左側にヘッドライト、右側は前後に黄色が開いている形。<RU>のみで超高速に回せます。", uGrid: [0,1,0, 1,1,1, 0,1,0], sides: { top:[0,0,1], right:[0,0,0], bottom:[0,0,1], left:[1,0,1] } },
-    { id: "OLL-23", num: "OLL 23", name: "十字U (Headlights)", category: "十字OLL (2Look必須)", alg: "R2 D R' U2 R D' R' U2 R'", setup: "R U2 R D R' U2 R D' R2", desc: "黄色コーナーが2つ揃い、手前にヘッドライトがある形。DやD'は左手の薬指で回すとスムーズです。", uGrid: [1,1,1, 1,1,1, 0,1,0], sides: { top:[0,0,0], right:[0,0,0], bottom:[1,0,1], left:[0,0,0] } },
-    { id: "OLL-24", num: "OLL 24", name: "十字T (Chameleon)", category: "十字OLL (2Look必須)", alg: "r U R' U' r' F R F'", setup: "F R' F' r U R U' r'", desc: "右側2つのコーナーが揃い、左側の黄色が前後に向いているT字形。1〜7手目は十字Lの2〜8手目と共通です。", uGrid: [0,1,1, 1,1,1, 0,1,1], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,0,0], left:[0,0,0] } },
-    { id: "OLL-25", num: "OLL 25", name: "十字L (Bowtie)", category: "十字OLL (2Look必須)", alg: "F' r U R' U' r' F R", setup: "R' F' r U R U' r' F", desc: "対角の2コーナーが揃っている蝶ネクタイ形。2〜8手目は十字Tの1〜7手目と全く同じ構造です。", uGrid: [1,1,0, 1,1,1, 0,1,1], sides: { top:[0,0,1], right:[0,0,0], bottom:[0,0,0], left:[0,0,1] } },
+    // --- 十字OLL (OLL 21-27: 2-Look CO 必須) ---
+    { id: "OLL-27", num: "OLL 27", name: "スーン (Sune)", category: "十字OLL (21-27)", alg: "R U R' U R U2' R'", alts: [], desc: "黄色コーナーが1つだけ揃っており、左手前に置いたとき手前右側に黄色が見える最頻出・最重要の基本手順です。" },
+    { id: "OLL-26", num: "OLL 26", name: "アンチスーン (Anti-Sune)", category: "十字OLL (21-27)", alg: "R U2' R' U' R U' R'", alts: ["y R' U' R U' R' U2 R"], desc: "スーンの逆手順。揃っている1つの黄色コーナーを右奥に置いて回し始めます。" },
+    { id: "OLL-21", num: "OLL 21", name: "十字H (Cross H)", category: "十字OLL (21-27)", alg: "R U2' R' U' R U R' U' R U' R'", alts: ["R U R' U R U' R' U R U2' R'"], desc: "前後にヘッドライトが2組あるH形。ダブルスーン構造で<RU>のみ高速に回せます。" },
+    { id: "OLL-22", num: "OLL 22", name: "十字π (Pi / Bruno)", category: "十字OLL (21-27)", alg: "R U2' R2' U' R2 U' R2' U2' R", alts: [], desc: "左側にヘッドライト、右側は前後に黄色が開いている形。<RU>のみで滑らかに繋がります。" },
+    { id: "OLL-23", num: "OLL 23", name: "十字U (Headlights)", category: "十字OLL (21-27)", alg: "R2 D R' U2 R D' R' U2 R'", alts: ["R2' D' R U2 R' D R U2 R"], desc: "手前にヘッドライトが1組ある形。D/D'を左薬指で弾くRUD手順が主流です。" },
+    { id: "OLL-24", num: "OLL 24", name: "十字T (Chameleon)", category: "十字OLL (21-27)", alg: "r U R' U' r' F R F'", alts: [], desc: "右側2コーナーが揃い、左側の黄色が前後に開いた形。ワイドrを使った8手手順です。" },
+    { id: "OLL-25", num: "OLL 25", name: "十字L (Bowtie)", category: "十字OLL (21-27)", alg: "F' r U R' U' r' F R", alts: [], desc: "対角の2コーナーが揃っている蝶ネクタイ形。OLL 24の2〜8手目と共通構造です。" },
 
-    // --- 主要 Full OLL 代表パターン ---
-    { id: "OLL-33", num: "OLL 33", name: "T型 (セクシー＋スレッジ)", category: "T型・P型・C型", alg: "R U R' U' R' F R F'", setup: "F R' F' R U R U' R'", desc: "セクシームーブ（R U R' U'）の直後にスレッジハンマー（R' F R F'）を繋げるだけ！Tパーム・Yパームの構成要素でもあります。", uGrid: [0,0,1, 1,1,1, 0,0,1], sides: { top:[1,1,0], right:[0,0,0], bottom:[1,1,0], left:[0,0,0] } },
-    { id: "OLL-45", num: "OLL 45", name: "T型 (FセクシーF')", category: "T型・P型・C型", alg: "F R U R' U' F'", setup: "F U R U' R' F'", desc: "2Lookの直線型と全く同じ6手手順！左側にヘッドライトがあるT字型はこの手順で1発完成します。", uGrid: [0,0,1, 1,1,1, 0,0,1], sides: { top:[0,1,0], right:[0,0,0], bottom:[0,1,0], left:[1,0,1] } },
-    { id: "OLL-44", num: "OLL 44", name: "P型 (fセクシーf')", category: "T型・P型・C型", alg: "f R U R' U' f'", setup: "f U R U' R' f'", desc: "2LookのL字型と同じ6手手順！P型のブロックを左側に置いてfでセクシームーブを挟みます。", uGrid: [1,1,0, 1,1,0, 1,0,0], sides: { top:[0,0,1], right:[0,1,1], bottom:[0,1,0], left:[0,0,0] } },
-    { id: "OLL-31", num: "OLL 31", name: "P型 (逆P・R' U' F)", category: "T型・P型・C型", alg: "R' U' F U R U' R' F' R", setup: "R' F R U R' U' F' U R", desc: "右側にブロックがあるP型。R' U' からF面を挟んで回しやすい9手手順です。", uGrid: [0,1,1, 0,1,1, 0,0,1], sides: { top:[1,0,0], right:[0,0,0], bottom:[0,1,0], left:[1,1,0] } },
-    { id: "OLL-32", num: "OLL 32", name: "P型 (SスライスP)", category: "T型・P型・C型", alg: "S R U R' U' R' F R f'", setup: "f R' F' R U R U' R' S'", desc: "セクシームーブ＋スレッジハンマーをS列で挟んだ超高速手順です。", uGrid: [1,1,0, 1,1,0, 1,0,0], sides: { top:[0,0,0], right:[1,1,0], bottom:[0,1,1], left:[0,0,0] } },
-    { id: "OLL-34", num: "OLL 34", name: "C型 (City)", category: "T型・P型・C型", alg: "R U R2' U' R' F R U R U' F'", setup: "F U R' U' R' F' R U R2 U' R'", desc: "横一文字と手前2コーナーが揃ったC字型。", uGrid: [0,0,0, 1,1,1, 1,0,1], sides: { top:[1,1,1], right:[0,0,0], bottom:[0,1,0], left:[0,0,0] } },
-    { id: "OLL-46", num: "OLL 46", name: "C型 (Seein' Headlights)", category: "T型・P型・C型", alg: "R' U' R' F R F' U R", setup: "R' U' F R' F' R U R", desc: "左側に3連バー、右側にヘッドライトがあるC字型。スレッジハンマーを挟むだけの8手手順です。", uGrid: [1,1,0, 0,1,0, 1,1,0], sides: { top:[0,0,0], right:[1,1,1], bottom:[0,0,0], left:[0,1,0] } },
-    { id: "OLL-37", num: "OLL 37", name: "フィッシュ (Mounted Fish)", category: "フィッシュ・スクエア", alg: "F R U' R' U' R U R' F'", setup: "F R U' R' U R U R' F'", desc: "Tパームの後半・Yパームの前半に登場する超重要9手手順。2×2ブロックを左手前に置いて回します。", uGrid: [1,1,0, 1,1,0, 0,0,1], sides: { top:[0,0,1], right:[0,1,0], bottom:[1,1,0], left:[0,0,0] } },
-    { id: "OLL-35", num: "OLL 35", name: "フィッシュ (Fish Salad)", category: "フィッシュ・スクエア", alg: "R U2' R2' F R F' R U2' R'", setup: "R U2 R' F R' F' R2 U2 R'", desc: "対角コーナーとL字エッジの魚型。スレッジハンマーを挟んで軽快に回せます。", uGrid: [1,0,0, 0,1,1, 0,1,1], sides: { top:[0,1,1], right:[0,0,0], bottom:[1,0,0], left:[0,1,0] } },
-    { id: "OLL-05", num: "OLL 05", name: "スクエア (左ファットアンチスーン)", category: "フィッシュ・スクエア", alg: "r' U2' R U R' U r", setup: "r' U' R U' R' U2 r", desc: "2×2の正方形ブロックがあるスクエア型。2層回しのアンチスーン系でわずか7手で揃います。", uGrid: [0,0,0, 0,1,1, 0,1,1], sides: { top:[1,1,1], right:[0,0,0], bottom:[1,0,0], left:[0,1,0] } },
-    { id: "OLL-06", num: "OLL 06", name: "スクエア (ファットアンチスーン)", category: "フィッシュ・スクエア", alg: "r U2' R' U' R U' r'", setup: "r U R' U R U2 r'", desc: "アンチスーンの最初と最後のRを2層回し(r)に変えただけの手順です。", uGrid: [0,1,1, 0,1,1, 0,0,0], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,1,1], left:[0,1,0] } },
-    { id: "OLL-07", num: "OLL 07", name: "サンダー (ファットスーン)", category: "サンダー・小L型", alg: "r U R' U R U2' r'", setup: "r U2 R' U' R U' r'", desc: "スーンの最初と最後のRを2層回し(r)に変えただけの7手手順。イナズマ（サンダー）型の代表格です。", uGrid: [0,1,0, 1,1,0, 1,0,0], sides: { top:[0,0,1], right:[0,1,1], bottom:[0,1,1], left:[0,0,0] } },
-    { id: "OLL-08", num: "OLL 08", name: "サンダー (左ファットスーン)", category: "サンダー・小L型", alg: "l' U' L U' L' U2' l", setup: "l' U2 L U L' U l", desc: "OLL 07の左右ミラー手順。y2持ち替えから r' U' R U' R' U2 r で回すのも人気です。", uGrid: [0,1,0, 0,1,1, 0,0,1], sides: { top:[1,0,0], right:[0,0,0], bottom:[1,1,0], left:[1,1,0] } },
-    { id: "OLL-48", num: "OLL 48", name: "小L型 (FダブルセクシーF')", category: "サンダー・小L型", alg: "F R U R' U' R U R' U' F'", setup: "F U R U' R' U R U' R' F'", desc: "Fをしてセクシームーブを2回連続で回してF'で戻すだけの超簡単な小L型手順。", uGrid: [0,1,0, 0,1,1, 0,0,0], sides: { top:[1,0,0], right:[1,0,0], bottom:[1,1,1], left:[0,1,0] } },
-    { id: "OLL-28", num: "OLL 28", name: "アロー(↑)型 (Stealth)", category: "全コーナー完成型", alg: "r U R' U' M U R U' R'", setup: "R U R' U' M' U R U' r'", desc: "4つのコーナーがすべて既に揃っており、エッジ2つだけが反転している矢印型。", uGrid: [1,1,1, 1,1,0, 1,0,1], sides: { top:[0,0,0], right:[0,1,0], bottom:[0,1,0], left:[0,0,0] } },
-    { id: "OLL-57", num: "OLL 57", name: "H型 (Mummy)", category: "全コーナー完成型", alg: "R U R' U' M' U R U' r'", setup: "r U R' U' M U R U' R'", desc: "4つのコーナーが揃い、前後2つのエッジが反転しているH字型。OLL 28の逆手順です。", uGrid: [1,0,1, 1,1,1, 1,0,1], sides: { top:[0,1,0], right:[0,0,0], bottom:[0,1,0], left:[0,0,0] } },
-    { id: "OLL-01", num: "OLL 01", name: "ピュアドット (Runway)", category: "全コーナー完成型", alg: "R U2' R2' F R F' U2' R' F R F'", setup: "R U2 R2 F R F' U2 R' F R F'", desc: "U面にセンターしか黄色がない完全ドット型。スレッジハンマーを2回組み合わせたリズムで回せます。", uGrid: [0,0,0, 0,1,0, 0,0,0], sides: { top:[0,1,0], right:[1,1,1], bottom:[0,1,0], left:[1,1,1] } },
-    { id: "OLL-02", num: "OLL 02", name: "ピュアドット (Zamboni)", category: "全コーナー完成型", alg: "F R U R' U' F' f R U R' U' f'", setup: "f U R U' R' f' F U R U' R' F'", desc: "FセクシーF' と fセクシーf' を連続で繋げるだけの超覚えやすいドットOLLです。", uGrid: [0,0,0, 0,1,0, 0,0,0], sides: { top:[0,1,1], right:[0,1,0], bottom:[0,1,1], left:[1,1,1] } },
-    { id: "OLL-20", num: "OLL 20", name: "X型ドット (Checkers)", category: "全コーナー完成型", alg: "r' R U R U R' U' M2' U R U' r'", setup: "r' R U R U R' U' M2 U R U' r'", desc: "コーナー4つがすべて揃い、エッジ4つがすべて反転しているX字型。出現確率は1/216と最もレアです。", uGrid: [1,0,1, 0,1,0, 1,0,1], sides: { top:[0,1,0], right:[0,1,0], bottom:[0,1,0], left:[0,1,0] } }
+    // --- ドット型 (01-04, 17-20) ---
+    { id: "OLL-01", num: "OLL 01", name: "ドット (Runway)", category: "ドット型 (01-04,17-20)", alg: "R U2' R2' F R F' U2' R' F R F'", alts: [], desc: "上面の黄色がセンターのみ＋左右に3連バーがある完全ドット型。スレッジハンマーを2回組み合わせて回します。" },
+    { id: "OLL-02", num: "OLL 02", name: "ドット (Zamboni)", category: "ドット型 (01-04,17-20)", alg: "F R U R' U' F' f R U R' U' f'", alts: ["r U r' U2 r U2' R' U2 R U' r'"], desc: "FセクシーF' と fセクシーf' を繋げるだけの覚えやすいドット手順。ワイド回転の別解も高速です。" },
+    { id: "OLL-03", num: "OLL 03", name: "ドット (Anti-Mouse)", category: "ドット型 (01-04,17-20)", alg: "f R U R' U' f' U' F R U R' U' F'", alts: ["r' R2 U R' U r U2' r' U M'"], desc: "fセクシーf' のあとU'を挟んでFセクシーF'。上級者向けのr' R2始動MU系も人気です。" },
+    { id: "OLL-04", num: "OLL 04", name: "ドット (Mouse)", category: "ドット型 (01-04,17-20)", alg: "f R U R' U' f' U F R U R' U' F'", alts: ["M U' r U2' r' U' R U' R' M'"], desc: "OLL 03のミラー配置。間のUを逆向きにするだけで処理できます。" },
+    { id: "OLL-17", num: "OLL 17", name: "斜めドット (Slash / Diagonal)", category: "ドット型 (01-04,17-20)", alg: "R U R' U R' F R F' U2' R' F R F'", alts: ["F R' F' R2 r' U R U' R' U' M'"], desc: "対角2コーナーだけ黄色のドット形。スレッジハンマーを2回絡めて一気に揃えます。" },
+    { id: "OLL-18", num: "OLL 18", name: "ドット (Crown)", category: "ドット型 (01-04,17-20)", alg: "r U R' U R U2' r2' U' R U' R' U2' r", alts: ["R U2' R2' F R F' U2' M' U R U' r'"], desc: "手前（奥）にヘッドライトが1つあるドット型。ワイドスーンとワイドアンチスーンが連結した手順です。" },
+    { id: "OLL-19", num: "OLL 19", name: "ドット (Bunny)", category: "ドット型 (01-04,17-20)", alg: "r' R U R U R' U' M' R' F R F'", alts: ["M U R U R' U' M' R' F R F'"], desc: "隣接2コーナーが揃ったドット型。M'でセンターをずらしながらスレッジハンマーに繋ぎます。" },
+    { id: "OLL-20", num: "OLL 20", name: "X型ドット (Checkers)", category: "ドット型 (01-04,17-20)", alg: "r' R U R U R' U' M2' U R U' r'", alts: ["S' R U R' S U' M' U R U' r'"], desc: "コーナー4つがすべて揃いエッジ4つが反転しているX字型。出現率1/216のレアケースです。" },
+
+    // --- T型・P型・C型 (31-34, 44-46) ---
+    { id: "OLL-33", num: "OLL 33", name: "T型 (セクシー＋スレッジ)", category: "T型・P型・C型", alg: "R U R' U' R' F R F'", alts: [], desc: "セクシームーブ＋スレッジハンマーの8手。T/Yパームの後半・前半そのものなので最優先で覚えるべき手順です。" },
+    { id: "OLL-45", num: "OLL 45", name: "T型 (FセクシーF')", category: "T型・P型・C型", alg: "F R U R' U' F'", alts: [], desc: "左側にヘッドライトがあるT型。2Lookの直線型と全く同じ6手手順で1発完成します。" },
+    { id: "OLL-44", num: "OLL 44", name: "P型 (fセクシーf')", category: "T型・P型・C型", alg: "f R U R' U' f'", alts: ["F U R U' R' F'"], desc: "Pブロックを右または手前に置いた6手手順。fセクシーf' は2Look EOでも使う鉄板ムーブです。" },
+    { id: "OLL-43", num: "OLL 43", name: "P型 (左f'逆セクシーf)", category: "T型・P型・C型", alg: "f' L' U' L U f", alts: ["F' U' L' U L F"], desc: "OLL 44の左右対称形。左手人差し指・親指のf'トリガーで素早く回せます。" },
+    { id: "OLL-31", num: "OLL 31", name: "P型 (Couch / 逆P)", category: "T型・P型・C型", alg: "R' U' F U R U' R' F' R", alts: [], desc: "右側にPブロックがあり手前横に黄色が出ている形。R' U' F 始動の9手で綺麗に揃います。" },
+    { id: "OLL-32", num: "OLL 32", name: "P型 (SスライスP)", category: "T型・P型・C型", alg: "S R U R' U' R' F R f'", alts: ["R U B' U' R' U R B R'"], desc: "OLL 31のミラー形。Sスライスを使う手順とRUB手順の両方が有名です。" },
+    { id: "OLL-34", num: "OLL 34", name: "C型 (City)", category: "T型・P型・C型", alg: "R U R2' U' R' F R U R U' F'", alts: [], desc: "C型で両サイドに1つずつ黄色が見える形。F系にスムーズに繋がる11手手順です。" },
+    { id: "OLL-46", num: "OLL 46", name: "C型 (Seein' Headlights)", category: "T型・P型・C型", alg: "R' U' R' F R F' U R", alts: [], desc: "左に3連バー・右にヘッドライトがあるC型。スレッジハンマーをUとR'で挟む8手手順です。" },
+
+    // --- フィッシュ・スクエア (05-06, 09-10, 35, 37) ---
+    { id: "OLL-37", num: "OLL 37", name: "フィッシュ (Mounted Fish)", category: "フィッシュ・スクエア", alg: "F R U' R' U' R U R' F'", alts: ["F R' F' R U R U' R'"], desc: "Yパームの前半に登場する超重要手順。2×2ブロックを左上に置いて回します。" },
+    { id: "OLL-35", num: "OLL 35", name: "フィッシュ (Fish Salad)", category: "フィッシュ・スクエア", alg: "R U2' R2' F R F' R U2' R'", alts: [], desc: "対角コーナーとL字エッジが繋がった魚型。スレッジハンマー＋R U2 R' のリズムで回せます。" },
+    { id: "OLL-09", num: "OLL 09", name: "フィッシュ (Kite)", category: "フィッシュ・スクエア", alg: "R U R' U' R' F R2 U R' U' F'", alts: [], desc: "角1つ＋L字エッジの凧型。OLL 33の途中からR2に繋げてF'で締める定番手順です。" },
+    { id: "OLL-10", num: "OLL 10", name: "フィッシュ (Anti-Kite)", category: "フィッシュ・スクエア", alg: "R U R' U R' F R F' R U2' R'", alts: [], desc: "OLL 09の左右対称形。スーンの動きの途中にスレッジハンマーを挟んだ構造です。" },
+    { id: "OLL-05", num: "OLL 05", name: "スクエア (左ファットアンチスーン)", category: "フィッシュ・スクエア", alg: "r' U2' R U R' U r", alts: [], desc: "2×2正方形ブロックがあるスクエア型。わずか7手の2-genワイド回転で完了します。" },
+    { id: "OLL-06", num: "OLL 06", name: "スクエア (ファットアンチスーン)", category: "フィッシュ・スクエア", alg: "r U2' R' U' R U' r'", alts: [], desc: "OLL 05の前後対称形。アンチスーンの最初と最後をr/r'に変えただけの手順です。" },
+
+    // --- サンダー・小L型 (07-08, 11-12, 47-50, 53-54) ---
+    { id: "OLL-07", num: "OLL 07", name: "サンダー (ファットスーン)", category: "サンダー・小L型", alg: "r U R' U R U2' r'", alts: [], desc: "スーンの最初と最後をワイド回転(r/r')にしただけの7手。イナズマ型の基本です。" },
+    { id: "OLL-08", num: "OLL 08", name: "サンダー (左ファットスーン)", category: "サンダー・小L型", alg: "l' U' L U' L' U2' l", alts: ["r' U' R U' R' U2' r"], desc: "OLL 07のミラー形。左手ワイド(l)または持ち替えなしのr'始動どちらも人気です。" },
+    { id: "OLL-11", num: "OLL 11", name: "ビッグサンダー (Downstairs)", category: "サンダー・小L型", alg: "r' R2 U R' U R U2' R' U M'", alts: ["r U R' U R' F R F' R U2' r'"], desc: "イナズマに角が1つ付いた形。M'戻し手順またはワイドOLL10系どちらも高速です。" },
+    { id: "OLL-12", num: "OLL 12", name: "ビッグサンダー (Upstairs)", category: "サンダー・小L型", alg: "M' R' U' R U' R' U2' R U' M", alts: ["F R U R' U' F' U F R U R' U' F'"], desc: "OLL 11のミラー形。初心者向けにF系2連続手順も覚えやすくて人気です。" },
+    { id: "OLL-47", num: "OLL 47", name: "小L型 (Anti-Breakneck)", category: "サンダー・小L型", alg: "F' L' U' L U L' U' L U F", alts: ["R' U' R' F R F' R' F R F' U R"], desc: "左手ダブルセクシーをF'で挟む形。右利きならダブルスレッジ別解も超高速です。" },
+    { id: "OLL-48", num: "OLL 48", name: "小L型 (Breakneck)", category: "サンダー・小L型", alg: "F R U R' U' R U R' U' F'", alts: [], desc: "Fをしてセクシームーブ2回→F'で戻すだけの超定番小L型手順です。" },
+    { id: "OLL-49", num: "OLL 49", name: "小L型 (Right back squeezy)", category: "サンダー・小L型", alg: "r U' r2' U r2 U r2' U' r", alts: [], desc: "rとUだけでリズミカルに回せる2-gen小L型手順（9手）。" },
+    { id: "OLL-50", num: "OLL 50", name: "小L型 (Right front squeezy)", category: "サンダー・小L型", alg: "r' U r2 U' r2' U' r2 U r'", alts: [], desc: "OLL 49の前後対称形。r'から同じ2-genリズムで一気に揃います。" },
+    { id: "OLL-53", num: "OLL 53", name: "小L型 (Frying Pan)", category: "サンダー・小L型", alg: "l' U' L U' L' U L U' L' U2' l", alts: ["r' U2' R U R' U' R U R' U r"], desc: "左側に3連バーがある小L型。ワイドダブルセクシー系(r')も非常に回しやすいです。" },
+    { id: "OLL-54", num: "OLL 54", name: "小L型 (Anti-Frying Pan)", category: "サンダー・小L型", alg: "r U R' U R U' R' U R U2' r'", alts: [], desc: "OLL 53のミラー形。H型OLL(21)の最初と最後をワイド(r/r')にした構造です。" },
+
+    // --- ビッグL・W型・I型 (36, 38-40, 51-52, 55-56) ---
+    { id: "OLL-39", num: "OLL 39", name: "ビッグL (Fung)", category: "ビッグL・W型・I型", alg: "L F' L' U' L U F U' L'", alts: ["f' L F L' U' L' U L S"], desc: "対角2コーナー＋L字エッジのビッグL型。左手F'スレッジ系の定番手順です。" },
+    { id: "OLL-40", num: "OLL 40", name: "ビッグL (Anti-Fung)", category: "ビッグL・W型・I型", alg: "R' F R U R' U' F' U R", alts: [], desc: "OLL 39の右手ミラー。OLL 46の向き違いで、右手で非常に回しやすく人気です。" },
+    { id: "OLL-36", num: "OLL 36", name: "W型 (Sea-Mew)", category: "ビッグL・W型・I型", alg: "L' U' L U' L' U L U L F' L' F", alts: ["R U R' F' R U R' U' R' F R U' R' F R F'"], desc: "W字形の階段パターン。左手LU＋F系、またはJbパーム＋スレッジ系の別解があります。" },
+    { id: "OLL-38", num: "OLL 38", name: "W型 (Mario)", category: "ビッグL・W型・I型", alg: "R U R' U R U' R' U' R' F R F'", alts: [], desc: "OLL 36のミラー形。スーンの前半からスレッジハンマーに直結する高速RUF手順です。" },
+    { id: "OLL-51", num: "OLL 51", name: "I型 (Bottlecap)", category: "ビッグL・W型・I型", alg: "f R U R' U' R U R' U' f'", alts: ["F U R U' R' U R U' R' F'"], desc: "横一文字エッジのI型で片側にヘッドライト・反対側に外向きコーナーがある形。fダブルセクシーf'で完了です。" },
+    { id: "OLL-52", num: "OLL 52", name: "I型 (Rice Cooker)", category: "ビッグL・W型・I型", alg: "R U R' U R d' R U' R' F'", alts: ["R' F' U' F U' R U R' U R"], desc: "左側に3連バーがあるI型。d'で繋ぐ手順とR' F'始動の10手手順の両方がよく使われます。" },
+    { id: "OLL-55", num: "OLL 55", name: "I型 (Highway)", category: "ビッグL・W型・I型", alg: "R U2' R2' U' R U' R' U2' F R F'", alts: ["r U2' R' U' R2 r' U R' U' r U' r'"], desc: "両サイドに3連バーが向かい合うI型。ワイドrを使ったMU系も人気です。" },
+    { id: "OLL-56", num: "OLL 56", name: "I型 (Streetlights)", category: "ビッグL・W型・I型", alg: "r U r' U R U' R' U R U' R' r U' r'", alts: ["r' U' r U' R' U R U' R' U R r' U r"], desc: "両サイドにヘッドライトがあるI型。r U r' で開いてセクシー2回→閉じるだけ！" },
+
+    // --- ナイト・アロー・Awkward (13-16, 28-30, 41-42, 57) ---
+    { id: "OLL-13", num: "OLL 13", name: "ナイト (Gun)", category: "ナイト・アロー・Awkward", alg: "F U R U' R2' F' R U R U' R'", alts: ["r U' r' U' r U r' F' U F"], desc: "桂馬（ナイト）形の代表的なF系手順。11手でスムーズに回ります。" },
+    { id: "OLL-14", num: "OLL 14", name: "ナイト (Anti-Gun)", category: "ナイト・アロー・Awkward", alg: "R' F R U R' F' R F U' F'", alts: [], desc: "OLL 13のミラー。ヘッジスラマーの変形からF U' F' で締めます。" },
+    { id: "OLL-15", num: "OLL 15", name: "ナイト (Squeegee)", category: "ナイト・アロー・Awkward", alg: "l' U' l L' U' L U l' U l", alts: ["r' U' r R' U' R U r' U r"], desc: "小ブロック付きナイト形。ワイド回転l'/r'で9手処理できます。" },
+    { id: "OLL-16", num: "OLL 16", name: "ナイト (Anti-Squeegee)", category: "ナイト・アロー・Awkward", alg: "r U r' R U R' U' r U' r'", alts: [], desc: "OLL 15のミラー。r U r' と R U R' U' を組み合わせた9手手順です。" },
+    { id: "OLL-29", num: "OLL 29", name: "Awkward (Spotted Chameleon)", category: "ナイト・アロー・Awkward", alg: "r2' D' r U r' D r2 U' r' U' r", alts: ["R U R' U' R U' R' F' U' F R U R'"], desc: "非対称なAwkward形。ワイドr2 D'のRUD手順またはセクシー＋F系で解けます。" },
+    { id: "OLL-30", num: "OLL 30", name: "Awkward (Anti-Spotted Chameleon)", category: "ナイト・アロー・Awkward", alg: "r' D' r U' r' D r2 U' r' U r U r'", alts: ["F R' F R2 U' R' U' R U R' F2"], desc: "OLL 29のミラー。F2で終わるF R' F系も非常に有名です。" },
+    { id: "OLL-41", num: "OLL 41", name: "Awkward (Dalmatian)", category: "ナイト・アロー・Awkward", alg: "R U R' U R U2' R' F R U R' U' F'", alts: [], desc: "スーンを回してからそのままFセクシーF' を繋げるだけの覚えやすいAwkward形です。" },
+    { id: "OLL-42", num: "OLL 42", name: "Awkward (Lefty Dalmatian)", category: "ナイト・アロー・Awkward", alg: "R' U' R U' R' U2' R F R U R' U' F'", alts: [], desc: "OLL 41の対称形。バックスーンの後にFセクシーF' で完了します。" },
+    { id: "OLL-28", num: "OLL 28", name: "アロー(↑)型 (Stealth)", category: "ナイト・アロー・Awkward", alg: "r U R' U' M U R U' R'", alts: [], desc: "4コーナーすべて完成＋隣接2エッジのみ反転の矢印型。M列だけで9手解決します。" },
+    { id: "OLL-57", num: "OLL 57", name: "H型 (Mummy)", category: "ナイト・アロー・Awkward", alg: "R U R' U' M' U R U' r'", alts: [], desc: "4コーナーすべて完成＋対面2エッジ反転のH字型。OLL 28の逆手順です。" }
   ],
 
-  // All 21 PLL Cases
+  // All 21 PLL Cases (with SpeedCubeDB alternative algorithms)
   pllCases: [
     // --- EPLL (エッジのみ交換: 4種 / 2Look PLL必須) ---
-    { id: "Ua", name: "Ua Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U M U2 M' U M2'", subAlg: "R U' R U R U R U' R' U' R2", desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを反時計回りに3点交換します。", arrows: [[7,3],[3,5],[5,7]] },
-    { id: "Ub", name: "Ub Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U' M U2 M' U' M2'", subAlg: "R2' U R U R' U' R' U' R' U R'", desc: "3つ揃っている面を「奥（B面）」に向け、残り3つのエッジを時計回りに3点交換します。UaのUをU'に変えるだけ！", arrows: [[7,5],[5,3],[3,7]] },
-    { id: "H", name: "H Perm", category: "EPLL (2Look必須)", prob: "1/72", alg: "M2' U M2' U2 M2' U M2'", subAlg: "M2' U' M2' U2 M2' U' M2'", desc: "対面するエッジ同士（前後・左右）を十字に入れ替えます。「2-1-2-2-2-1-2」のリズム音で覚えると一瞬で習得できます。", arrows: [[1,7],[7,1],[3,5],[5,3]] },
-    { id: "Z", name: "Z Perm", category: "EPLL (2Look必須)", prob: "1/36", alg: "M2' U M2' U M' U2 M2' U2 M'", subAlg: "R' U' R U' R U R U' R' U R U R2 U' R'", desc: "隣り合うエッジ2組を斜めに入れ替えます。「2-1-2-1-1-2-2-2-1」のリズムで高速処理できます。", arrows: [[1,5],[5,1],[3,7],[7,3]] },
+    { id: "Ua", name: "Ua Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U M U2 M' U M2'", subAlg: "R U' R U R U R U' R' U' R2", alts: ["R2 U' R' U' R U R U R U' R"], desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを反時計回りに3点交換します。", arrows: [[7,3],[3,5],[5,7]] },
+    { id: "Ub", name: "Ub Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U' M U2 M' U' M2'", subAlg: "R2' U R U R' U' R' U' R' U R'", alts: ["R' U R' U' R' U' R' U R U R2"], desc: "3つ揃っている面を「奥（B面）」に向け、残り3つのエッジを時計回りに3点交換します。UaのUをU'に変えるだけ！", arrows: [[7,5],[5,3],[3,7]] },
+    { id: "H", name: "H Perm", category: "EPLL (2Look必須)", prob: "1/72", alg: "M2' U M2' U2 M2' U M2'", subAlg: "M2' U' M2' U2 M2' U' M2'", alts: [], desc: "対面するエッジ同士（前後・左右）を十字に入れ替えます。「2-1-2-2-2-1-2」のリズム音で覚えると一瞬で習得できます。", arrows: [[1,7],[7,1],[3,5],[5,3]] },
+    { id: "Z", name: "Z Perm", category: "EPLL (2Look必須)", prob: "1/36", alg: "M2' U M2' U M' U2 M2' U2 M'", subAlg: "R' U' R U' R U R U' R' U R U R2 U' R'", alts: ["M' U' M2' U' M2' U' M' U2 M2'"], desc: "隣り合うエッジ2組を斜めに入れ替えます。「2-1-2-1-1-2-2-2-1」のリズムで高速処理できます。", arrows: [[1,5],[5,1],[3,7],[7,3]] },
 
     // --- 隣接コーナー交換 & 対角コーナー交換 (2Look PLL推奨 & Full PLL) ---
-    { id: "Jb", name: "Jb Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' F' R U R' U' R' F R2 U' R'", subAlg: "r' F R F' r U2 R' U R U2 R'", desc: "PLLの中で最も回しやすい最強パームの一つ。2Look PLLではヘッドライトを「左」に向けて回すとコーナーが一発で揃います。", arrows: [[2,8],[8,2],[5,7],[7,5]] },
-    { id: "T", name: "T Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' U' R' F R2 U' R' U' R U R' F'", subAlg: "R2 U R2 U' R2 U' D R2 U' R2 U R2 D'", desc: "OLL33（R U R' U' R' F R F'）とOLL37（F R U' R' U' R U R' F'）を合体させた超基本パーム。ヘッドライトを左に置いて回します。", arrows: [[2,8],[8,2],[3,5],[5,3]] },
-    { id: "Na", name: "Na Perm", category: "対角コーナー交換 (2Look推奨)", prob: "1/72", alg: "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", subAlg: "z U R' D R2 U' R D' U R' D R2 U' R D' z'", desc: "スーンの最初4手 → Jbパーム → スーンの後半4手という構造。Jbパームを覚えていれば実質追加0個で対角交換を習得できます！", arrows: [[2,6],[6,2],[3,5],[5,3]] },
-    { id: "Y", name: "Y Perm", category: "対角コーナー交換 (2Look推奨)", prob: "1/18", alg: "F R U' R' U' R U R' F' R U R' U' R' F R F'", subAlg: "F R' F R2 U' R' U' R U R' F' R U R' U' F'", desc: "OLL37 → OLL33 の順で回す対角コーナー交換。2Look PLLでヘッドライトが1つもない時にどの向きからでも1発でコーナーを揃えられます。", arrows: [[0,8],[8,0],[1,3],[3,1]] },
+    { id: "Jb", name: "Jb Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' F' R U R' U' R' F R2 U' R'", subAlg: "r' F R F' r U2 R' U R U2 R'", alts: [], desc: "PLLの中で最も回しやすい最強パームの一つ。2Look PLLではヘッドライトを「左」に向けて回すとコーナーが一発で揃います。", arrows: [[2,8],[8,2],[5,7],[7,5]] },
+    { id: "T", name: "T Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' U' R' F R2 U' R' U' R U R' F'", subAlg: "R2 U R2 U' R2 U' D R2 U' R2 U R2 D'", alts: [], desc: "OLL33（R U R' U' R' F R F'）とOLL37（F R U' R' U' R U R' F'）を合体させた超基本パーム。ヘッドライトを左に置いて回します。", arrows: [[2,8],[8,2],[3,5],[5,3]] },
+    { id: "Na", name: "Na Perm", category: "対角コーナー交換 (2Look推奨)", prob: "1/72", alg: "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'", subAlg: "z U R' D R2 U' R D' U R' D R2 U' R D' z'", alts: ["F' R U R' U' R' F R2 F U' R' U' R U F' R'"], desc: "スーンの最初4手 → Jbパーム → スーンの後半4手という構造。Jbパームを覚えていれば実質追加0個で対角交換を習得できます！", arrows: [[2,6],[6,2],[3,5],[5,3]] },
+    { id: "Y", name: "Y Perm", category: "対角コーナー交換 (2Look推奨)", prob: "1/18", alg: "F R U' R' U' R U R' F' R U R' U' R' F R F'", subAlg: "F R' F R2 U' R' U' R U R' F' R U R' U' F'", alts: [], desc: "OLL37 → OLL33 の順で回す対角コーナー交換。2Look PLLでヘッドライトが1つもない時にどの向きからでも1発でコーナーを揃えられます。", arrows: [[0,8],[8,0],[1,3],[3,1]] },
 
     // --- コーナーのみ交換 (CPLL: Aa, Ab, E) ---
-    { id: "Aa", name: "Aa Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/18", alg: "x R' U R' D2 R U' R' D2 R2 x'", subAlg: "y' R U R' F' r U R' U' r' F R2 U' R'", desc: "2×2ブロックを左手前に置き、x持ち替えをしてD2のダブルトリガーでコーナー3点を時計回りに交換します。", arrows: [[0,2],[2,8],[8,0]] },
-    { id: "Ab", name: "Ab Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/18", alg: "x R2' D2 R U R' D2 R U' R x'", subAlg: "y x' R U' R D2 R' U R D2 R2 x", desc: "Aaパームの逆手順。コーナー3点を反時計回りに交換します。", arrows: [[0,8],[8,2],[2,0]] },
-    { id: "E", name: "E Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/36", alg: "x' R U' R' D R U R' D' R U R' D R U' R' D' x", subAlg: "y R2' D' R U' R' D R U' R' D' R U R' D R U R", desc: "ヘッドライトが1つもないコーナー4点交換（前後ペア交換）。OLL24とOLL25のコミュテーター構造になっています。", arrows: [[0,6],[6,0],[2,8],[8,2]] },
+    { id: "Aa", name: "Aa Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/18", alg: "x R' U R' D2 R U' R' D2 R2 x'", subAlg: "y' R U R' F' r U R' U' r' F R2 U' R'", alts: ["l' U R' D2 R U' R' D2 R2 x'"], desc: "2×2ブロックを左手前に置き、x持ち替えをしてD2のダブルトリガーでコーナー3点を時計回りに交換します。", arrows: [[0,2],[2,8],[8,0]] },
+    { id: "Ab", name: "Ab Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/18", alg: "x R2' D2 R U R' D2 R U' R x'", subAlg: "y x' R U' R D2 R' U R D2 R2 x", alts: ["l' R' D2 R U R' D2 R U' R x'"], desc: "Aaパームの逆手順。コーナー3点を反時計回りに交換します。", arrows: [[0,8],[8,2],[2,0]] },
+    { id: "E", name: "E Perm", category: "コーナーのみ交換 (CPLL)", prob: "1/36", alg: "x' R U' R' D R U R' D' R U R' D R U' R' D' x", subAlg: "y R2' D' R U' R' D R U' R' D' R U R' D R U R", alts: [], desc: "ヘッドライトが1つもないコーナー4点交換（前後ペア交換）。OLL24とOLL25のコミュテーター構造になっています。", arrows: [[0,6],[6,0],[2,8],[8,2]] },
 
     // --- 残りの隣接コーナー交換 (Ja, F, Ra, Rb) ---
-    { id: "Ja", name: "Ja Perm", category: "隣接コーナー交換", prob: "1/18", alg: "y2 x R2' F R F' R U2' r' U r U2' x'", subAlg: "L' U' L F L' U' L U L F' L2 U L", desc: "Jbパームの左右対称形。x持ち替えからのR2 F R F'手順は右利きでも驚異的なTPSが出せます。", arrows: [[0,6],[6,0],[3,7],[7,3]] },
-    { id: "F", name: "F Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", subAlg: "R' U R U' R2 F' U' F U R F R' F' R2", desc: "3つ揃ったバーを左に置き、R' U' F' のセットアップ後にTパームを回し、最後に U R で戻す明快な構造です。", arrows: [[2,8],[8,2],[1,7],[7,1]] },
-    { id: "Ra", name: "Ra Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R U' R' U' R U R D R' U' R D' R' U2 R'", subAlg: "R U R' F' R U2 R' U2 R' F R U R U2 R'", desc: "ヘッドライトを左に向け、左手前と奥のエッジを入れ替えるRUD手順。", arrows: [[2,8],[8,2],[1,3],[3,1]] },
-    { id: "Rb", name: "Rb Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R' U2' R U2' R' F R U R' U' R' F' R2", subAlg: "R' U2 R' D' R U' R' D R U R U' R' U' R", desc: "Raパームの対称形。RUF手順が非常に回しやすく人気です。", arrows: [[0,2],[2,0],[5,7],[7,5]] },
+    { id: "Ja", name: "Ja Perm", category: "隣接コーナー交換", prob: "1/18", alg: "y2 x R2' F R F' R U2' r' U r U2' x'", subAlg: "L' U' L F L' U' L U L F' L2 U L", alts: ["R' U L' U2 R U' R' U2 R L"], desc: "Jbパームの左右対称形。x持ち替えからのR2 F R F'手順は右利きでも驚異的なTPSが出せます。", arrows: [[0,6],[6,0],[3,7],[7,3]] },
+    { id: "F", name: "F Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R", subAlg: "R' U R U' R2 F' U' F U R F R' F' R2", alts: [], desc: "3つ揃ったバーを左に置き、R' U' F' のセットアップ後にTパームを回し、最後に U R で戻す明快な構造です。", arrows: [[2,8],[8,2],[1,7],[7,1]] },
+    { id: "Ra", name: "Ra Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R U' R' U' R U R D R' U' R D' R' U2 R'", subAlg: "R U R' F' R U2 R' U2 R' F R U R U2 R'", alts: [], desc: "ヘッドライトを左に向け、左手前と奥のエッジを入れ替えるRUD手順。", arrows: [[2,8],[8,2],[1,3],[3,1]] },
+    { id: "Rb", name: "Rb Perm", category: "隣接コーナー交換", prob: "1/18", alg: "R' U2' R U2' R' F R U R' U' R' F' R2", subAlg: "R' U2 R' D' R U' R' D R U R U' R' U' R", alts: [], desc: "Raパームの対称形。RUF手順が非常に回しやすく人気です。", arrows: [[0,2],[2,0],[5,7],[7,5]] },
 
     // --- 残りの対角コーナー交換 (V, Nb) ---
-    { id: "V", name: "V Perm", category: "対角コーナー交換", prob: "1/18", alg: "R' U R' U' R D' R' D R' U D' R2 U' R2' D R2", subAlg: "R' U R U' R' f' U' R U2 R' U' R U' R' f R", desc: "2×2ブロックを左手前に置く対角交換。fを使った手順も回しやすさで人気があります。", arrows: [[0,8],[8,0],[1,5],[5,1]] },
-    { id: "Nb", name: "Nb Perm", category: "対角コーナー交換", prob: "1/72", alg: "R' U R U' R' F' U' F R U R' F R' F' R U' R", subAlg: "r' D' F r U' r' F' D r2 U r' U' r' F r F'", desc: "Naパームの左右対称にあたる対角交換パーム。出現確率は1/72と低めです。", arrows: [[0,8],[8,0],[3,5],[5,3]] },
+    { id: "V", name: "V Perm", category: "対角コーナー交換", prob: "1/18", alg: "R' U R' U' R D' R' D R' U D' R2 U' R2' D R2", subAlg: "R' U R U' R' f' U' R U2 R' U' R U' R' f R", alts: ["R' U R' U' y R' F' R2 U' R' U R' F R F"], desc: "2×2ブロックを左手前に置く対角交換。RUD手順・f手順・y入りRUF手順の3つが主流です。", arrows: [[0,8],[8,0],[1,5],[5,1]] },
+    { id: "Nb", name: "Nb Perm", category: "対角コーナー交換", prob: "1/72", alg: "R' U R U' R' F' U' F R U R' F R' F' R U' R", subAlg: "r' D' F r U' r' F' D r2 U r' U' r' F r F'", alts: [], desc: "Naパームの左右対称にあたる対角交換パーム。出現確率は1/72と低めです。", arrows: [[0,8],[8,0],[3,5],[5,3]] },
 
     // --- Gパーム 4種 (コーナー3点＋エッジ3点同時交換) ---
-    { id: "Ga", name: "Ga Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U R' U R' U' R U' R2 D U' R' U R D'", subAlg: "R2 u R' U R' U' R u' R2 y' R' U R", desc: "Gパーム4種合計で出現確率16/72（約22%・4.5回に1回）！ヘッドライトを左、2個バーを手前右に置いて回すRUD手順が主流です。", arrows: [[0,2],[2,6],[6,0],[1,5],[5,3],[3,1]] },
-    { id: "Gb", name: "Gb Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R' U' R U D' R2 U R' U R U' R U' R2 D", subAlg: "R' U' R y R2 u R' U R U' R u' R2", desc: "Gaパームの逆手順。ヘッドライトを左、2個バーを左奥に置いて回します。", arrows: [[0,6],[6,2],[2,0],[1,3],[3,5],[5,1]] },
-    { id: "Gc", name: "Gc Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U' R U' R U R' U R2 D' U R U' R' D", subAlg: "R2 u' R U' R U R' u R2 y R U' R'", desc: "Gaパームの前後対称形。ヘッドライトを左、2個バーを右奥に置いて回します。", arrows: [[0,8],[8,2],[2,0],[1,5],[5,7],[7,1]] },
-    { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを左手前に置いて回します。", arrows: [[0,2],[2,8],[8,0],[1,7],[7,5],[5,1]] }
+    { id: "Ga", name: "Ga Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U R' U R' U' R U' R2 D U' R' U R D'", subAlg: "R2 u R' U R' U' R u' R2 y' R' U R", alts: [], desc: "Gパーム4種合計で出現確率16/72（約22%・4.5回に1回）！ヘッドライトを左、2個バーを手前右に置いて回すRUD手順が主流です。", arrows: [[0,2],[2,6],[6,0],[1,5],[5,3],[3,1]] },
+    { id: "Gb", name: "Gb Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R' U' R U D' R2 U R' U R U' R U' R2 D", subAlg: "R' U' R y R2 u R' U R U' R u' R2", alts: [], desc: "Gaパームの逆手順。ヘッドライトを左、2個バーを左奥に置いて回します。", arrows: [[0,6],[6,2],[2,0],[1,3],[3,5],[5,1]] },
+    { id: "Gc", name: "Gc Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U' R U' R U R' U R2 D' U R U' R' D", subAlg: "R2 u' R U' R U R' u R2 y R U' R'", alts: [], desc: "Gaパームの前後対称形。ヘッドライトを左、2個バーを右奥に置いて回します。", arrows: [[0,8],[8,2],[2,0],[1,5],[5,7],[7,1]] },
+    { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", alts: [], desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを左手前に置いて回します。", arrows: [[0,2],[2,8],[8,0],[1,7],[7,5],[5,1]] }
   ],
 
   // Full 41 SpeedCubeDB F2L Cases + Keyhole (4-slot FR/FL/BR/BL support)

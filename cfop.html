@@ -189,34 +189,50 @@
 
         <!-- 5.3 OLL Database -->
         <div class="sub-section" id="sec-oll-db">
-          <h3><span class="sub-title-badge">5.3</span>OLL（Orientation of the Last Layer）図解データベース（2-Look全10種＋代表Full OLL）</h3>
+          <h3><span class="sub-title-badge">5.3</span>OLL（Orientation of the Last Layer）全57種＋2Look完全図解データベース（3D再生付き）</h3>
           <p>
-            F2Lで下2段が完成した後、上面（U面）をすべて黄色に揃えるステップです。全57手順ありますが、まずは<strong>「①上面に黄色クロスを作る（3手順） → ②コーナーの向きを揃える（7手順）」の計10手順だけでどんな配置も必ず2回で突破できる『2-Look OLL（4LLL）』</strong>から完璧にしましょう！
+            F2Lで下2段が完成した後、上面（U面）をすべて黄色に揃えるステップです。<strong>2-Look OLL（EO 3種＋十字OLL 7種＝計10手順）</strong>から、SpeedCubeDB 準拠の<strong>Full OLL 全57種類</strong>まで、上面図解と3Dアニメーション（別解切替対応）を1ケースずつ確認できます。
           </p>
-          <div class="filter-bar">
-            <button class="btn btn-sm btn-dark" data-oll-filter="ALL">すべて表示</button>
-            <button class="btn btn-sm" data-oll-filter="2Look-EO">① 2Look: 黄色クロス作成 (3種)</button>
-            <button class="btn btn-sm" data-oll-filter="2Look-CO">② 2Look: コーナー向き揃え (全7種)</button>
-            <button class="btn btn-sm" data-oll-filter="Full-OLL">③ 頻出 Full OLL 代表手順</button>
+          <div class="f2l-toolbar">
+            <div class="f2l-global-slots">
+              <span class="f2l-toolbar-label">表示設定：</span>
+              <label class="f2l-toggle-chip">
+                <input type="checkbox" id="oll-mask-toggle" checked>
+                <span>非黄色のLL側面をグレーマスク（黄色パターン強調）</span>
+              </label>
+            </div>
+            <div class="filter-bar" style="margin-bottom:0;">
+              <button type="button" class="btn btn-sm btn-dark" data-oll-filter="ALL">すべて表示 (60種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="2Look-EO">2Look-EO (3種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="十字OLL">十字OLL / 2Look-CO (21-27)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="ドット型">ドット型 (8種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="T型・P型・C型">T・P・C型 (8種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="フィッシュ・スクエア">フィッシュ・スクエア (6種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="サンダー・小L型">サンダー・小L型 (10種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="ビッグL・W型・I型">ビッグL・W・I型 (8種)</button>
+              <button type="button" class="btn btn-sm" data-oll-filter="ナイト・アロー・Awkward">ナイト・Awkward・他 (10種)</button>
+            </div>
           </div>
-          <div id="oll-database-grid" class="alg-cards-grid"></div>
+          <div id="oll-database-grid" class="f2l-list-grid"></div>
         </div>
 
         <!-- 5.4 PLL All 21 Database -->
         <div class="sub-section" id="sec-pll-db">
-          <h3><span class="sub-title-badge">5.4</span>PLL（Permutation of the Last Layer）全21種類コンプリート図解データベース</h3>
+          <h3><span class="sub-title-badge">5.4</span>PLL（Permutation of the Last Layer）全21種類コンプリート図解データベース（3D再生付き）</h3>
           <p>
-            上面が黄色に揃った後、最上段のパーツを移動させて6面を完成させる最終ステップです。<strong>PLLは全部で21種類</strong>しかなく、すべてのケースを一覧で収録しています。<br>
-            まずは<strong>「コーナー交換2種（T-Perm / Y-Perm）＋ エッジのみ交換4種（Ua / Ub / H / Z）」の計6手順（2-Look PLL）</strong>を覚え、次に<strong>A-Perm / J-Perm / F-Perm / R-Perm / G-Perm</strong>へと広げれば全21種フルPLL制覇です！
+            上面が黄色に揃った後、最上段のパーツを移動させて6面を完成させる最終ステップです。<strong>PLLは全21種類</strong>すべてを1行1ケースで収録し、上面の移動矢印図解＋その場3D再生＋別解切替に対応しています。
           </p>
-          <div class="filter-bar">
-            <button class="btn btn-sm btn-dark" data-pll-filter="ALL">全21種すべて表示</button>
-            <button class="btn btn-sm" data-pll-filter="エッジのみ">① エッジのみ移動 (Ua/Ub/H/Z - 4種)</button>
-            <button class="btn btn-sm" data-pll-filter="コーナーのみ">② コーナーのみ移動 (Aa/Ab/E - 3種)</button>
-            <button class="btn btn-sm" data-pll-filter="隣接交換">③ 隣接コーナー＋エッジ交換 (T/J/F/R/G - 10種)</button>
-            <button class="btn btn-sm" data-pll-filter="対角交換">④ 対角コーナー＋エッジ交換 (Y/V/N - 4種)</button>
+          <div class="f2l-toolbar">
+            <div class="filter-bar" style="margin-bottom:0;">
+              <button type="button" class="btn btn-sm btn-dark" data-pll-filter="ALL">全21種すべて表示</button>
+              <button type="button" class="btn btn-sm" data-pll-filter="EPLL">① EPLL：エッジのみ (Ua/Ub/H/Z - 4種)</button>
+              <button type="button" class="btn btn-sm" data-pll-filter="CPLL">② CPLL：コーナーのみ (Aa/Ab/E - 3種)</button>
+              <button type="button" class="btn btn-sm" data-pll-filter="隣接コーナー交換">③ 隣接コーナー交換 (Jb/T/Ja/F/Ra/Rb - 6種)</button>
+              <button type="button" class="btn btn-sm" data-pll-filter="対角コーナー交換">④ 対角コーナー交換 (Na/Y/V/Nb - 4種)</button>
+              <button type="button" class="btn btn-sm" data-pll-filter="Gパーム">⑤ Gパーム (Ga/Gb/Gc/Gd - 4種)</button>
+            </div>
           </div>
-          <div id="pll-database-grid" class="alg-cards-grid"></div>
+          <div id="pll-database-grid" class="f2l-list-grid"></div>
         </div>
 
         <!-- 5.5 Sub-60 to Sub-10 Roadmap -->

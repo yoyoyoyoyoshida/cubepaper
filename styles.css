@@ -3835,6 +3835,29 @@ code, .alg-code, .code-tag {
   gap: 8px;
   flex-wrap: wrap;
 }
+.ll-card-subdiag {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+.ll-card-subdiag svg {
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+.ll-card-subdiag-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.35;
+}
 @media (max-width: 768px) {
   .f2l-wide-card {
     grid-template-columns: 1fr;
