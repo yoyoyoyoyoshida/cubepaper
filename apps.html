@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261123g">
+  <link rel="stylesheet" href="styles.css?v=20261213a">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
         <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
         <a href="cfop.html" class="nav-link">手順表</a>
         <a href="glossary.html" class="nav-link">用語</a>
+        <a href="apps.html" class="nav-link active">アプリ</a>
       </nav>
     </div>
   </header>
@@ -48,7 +49,7 @@
     <div class="breadcrumb-inner">
       <a href="index.html">トップ</a>
       <span class="sep">›</span>
-      <span class="current">PAGE 05: 実践Webアプリスイート（3Dバーチャルキューブ・クロストレーナー・競技タイマー）</span>
+      <span class="current">PAGE 07: 実践Webアプリスイート（3Dバーチャルキューブ・クロストレーナー・競技タイマー）</span>
     </div>
   </div>
 
@@ -66,6 +67,7 @@
           <li><a href="methods.html" class="toc-link">4. 別解法と2×2と4×4</a></li>
           <li><a href="cfop.html" class="toc-link">5. 手順表（CFOP・模様）</a></li>
           <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+          <li><a href="apps.html" class="toc-link active">7. 実践Webアプリ（3D・タイマー）</a></li>
         </ul>
 
         <div class="toc-heading" style="margin-top:16px;">搭載アプリ切替</div>
@@ -132,18 +134,18 @@
                   好きな回転記号を入力して「手順を反映」を押すか、各解説ページの「▶ 3Dで再生」ボタンから呼び出すと、1手ずつ立体キューブの動きを確認できます。
                 </p>
 
-                <div style="display:flex;gap:8px;margin-bottom:12px;">
-                  <input type="text" id="sim-alg-input" value="R U R' U R U2' R'" style="flex:1;background:#111315;border:1px solid #343a40;color:#fff;padding:10px 12px;border-radius:6px;font-family:var(--font-mono);font-size:0.95rem;">
+                <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                  <input type="text" id="sim-alg-input" value="R U R' U R U2' R'" style="flex:1;min-width:0;background:#111315;border:1px solid #343a40;color:#fff;padding:10px 12px;border-radius:6px;font-family:var(--font-mono);font-size:0.95rem;">
                   <button class="btn btn-sm btn-yellow" id="sim-btn-apply-input">手順を反映</button>
                 </div>
 
                 <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:14px;margin-bottom:18px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
                     <span style="font-size:0.82rem;font-weight:700;color:var(--cube-yellow);">コマ送りコントロール（番号ピルをクリックでその手数へ直接ジャンプ）</span>
-                    <div style="display:flex;gap:6px;">
-                      <button class="btn btn-sm btn-dark" id="sim-btn-prev">│◀ 1手戻る</button>
-                      <button class="btn btn-sm btn-primary" id="sim-btn-play">▶ 自動再生 / 停止</button>
-                      <button class="btn btn-sm btn-dark" id="sim-btn-next">1手進む ▶│</button>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="btn btn-sm btn-dark" id="sim-btn-prev" style="white-space:nowrap;">│◀ 戻る</button>
+                      <button class="btn btn-sm btn-primary" id="sim-btn-play" style="white-space:nowrap;">▶ 再生 / 停止</button>
+                      <button class="btn btn-sm btn-dark" id="sim-btn-next" style="white-space:nowrap;">進む ▶│</button>
                     </div>
                   </div>
                   <div id="sim-step-pills" class="alg-step-pills"></div>
@@ -197,7 +199,7 @@
               </div>
 
               <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;">
-                <div style="position:relative;width:280px;height:210px;background:#000;border-radius:8px;overflow:hidden;border:1px solid #343a40;flex-shrink:0;">
+                <div style="position:relative;width:280px;max-width:100%;height:210px;background:#000;border-radius:8px;overflow:hidden;border:1px solid #343a40;flex-shrink:0;">
                   <video id="camera-video-el" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;"></video>
                   <!-- 3x3 Target Reticle Overlay -->
                   <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
@@ -210,7 +212,7 @@
                   <canvas id="camera-canvas-el" width="280" height="210" style="display:none;"></canvas>
                 </div>
 
-                <div style="flex:1;min-width:260px;">
+                <div style="flex:1;min-width:0;">
                   <div style="font-size:0.84rem;color:var(--cube-yellow);font-weight:700;margin-bottom:8px;">1. 読み取る面（センターの色）を選択：</div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
                     <button class="btn btn-sm btn-primary" data-cam-face="U">U面 (センター黄)</button>
@@ -247,7 +249,7 @@
                 <div id="solver-net-container" class="net-grid-2d"></div>
               </div>
 
-              <div style="flex:1;min-width:290px;">
+              <div style="flex:1;min-width:0;">
                 <div style="font-size:0.82rem;font-weight:700;color:var(--cube-yellow);margin-bottom:8px;">2. カメラ起動・テスト状態読込・解析アクション</div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
                   <button class="btn btn-sm btn-yellow" id="solver-btn-camera">Webカメラを起動して色を読み取る</button>
@@ -278,7 +280,7 @@
 
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px;">
               <label style="font-size:0.9rem;font-weight:700;">クロスの難易度（最短手数）：</label>
-              <select id="cross-depth-select" style="background:#111315;color:#fff;border:1px solid #343a40;padding:8px 12px;border-radius:6px;font-family:var(--font-mono);">
+              <select id="cross-depth-select" style="background:#111315;color:#fff;border:1px solid #343a40;padding:8px 12px;border-radius:6px;font-family:var(--font-mono);max-width:100%;">
                 <option value="3">入門：3手で揃うクロス</option>
                 <option value="4">初級：4手で揃うクロス</option>
                 <option value="5" selected>中級：5手で揃うクロス</option>
@@ -290,7 +292,7 @@
               <button class="btn btn-sm btn-primary" id="cross-btn-reveal">最適解（最短手順）を表示</button>
             </div>
 
-            <div id="cross-scramble-display" style="background:#111315;padding:16px;border-radius:6px;font-family:var(--font-mono);font-size:1.12rem;font-weight:700;margin-bottom:16px;"></div>
+            <div id="cross-scramble-display" style="background:#111315;padding:16px;border-radius:6px;font-family:var(--font-mono);font-size:1.12rem;font-weight:700;margin-bottom:16px;overflow-wrap:anywhere;"></div>
 
             <div id="cross-solution-display" style="background:#111315;border:1px solid #2b3035;padding:16px;border-radius:6px;margin-bottom:20px;"></div>
 
@@ -299,7 +301,7 @@
                 <div style="font-weight:800;color:#ffffff;font-size:1.05rem;">WCA公式 15秒インスペクション・カウントダウン（8秒・12秒コール表示付き）</div>
                 <div style="font-size:0.84rem;color:var(--text-muted-on-dark);">公式大会と同じく残り7秒（8秒経過）と残り3秒（12秒経過）で警告表示が出ます。</div>
               </div>
-              <div style="display:flex;align-items:center;gap:16px;">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                 <span id="cross-inspection-timer" style="font-family:var(--font-mono);font-size:2rem;font-weight:900;color:var(--cube-yellow);">15.0s</span>
                 <button class="btn btn-primary" id="cross-btn-inspection">▶ 15秒カウント開始 / リセット</button>
               </div>
@@ -316,41 +318,43 @@
             </p>
 
             <div style="background:#111315;border:1px solid #2b3035;padding:12px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-              <div>
+              <div style="min-width:0;flex:1;">
                 <span style="font-size:0.75rem;color:var(--cube-yellow);font-weight:700;display:block;">WCA 3x3x3 SCRAMBLE (20 MOVES)</span>
-                <span id="timer-scramble-text" style="font-family:var(--font-mono);font-size:1.05rem;font-weight:700;color:#ffffff;"></span>
+                <span id="timer-scramble-text" style="font-family:var(--font-mono);font-size:1.05rem;font-weight:700;color:#ffffff;overflow-wrap:anywhere;"></span>
               </div>
               <button class="btn btn-sm btn-dark" id="timer-btn-new-scramble">新規スクランブル</button>
             </div>
 
             <div id="timer-main-clock" class="timer-big-display">0.00s</div>
 
-            <div style="display:flex;justify-content:center;gap:12px;margin-bottom:24px;">
-              <button class="btn btn-primary" id="timer-btn-start-stop" style="padding:14px 34px;font-size:1.1rem;">計測スタート / ストップ</button>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
+              <button class="btn btn-primary" id="timer-btn-start-stop" style="padding:14px 28px;font-size:1.05rem;">計測スタート / ストップ</button>
               <button class="btn btn-dark" id="timer-btn-clear">履歴クリア</button>
             </div>
 
             <div class="card-grid-2">
-              <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;">
-                <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+              <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;min-width:0;">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                   <div><span style="font-size:0.78rem;color:var(--text-muted-on-dark);">シングル自己ベスト</span><div id="stat-best" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:#69f0ae;">-</div></div>
                   <div><span style="font-size:0.78rem;color:var(--text-muted-on-dark);">ao5 (直近5回平均)</span><div id="stat-ao5" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:var(--cube-yellow);">-</div></div>
                   <div><span style="font-size:0.78rem;color:var(--text-muted-on-dark);">全体平均 (Mean)</span><div id="stat-ao12" style="font-family:var(--font-mono);font-size:1.25rem;font-weight:800;color:#ffffff;">-</div></div>
                 </div>
-                <table class="data-table" style="min-width:100%;background:#181b20;color:#fff;">
-                  <thead>
-                    <tr>
-                      <th style="background:#212529;color:#adb5bd;">回</th>
-                      <th style="background:#212529;color:#adb5bd;">タイム</th>
-                      <th style="background:#212529;color:#adb5bd;">想定手数</th>
-                      <th style="background:#212529;color:#adb5bd;">実測TPS</th>
-                    </tr>
-                  </thead>
-                  <tbody id="timer-history-tbody"></tbody>
-                </table>
+                <div class="table-wrap" style="margin:0;border-color:#2b3035;">
+                  <table class="data-table" style="min-width:100%;background:#181b20;color:#fff;">
+                    <thead>
+                      <tr>
+                        <th style="background:#212529;color:#adb5bd;">回</th>
+                        <th style="background:#212529;color:#adb5bd;">タイム</th>
+                        <th style="background:#212529;color:#adb5bd;">想定手数</th>
+                        <th style="background:#212529;color:#adb5bd;">実測TPS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="timer-history-tbody"></tbody>
+                  </table>
+                </div>
               </div>
 
-              <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;">
+              <div style="background:#111315;border:1px solid #2b3035;border-radius:8px;padding:16px;min-width:0;">
                 <h4 style="color:var(--cube-yellow);margin-bottom:8px;">STM / TPS（秒間回転数）シミュレーター</h4>
                 <p style="font-size:0.84rem;color:var(--text-muted-on-dark);margin-bottom:12px;">
                   あなたの解法のおおよその総手数（CFOP平均: 55〜60 STM / Roux平均: 45〜48 STM）と目標タイムを入力すると、必要な秒間回転数（TPS）をリアルタイム計算します。
@@ -376,13 +380,13 @@
 
         <!-- Multi-Page Pagination Footer -->
         <nav class="page-pager-nav" aria-label="ページ送りナビゲーション">
-          <a href="cfop.html" class="pager-card">
-            <span class="pager-dir">← PREV PAGE (04 / 06)</span>
-            <span class="pager-title">CFOP完全攻略・F2L/OLL/PLL手順表・選び方</span>
+          <a href="glossary.html" class="pager-card">
+            <span class="pager-dir">← PREV PAGE (06 / 07)</span>
+            <span class="pager-title">スピードキューブ用語大辞典（全75語以上）</span>
           </a>
-          <a href="glossary.html" class="pager-card next">
-            <span class="pager-dir">NEXT PAGE (06 / 06) →</span>
-            <span class="pager-title">スピードキューブ用語大辞典（75語以上）</span>
+          <a href="index.html" class="pager-card next">
+            <span class="pager-dir">BACK TO TOP PAGE →</span>
+            <span class="pager-title">ホーム（トップページ）へ戻る</span>
           </a>
         </nav>
       </section>
@@ -407,11 +411,12 @@
         <a href="methods.html">別解法と2×2と4×4</a>
         <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
         <a href="glossary.html">用語</a>
+        <a href="apps.html">実践Webアプリ</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20261123g"></script>
-  <script src="app.js?v=20261123g"></script>
+  <script src="data.js?v=20261213a"></script>
+  <script src="app.js?v=20261213a"></script>
 </body>
 </html>

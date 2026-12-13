@@ -1700,6 +1700,13 @@ function initAlgorithmDatabaseRender() {
   const ollContainer = document.getElementById("oll-database-grid");
   const ollFilterBtns = document.querySelectorAll("[data-oll-filter]");
   const ollMaskToggle = document.getElementById("oll-mask-toggle");
+  const ollSearchInput = document.getElementById("oll-search-input");
+  const ollCountBadge = document.getElementById("oll-count-badge");
+
+  const cfopTopBtn = document.getElementById("cfop-scroll-top");
+  cfopTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   if (ollContainer && window.CUBE_DATA) {
     let activeOllFilter = "ALL";
@@ -1723,9 +1730,21 @@ function initAlgorithmDatabaseRender() {
       activeOllFilter = filterCat || "ALL";
       cleanupOllCards();
       ollContainer.innerHTML = "";
-      const list = window.CUBE_DATA.ollCases.filter(c =>
-        activeOllFilter === "ALL" ? true : c.category.includes(activeOllFilter)
-      );
+      const q = (ollSearchInput?.value || "").trim().toLowerCase();
+      const total = window.CUBE_DATA.ollCases.length;
+      const list = window.CUBE_DATA.ollCases.filter(c => {
+        if (activeOllFilter !== "ALL" && !c.category.includes(activeOllFilter)) return false;
+        if (!q) return true;
+        const hay = [c.id, c.num, c.name, c.category, c.desc, c.alg, ...(Array.isArray(c.alts) ? c.alts : [])]
+          .filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (ollCountBadge) ollCountBadge.textContent = `表示中: ${list.length} / ${total}種`;
+
+      if (list.length === 0) {
+        ollContainer.innerHTML = `<div class="cfop-empty-state">条件に一致する手順が見つかりませんでした。</div>`;
+        return;
+      }
 
       if ("IntersectionObserver" in window) {
         ollObserver = new IntersectionObserver(entries => {
@@ -1774,11 +1793,11 @@ function initAlgorithmDatabaseRender() {
             <p class="f2l-card-desc">${item.desc}</p>
 
             <div class="f2l-card-alg-bar">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="f2l-card-alg-top">
                 <code class="f2l-card-alg-code" data-alg-code>${cardAlgStr}</code>
-                <div class="f2l-card-alts" data-alts-row></div>
+                <button type="button" class="btn btn-sm" data-ll-copy>コピー</button>
               </div>
-              <button type="button" class="btn btn-sm" data-ll-copy>コピー</button>
+              <div class="f2l-card-alts" data-alts-row></div>
             </div>
 
             <div class="f2l-card-player-row">
@@ -2014,11 +2033,14 @@ function initAlgorithmDatabaseRender() {
         renderOLL(btn.getAttribute("data-oll-filter"));
       });
     });
+    ollSearchInput?.addEventListener("input", () => renderOLL(activeOllFilter));
     renderOLL("ALL");
   }
 
   const pllContainer = document.getElementById("pll-database-grid");
   const pllFilterBtns = document.querySelectorAll("[data-pll-filter]");
+  const pllSearchInput = document.getElementById("pll-search-input");
+  const pllCountBadge = document.getElementById("pll-count-badge");
 
   if (pllContainer && window.CUBE_DATA) {
     let activePllFilter = "ALL";
@@ -2042,9 +2064,21 @@ function initAlgorithmDatabaseRender() {
       activePllFilter = filterCat || "ALL";
       cleanupPllCards();
       pllContainer.innerHTML = "";
-      const list = window.CUBE_DATA.pllCases.filter(c =>
-        activePllFilter === "ALL" ? true : c.category.includes(activePllFilter)
-      );
+      const q = (pllSearchInput?.value || "").trim().toLowerCase();
+      const total = window.CUBE_DATA.pllCases.length;
+      const list = window.CUBE_DATA.pllCases.filter(c => {
+        if (activePllFilter !== "ALL" && !c.category.includes(activePllFilter)) return false;
+        if (!q) return true;
+        const hay = [c.id, c.name, c.category, c.desc, c.alg, c.subAlg, ...(Array.isArray(c.alts) ? c.alts : [])]
+          .filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (pllCountBadge) pllCountBadge.textContent = `表示中: ${list.length} / ${total}種`;
+
+      if (list.length === 0) {
+        pllContainer.innerHTML = `<div class="cfop-empty-state">条件に一致する手順が見つかりませんでした。</div>`;
+        return;
+      }
 
       if ("IntersectionObserver" in window) {
         pllObserver = new IntersectionObserver(entries => {
@@ -2093,11 +2127,11 @@ function initAlgorithmDatabaseRender() {
             <p class="f2l-card-desc">${item.desc}</p>
 
             <div class="f2l-card-alg-bar">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="f2l-card-alg-top">
                 <code class="f2l-card-alg-code" data-alg-code>${cardAlgStr}</code>
-                <div class="f2l-card-alts" data-alts-row></div>
+                <button type="button" class="btn btn-sm" data-ll-copy>コピー</button>
               </div>
-              <button type="button" class="btn btn-sm" data-ll-copy>コピー</button>
+              <div class="f2l-card-alts" data-alts-row></div>
             </div>
 
             <div class="f2l-card-player-row">
@@ -2321,10 +2355,13 @@ function initAlgorithmDatabaseRender() {
         renderPLL(btn.getAttribute("data-pll-filter"));
       });
     });
+    pllSearchInput?.addEventListener("input", () => renderPLL(activePllFilter));
     renderPLL("ALL");
   }
 
   const f2lContainer = document.getElementById("f2l-database-grid");
+  const f2lSearchInput = document.getElementById("f2l-search-input");
+  const f2lCountBadge = document.getElementById("f2l-count-badge");
   if (f2lContainer && window.CUBE_DATA) {
     const SLOT_LABELS = {
       FR: "FR（右手前）",
@@ -2364,9 +2401,23 @@ function initAlgorithmDatabaseRender() {
     const renderF2LCards = () => {
       cleanupF2LCards();
       f2lContainer.innerHTML = "";
-      const list = window.CUBE_DATA.f2lCases.filter(item =>
-        activeFilter === "ALL" ? true : item.group.includes(activeFilter)
-      );
+      const q = (f2lSearchInput?.value || "").trim().toLowerCase();
+      const total = window.CUBE_DATA.f2lCases.length;
+      const list = window.CUBE_DATA.f2lCases.filter(item => {
+        if (activeFilter !== "ALL" && !item.group.includes(activeFilter)) return false;
+        if (!q) return true;
+        const slotAlgs = item.slots ? Object.values(item.slots) : [];
+        const altAlgs = item.alts ? Object.values(item.alts).flat() : [];
+        const hay = [item.id, item.num, item.name, item.group, item.desc, item.alg, ...slotAlgs, ...altAlgs]
+          .filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (f2lCountBadge) f2lCountBadge.textContent = `表示中: ${list.length} / ${total}種`;
+
+      if (list.length === 0) {
+        f2lContainer.innerHTML = `<div class="cfop-empty-state">条件に一致する手順が見つかりませんでした。</div>`;
+        return;
+      }
 
       if ("IntersectionObserver" in window) {
         f2lObserver = new IntersectionObserver(entries => {
@@ -2420,11 +2471,11 @@ function initAlgorithmDatabaseRender() {
             <p class="f2l-card-desc">${item.desc}</p>
 
             <div class="f2l-card-alg-bar">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="f2l-card-alg-top">
                 <code class="f2l-card-alg-code" data-alg-code>${cardAlgStr}</code>
-                <div class="f2l-card-alts" data-alts-row></div>
+                <button type="button" class="btn btn-sm" data-f2l-copy>コピー</button>
               </div>
-              <button type="button" class="btn btn-sm" data-f2l-copy>コピー</button>
+              <div class="f2l-card-alts" data-alts-row></div>
             </div>
 
             <div class="f2l-card-player-row">
@@ -2445,6 +2496,7 @@ function initAlgorithmDatabaseRender() {
         const algCodeEl = card.querySelector("[data-alg-code]");
         const altsRowEl = card.querySelector("[data-alts-row]");
         const copyBtn = card.querySelector("[data-f2l-copy]");
+        const playBtn = card.querySelector("[data-act='play']");
         const speedRow = card.querySelector("[data-speed-row]");
         const pillsEl = card.querySelector("[data-pills]");
 
@@ -2453,6 +2505,7 @@ function initAlgorithmDatabaseRender() {
             clearInterval(playTimer);
             playTimer = null;
           }
+          if (playBtn) playBtn.textContent = "▶";
         };
 
         const syncCardCube = (stepIdx, prevIdx = null) => {
@@ -2537,6 +2590,7 @@ function initAlgorithmDatabaseRender() {
             syncCardCube(0, null);
             renderPills();
           }
+          if (playBtn) playBtn.textContent = "❚❚";
           playTimer = setInterval(() => {
             if (cardStep >= cardTokens.length) {
               stopPlay();
@@ -2616,7 +2670,7 @@ function initAlgorithmDatabaseRender() {
         card.querySelector("[data-act='prev']")?.addEventListener("click", () => jumpStep(cardStep - 1));
         card.querySelector("[data-act='next']")?.addEventListener("click", () => jumpStep(cardStep + 1));
         card.querySelector("[data-act='reset']")?.addEventListener("click", () => jumpStep(0));
-        card.querySelector("[data-act='play']")?.addEventListener("click", startPlay);
+        playBtn?.addEventListener("click", startPlay);
 
         const refreshSpeed = () => {
           if (!speedRow) return;
@@ -2682,6 +2736,8 @@ function initAlgorithmDatabaseRender() {
         renderF2LCards();
       });
     });
+
+    f2lSearchInput?.addEventListener("input", () => renderF2LCards());
 
     document.querySelectorAll("[data-f2l-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3577,7 +3633,20 @@ function initScrollSpyTOC() {
       const itemsHtml = Array.from(headings).map(h => {
         const parentWithId = h.closest("[id]");
         const targetId = parentWithId ? parentWithId.id : "";
-        const cleanTitle = parentWithId?.getAttribute("data-toc-label") || h.textContent.trim();
+        let cleanTitle = parentWithId?.getAttribute("data-toc-label");
+        if (!cleanTitle) {
+          const badge = h.querySelector(".sub-title-badge");
+          if (badge) {
+            const clone = h.cloneNode(true);
+            const cloneBadge = clone.querySelector(".sub-title-badge");
+            const badgeText = cloneBadge.textContent.trim();
+            cloneBadge.remove();
+            const rest = clone.textContent.trim();
+            cleanTitle = rest ? `${badgeText} ${rest}` : badgeText;
+          } else {
+            cleanTitle = h.textContent.trim();
+          }
+        }
         return `<li><a href="#${targetId}">${cleanTitle}</a></li>`;
       }).join("");
 
