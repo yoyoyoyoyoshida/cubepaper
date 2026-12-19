@@ -84,8 +84,22 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 20px);
+  scroll-padding-top: calc(var(--header-height) + 24px);
   font-size: 16px;
+}
+
+.main-content [id],
+[id].chapter-section,
+[id].step-card {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mt-primary);
+  outline-offset: 2px;
 }
 
 body {
@@ -3484,6 +3498,11 @@ code, .alg-code, .code-tag {
 }
 
 @media (max-width: 768px) {
+  .main-content [id],
+  [id].chapter-section,
+  [id].step-card {
+    scroll-margin-top: 16px;
+  }
   .site-header {
     position: static;
   }

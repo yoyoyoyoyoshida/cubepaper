@@ -85,10 +85,10 @@ window.CUBE_DATA = {
   // All 21 PLL Cases (with SpeedCubeDB alternative algorithms)
   pllCases: [
     // --- EPLL (エッジのみ交換: 4種 / 2Look PLL必須) ---
-    { id: "Ua", name: "Ua Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U M U2 M' U M2'", subAlg: "R U' R U R U R U' R' U' R2", alts: ["R2 U' R' U' R U R U R U' R"], desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを反時計回りに3点交換します。", arrows: [[7,3],[3,5],[5,7]] },
-    { id: "Ub", name: "Ub Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U' M U2 M' U' M2'", subAlg: "R2' U R U R' U' R' U' R' U R'", alts: ["R' U R' U' R' U' R' U R U R2"], desc: "3つ揃っている面を「奥（B面）」に向け、残り3つのエッジを時計回りに3点交換します。UaのUをU'に変えるだけ！", arrows: [[7,5],[5,3],[3,7]] },
+    { id: "Ua", name: "Ua Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U M U2 M' U M2'", subAlg: "R U' R U R U R U' R' U' R2", alts: ["R2 U' R' U' R U R U R U' R"], desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを反時計回りに3点交換します。", arrows: [[3,7],[7,5],[5,3]] },
+    { id: "Ub", name: "Ub Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U' M U2 M' U' M2'", subAlg: "R2' U R U R' U' R' U' R' U R'", alts: ["R' U R' U' R' U' R' U R U R2"], desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを時計回りに3点交換します。UaのUをU'に変えるだけ！", arrows: [[3,5],[5,7],[7,3]] },
     { id: "H", name: "H Perm", category: "EPLL (2Look必須)", prob: "1/72", alg: "M2' U M2' U2 M2' U M2'", subAlg: "M2' U' M2' U2 M2' U' M2'", alts: [], desc: "対面するエッジ同士（前後・左右）を十字に入れ替えます。「2-1-2-2-2-1-2」のリズム音で覚えると一瞬で習得できます。", arrows: [[1,7],[7,1],[3,5],[5,3]] },
-    { id: "Z", name: "Z Perm", category: "EPLL (2Look必須)", prob: "1/36", alg: "M2' U M2' U M' U2 M2' U2 M'", subAlg: "R' U' R U' R U R U' R' U R U R2 U' R'", alts: ["M' U' M2' U' M2' U' M' U2 M2'"], desc: "隣り合うエッジ2組を斜めに入れ替えます。「2-1-2-1-1-2-2-2-1」のリズムで高速処理できます。", arrows: [[1,5],[5,1],[3,7],[7,3]] },
+    { id: "Z", name: "Z Perm", category: "EPLL (2Look必須)", prob: "1/36", alg: "M2' U M2' U M' U2 M2' U2 M'", subAlg: "R' U' R U' R U R U' R' U R U R2 U' R'", alts: ["M' U' M2' U' M2' U' M' U2 M2'"], desc: "隣り合うエッジ2組を斜めに入れ替えます。「2-1-2-1-1-2-2-2-1」のリズムで高速処理できます。", arrows: [[1,3],[3,1],[5,7],[7,5]] },
 
     // --- 隣接コーナー交換 & 対角コーナー交換 (2Look PLL推奨 & Full PLL) ---
     { id: "Jb", name: "Jb Perm", category: "隣接コーナー交換 (2Look推奨)", prob: "1/18", alg: "R U R' F' R U R' U' R' F R2 U' R'", subAlg: "r' F R F' r U2 R' U R U2 R'", alts: [], desc: "PLLの中で最も回しやすい最強パームの一つ。2Look PLLではヘッドライトを「左」に向けて回すとコーナーが一発で揃います。", arrows: [[2,8],[8,2],[5,7],[7,5]] },
@@ -112,10 +112,10 @@ window.CUBE_DATA = {
     { id: "Nb", name: "Nb Perm", category: "対角コーナー交換", prob: "1/72", alg: "R' U R U' R' F' U' F R U R' F R' F' R U' R", subAlg: "r' D' F r U' r' F' D r2 U r' U' r' F r F'", alts: [], desc: "Naパームの左右対称にあたる対角交換パーム。出現確率は1/72と低めです。", arrows: [[0,8],[8,0],[3,5],[5,3]] },
 
     // --- Gパーム 4種 (コーナー3点＋エッジ3点同時交換) ---
-    { id: "Ga", name: "Ga Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U R' U R' U' R U' R2 D U' R' U R D'", subAlg: "R2 u R' U R' U' R u' R2 y' R' U R", alts: [], desc: "Gパーム4種合計で出現確率16/72（約22%・4.5回に1回）！ヘッドライトを左、2個バーを手前右に置いて回すRUD手順が主流です。", arrows: [[0,2],[2,6],[6,0],[1,5],[5,3],[3,1]] },
-    { id: "Gb", name: "Gb Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R' U' R U D' R2 U R' U R U' R U' R2 D", subAlg: "R' U' R y R2 u R' U R U' R u' R2", alts: [], desc: "Gaパームの逆手順。ヘッドライトを左、2個バーを左奥に置いて回します。", arrows: [[0,6],[6,2],[2,0],[1,3],[3,5],[5,1]] },
-    { id: "Gc", name: "Gc Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U' R U' R U R' U R2 D' U R U' R' D", subAlg: "R2 u' R U' R U R' u R2 y R U' R'", alts: [], desc: "Gaパームの前後対称形。ヘッドライトを左、2個バーを右奥に置いて回します。", arrows: [[0,8],[8,2],[2,0],[1,5],[5,7],[7,1]] },
-    { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", alts: [], desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを左手前に置いて回します。", arrows: [[0,2],[2,8],[8,0],[1,7],[7,5],[5,1]] }
+    { id: "Ga", name: "Ga Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U R' U R' U' R U' R2 D U' R' U R D'", subAlg: "R2 u R' U R' U' R u' R2 y' R' U R", alts: [], desc: "Gパーム4種合計で出現確率16/72（約22%・4.5回に1回）！ヘッドライトを左、2個バーを手前右（F面の右）に置いて回すRUD手順が主流です。", arrows: [[0,2],[2,6],[6,0],[1,3],[3,5],[5,1]] },
+    { id: "Gb", name: "Gb Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R' U' R U D' R2 U R' U R U' R U' R2 D", subAlg: "R' U' R y R2 u R' U R U' R u' R2", alts: [], desc: "Gaパームの逆手順。ヘッドライトを左、2個バーを右奥（R面の奥側）に置いて回します。", arrows: [[0,6],[6,8],[8,0],[1,7],[7,3],[3,1]] },
+    { id: "Gc", name: "Gc Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R2 U' R U' R U R' U R2 D' U R U' R' D", subAlg: "R2 u' R U' R U R' u R2 y R U' R'", alts: [], desc: "Gaパームの前後対称形。ヘッドライトを左、2個バーを奥右（B面の右側）に置いて回します。", arrows: [[0,6],[6,8],[8,0],[3,5],[5,7],[7,3]] },
+    { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", alts: [], desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを右手前（R面の手前側）に置いて回します。", arrows: [[0,2],[2,6],[6,0],[1,3],[3,7],[7,1]] }
   ],
 
   // Full 41 SpeedCubeDB F2L Cases + Keyhole (4-slot FR/FL/BR/BL support)
@@ -405,8 +405,8 @@ window.CUBE_DATA = {
     { name: "キューブ・イン・キューブ・イン・キューブ", alg: "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'", altAlg: "F' R' U' F' U L' B U' B2 U' F' R' B R2 F U L U", desc: "3×3の中に2×2、さらにその中に1×1のキューブが入れ子になっている超豪華ディスプレイ模様。" },
     { name: "6面十字（クロス・パターン）", alg: "U F B' L2 U2 L2 F' B U2 L2 U", altAlg: "R2 L' D F2 R' D' R' L U' D R D B2 R' U D2", desc: "すべての面に綺麗な十字（クロス）が浮かび上がる対称パターン。" },
     { name: "アナコンダ（スネーク）", alg: "L U B' U' R L' B R' F B' D R D' F'", altAlg: "F D R' D' B F' R B' L R' U B U' L'", desc: "1本の長い帯が6面を一筆書きのように巻き付く模様。" },
-    { name: "スーパーフリップ (Superflip)", alg: "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2", altAlg: "(M' U)4 x y' (M' U)4 x y' (M' U)4", desc: "すべてのパーツの位置は合っているのに、12個すべてのエッジの向きだけが反転している数学的に最も遠い状態（最短20手＝神の数字の証明に使われた形）。" },
-    { name: "日の丸（日本国旗）", alg: "M E M' E'", altAlg: "U D' R L' F B' U D'", desc: "赤センターを正面、白を上に置いてヘソキューブ手順を応用すると、白い背景の真ん中に赤い丸が浮かぶ日の丸が完成します！" }
+    { name: "スーパーフリップ (Superflip)", alg: "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2", altAlg: "M' U M' U M' U M' U x y' M' U M' U M' U M' U x y' M' U M' U M' U M' U x y'", desc: "すべてのパーツの位置は合っているのに、12個すべてのエッジの向きだけが反転している数学的に最も遠い状態（最短20手＝神の数字の証明に使われた形）。" },
+    { name: "日の丸（日本国旗）", alg: "x2 M' E M E'", altAlg: "z' U D' F' B R L' U D'", desc: "白を真上・緑を正面（赤を右）に持って M' E M E' を回すと（黄色上基準では x2 M' E M E'）、白い背景の中央に真っ赤な円が浮かぶ「日の丸」が完成します！" }
   ],
 
   // Comprehensive Glossary

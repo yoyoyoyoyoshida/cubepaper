@@ -207,7 +207,7 @@ class RubiksCubeState {
     if (!token) return;
     const clean = token.trim();
     if (!clean) return;
-    const m = clean.match(/^([RLUDFBMSrludfbxyz]w?)(2'?|'|3)?$/);
+    const m = clean.match(/^([RLUDFBMSErludfbxyz]w?)(2'?|'|3)?$/);
     if (!m) return;
     const base = m[1];
     const mod = m[2] || "";
@@ -234,7 +234,7 @@ class RubiksCubeState {
   }
 
   static invertToken(token) {
-    const m = token.trim().match(/^([RLUDFBMSrludfbxyz]w?)(2'?|'|3)?$/);
+    const m = token.trim().match(/^([RLUDFBMSErludfbxyz]w?)(2'?|'|3)?$/);
     if (!m) return token;
     const base = m[1];
     const mod = m[2] || "";
@@ -825,20 +825,22 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     `;
     document.body.appendChild(modal);
 
-    document.getElementById("floating-3d-close").addEventListener("click", () => {
+    const closeModal = () => {
       if (window.__floatingSimTimer) {
         clearInterval(window.__floatingSimTimer);
         window.__floatingSimTimer = null;
       }
+      const pb = document.getElementById("floating-3d-play");
+      if (pb) pb.textContent = "▶ 再生";
       modal.classList.remove("open");
-    });
+    };
+    document.getElementById("floating-3d-close").addEventListener("click", closeModal);
     modal.addEventListener("click", e => {
-      if (e.target === modal) {
-        if (window.__floatingSimTimer) {
-          clearInterval(window.__floatingSimTimer);
-          window.__floatingSimTimer = null;
-        }
-        modal.classList.remove("open");
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
       }
     });
   }
@@ -875,6 +877,15 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
   document.getElementById("floating-3d-alg-label").textContent = algStr;
 
   const getTiming = () => speedMap[activeSpeedKey] || speedMap["1"];
+  const playBtnEl = document.getElementById("floating-3d-play");
+
+  const stopAuto = () => {
+    if (window.__floatingSimTimer) {
+      clearInterval(window.__floatingSimTimer);
+      window.__floatingSimTimer = null;
+    }
+    if (playBtnEl) playBtnEl.textContent = "▶ 再生";
+  };
 
   const syncStep = (s, useAnim = false) => {
     const prevStep = curStep;
@@ -901,7 +912,7 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     const sp = document.createElement("span");
     sp.className = `alg-move-pill ${curStep === 0 ? "active" : "done"}`;
     sp.textContent = "START";
-    sp.onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(0, false); };
+    sp.onclick = () => { stopAuto(); syncStep(0, false); };
     pillsEl.appendChild(sp);
 
     tokens.forEach((t, i) => {
@@ -909,14 +920,14 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
       const n = i + 1;
       p.className = `alg-move-pill ${curStep === n ? "active" : curStep > n ? "done" : ""}`;
       p.textContent = `${n}: ${t}`;
-      p.onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(n, Math.abs(n - curStep) === 1); };
+      p.onclick = () => { stopAuto(); syncStep(n, Math.abs(n - curStep) === 1); };
       pillsEl.appendChild(p);
     });
 
     const gp = document.createElement("span");
     gp.className = `alg-move-pill ${curStep === tokens.length ? "active" : ""}`;
     gp.textContent = "GOAL";
-    gp.onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(tokens.length, false); };
+    gp.onclick = () => { stopAuto(); syncStep(tokens.length, false); };
     pillsEl.appendChild(gp);
   };
 
@@ -927,10 +938,10 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     }
     if (curStep >= tokens.length) syncStep(0, false);
     const { stepMs } = getTiming();
+    if (playBtnEl) playBtnEl.textContent = "❚❚ 停止";
     window.__floatingSimTimer = setInterval(() => {
       if (curStep >= tokens.length) {
-        clearInterval(window.__floatingSimTimer);
-        window.__floatingSimTimer = null;
+        stopAuto();
         return;
       }
       syncStep(curStep + 1, true);
@@ -948,10 +959,15 @@ window.openFloating3DSimulatorModal = (algStr, setupStr = "") => {
     };
   });
 
-  document.getElementById("floating-3d-prev").onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(curStep - 1, true); };
-  document.getElementById("floating-3d-next").onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(curStep + 1, true); };
-  document.getElementById("floating-3d-reset").onclick = () => { clearInterval(window.__floatingSimTimer); window.__floatingSimTimer = null; syncStep(0, false); };
-  document.getElementById("floating-3d-play").onclick = startAuto;
+  document.getElementById("floating-3d-prev").onclick = () => { stopAuto(); syncStep(curStep - 1, true); };
+  document.getElementById("floating-3d-next").onclick = () => { stopAuto(); syncStep(curStep + 1, true); };
+  document.getElementById("floating-3d-reset").onclick = () => { stopAuto(); syncStep(0, false); };
+  if (playBtnEl) {
+    playBtnEl.onclick = () => {
+      if (window.__floatingSimTimer) stopAuto();
+      else startAuto();
+    };
+  }
 
   syncStep(0, false);
   setTimeout(startAuto, 250);
@@ -1362,18 +1378,20 @@ function initInlineStepPlayers() {
       }
     };
 
-    const stopAutoPlay = () => {
-      if (playInterval) {
-        clearInterval(playInterval);
-        playInterval = null;
-      }
-    };
-
     const btnPrev = playerEl.querySelector("[data-act='prev']");
     const btnPlay = playerEl.querySelector("[data-act='play']");
     const btnNext = playerEl.querySelector("[data-act='next']");
     const btnReset = playerEl.querySelector("[data-act='reset']");
     const btnLoadSim = playerEl.querySelector("[data-act='load-sim']");
+    const origPlayLabel = btnPlay ? btnPlay.textContent : "▶";
+
+    const stopAutoPlay = () => {
+      if (playInterval) {
+        clearInterval(playInterval);
+        playInterval = null;
+      }
+      if (btnPlay) btnPlay.textContent = origPlayLabel;
+    };
 
     const startInlineAutoPlay = () => {
       if (playInterval) {
@@ -1388,6 +1406,7 @@ function initInlineStepPlayers() {
       if (typeof window.__internalSyncSimStep === "function") {
         window.__internalSyncSimStep(algStr, setupStr, currentStep);
       }
+      if (btnPlay) btnPlay.textContent = "❚❚";
       playInterval = setInterval(playTick, 420 / getAlgSpeed());
     };
 
@@ -1688,6 +1707,11 @@ function initLessonSlideModal() {
       slideIdx++;
       renderSlide();
     } else {
+      backdrop.classList.remove("open");
+    }
+  });
+  document.addEventListener("keydown", e =>{
+    if (e.key === "Escape" && backdrop.classList.contains("open")) {
       backdrop.classList.remove("open");
     }
   });
@@ -2815,13 +2839,26 @@ function initGlossarySystem() {
   let activeCat = "ALL";
   let query = "";
 
+  const CAT_KEYWORDS = {
+    "F2L": ["F2L"],
+    "解法": ["解法"],
+    "トリガー": ["トリガー", "指使い", "手順", "基本"],
+    "技術": ["技術", "判断", "理論", "模様"],
+    "ハード": ["ハード"],
+    "大会": ["大会", "競技", "歴史"]
+  };
+
   const renderGlossary = () =>{
     if (!grid || !window.CUBE_DATA) return;
     grid.innerHTML = "";
     const filtered = window.CUBE_DATA.glossary.filter(item =>{
       const matchKana = activeKana === "ALL" || item.kana === activeKana;
-      const matchCat = activeCat === "ALL" || item.cat.includes(activeCat);
-      const q = query.toLowerCase();
+      let matchCat = activeCat === "ALL";
+      if (!matchCat) {
+        const keys = CAT_KEYWORDS[activeCat] || [activeCat];
+        matchCat = keys.some(k => item.cat.includes(k));
+      }
+      const q = query.trim().toLowerCase();
       const matchQuery = !q ||
         item.term.toLowerCase().includes(q) ||
         item.desc.toLowerCase().includes(q) ||
@@ -2831,6 +2868,11 @@ function initGlossarySystem() {
 
     if (countBadge) {
       countBadge.textContent = `${filtered.length} 用語を表示中`;
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="cfop-empty-state" style="grid-column:1 / -1;">該当する用語が見つかりませんでした。検索語やフィルタ条件を変更してください。</div>`;
+      return;
     }
 
     filtered.forEach(item =>{
@@ -3109,7 +3151,7 @@ function initVirtualSimulatorApp() {
           gameRunning = false;
           clearInterval(gameTick);
           const finalSec = ((performance.now() - gameStartTime) / 1000).toFixed(2);
-          if (timerEl) timerEl.textContent = ` COMPLETE! ${finalSec}s`;
+          if (timerEl) timerEl.textContent = `COMPLETE! ${finalSec}s`;
         }
       });
     });
@@ -3405,14 +3447,82 @@ function initCameraSolverApp() {
       document.getElementById("solver-load-to-3d")?.addEventListener("click", () =>{
         window.loadAlgorithmIntoMainSimulator(solution, appliedScrambleHistory.join(" "));
       });
+      return;
+    }
+
+    const diag = (() => {
+      const f = solverCube.faces;
+      const cMap = {};
+      for (const side of ["U","D","F","B","L","R"]) cMap[side] = f[side][4];
+      const CORNERS = [
+        [["U",0],["B",2],["L",0]], [["U",2],["R",2],["B",0]],
+        [["U",8],["F",2],["R",0]], [["U",6],["L",2],["F",0]],
+        [["D",0],["F",6],["L",8]], [["D",2],["R",6],["F",8]],
+        [["D",8],["B",6],["R",8]], [["D",6],["L",6],["B",8]]
+      ];
+      const EDGES = [
+        [["U",1],["B",1]], [["U",5],["R",1]], [["U",7],["F",1]], [["U",3],["L",1]],
+        [["D",1],["F",7]], [["D",5],["R",7]], [["D",7],["B",7]], [["D",3],["L",7]],
+        [["F",5],["R",3]], [["F",3],["L",5]], [["B",3],["R",5]], [["B",5],["L",3]]
+      ];
+      const cTargets = CORNERS.map(tr => tr.map(([s]) => cMap[s]));
+      const eTargets = EDGES.map(pr => pr.map(([s]) => cMap[s]));
+      let twistSum = 0;
+      const cPerm = [];
+      for (let i = 0; i < 8; i++) {
+        const cols = CORNERS[i].map(([s, idx]) => f[s][idx]);
+        let match = -1, ori = 0;
+        for (let t = 0; t < 8; t++) {
+          const tgt = cTargets[t];
+          for (let sh = 0; sh < 3; sh++) {
+            if (cols[0] === tgt[sh] && cols[1] === tgt[(sh + 1) % 3] && cols[2] === tgt[(sh + 2) % 3]) {
+              match = t; ori = sh; break;
+            }
+          }
+          if (match !== -1) break;
+        }
+        if (match === -1 || cPerm.includes(match)) return { ok: false, kind: "bad_piece", msg: "実在しない配色（または重複）のコーナーパーツが含まれています。" };
+        cPerm.push(match);
+        twistSum = (twistSum + ori) % 3;
+      }
+      let flipSum = 0;
+      const ePerm = [];
+      for (let i = 0; i < 12; i++) {
+        const cols = EDGES[i].map(([s, idx]) => f[s][idx]);
+        let match = -1, ori = 0;
+        for (let t = 0; t < 12; t++) {
+          const tgt = eTargets[t];
+          if (cols[0] === tgt[0] && cols[1] === tgt[1]) { match = t; ori = 0; break; }
+          if (cols[0] === tgt[1] && cols[1] === tgt[0]) { match = t; ori = 1; break; }
+        }
+        if (match === -1 || ePerm.includes(match)) return { ok: false, kind: "bad_piece", msg: "実在しない配色（または重複）のエッジパーツが含まれています。" };
+        ePerm.push(match);
+        flipSum = (flipSum + ori) % 2;
+      }
+      const parity = arr => {
+        let inv = 0;
+        for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) if (arr[i] > arr[j]) inv++;
+        return inv % 2;
+      };
+      if (twistSum !== 0) return { ok: false, kind: "corner_twist", msg: "コーナーツイスト・パリティを検出しました（コーナーのねじれの和が3の倍数ではありません）。" };
+      if (flipSum !== 0) return { ok: false, kind: "edge_flip", msg: "エッジ反転パリティを検出しました（裏返っているエッジが奇数個あります）。" };
+      if (parity(cPerm) !== parity(ePerm)) return { ok: false, kind: "perm_parity", msg: "置換パリティを検出しました（2つのパーツだけが単独交換された状態です）。" };
+      return { ok: true };
+    })();
+
+    if (diag.ok) {
+      resultBox.innerHTML = `
+        <div style="color:#69f0ae;font-weight:800;margin-bottom:6px;">[検証成功] 6面完成可能な正常な配置です（パリティエラーなし）</div>
+        <p style="font-size:0.86rem;color:var(--text-muted-on-dark);margin-bottom:0;">
+          パーツ構成・コーナーねじれ総和・エッジ向き総和・置換パリティのすべてが数学的に正しい状態です。解答手順の3D自動再生を試すには「テスト用スクランブル」または「デモ自動スキャン」をお使いください。
+        </p>
+      `;
     } else {
       resultBox.innerHTML = `
         <div style="color:#ff8a80;font-weight:800;margin-bottom:6px;">[警告] 6面完成不可能エラー（物理的パリティ検出）</div>
-        <p style="font-size:0.88rem;margin-bottom:6px;">
-          各色の枚数（9枚ずつ）は正しいですが、<strong>「1つのエッジだけが反転（エッジパリティ）」「1つのコーナーだけがねじれている（コーナートイスト）」</strong>または<strong>「2つのパーツだけが単独交換」</strong>されています。
-        </p>
+        <p style="font-size:0.88rem;margin-bottom:6px;"><strong>${diag.msg}</strong></p>
         <p style="font-size:0.85rem;color:var(--text-muted-on-dark);margin-bottom:0;">
-          対処法：通常の回転では数学的に絶対に揃いません（全配置の11/12は完成不可能領域）。上面を45度ひねってエッジパーツを1つ抜き取り、一度6面が完成した状態にパーツを組み立て直してください。
+          対処法：通常の回転では数学的に絶対に揃いません（全配置の11/12は完成不可能領域）。上面を45度ひねって該当パーツを抜き取り、一度6面が完成した状態に組み立て直してください。
         </p>
       `;
     }
@@ -3488,7 +3598,7 @@ function initCrossTrainerApp() {
       if (remaining <= 0) {
         clearInterval(inspInterval);
         inspInterval = null;
-        if (countdownEl) countdownEl.textContent = " 15秒経過 (TIME UP!)";
+        if (countdownEl) countdownEl.textContent = "15秒経過 (TIME UP!)";
         return;
       }
       let alertTag = "";
@@ -3562,14 +3672,17 @@ function initTimerAndAlgTrainerApp() {
       historyBody.appendChild(tr);
     });
 
-    if (bestEl && solves.length >0) {
-      const min = Math.min(...solves.map(s =>s.time));
-      bestEl.textContent = min.toFixed(2) + "s";
+    if (bestEl) {
+      bestEl.textContent = solves.length > 0 ? Math.min(...solves.map(s => s.time)).toFixed(2) + "s" : "-";
     }
     if (ao5El) ao5El.textContent = computeAo5(solves);
     if (ao12El) {
-      const mean = solves.reduce((acc, s) =>acc + s.time, 0) / (solves.length || 1);
-      ao12El.textContent = mean.toFixed(2) + "s";
+      if (solves.length === 0) {
+        ao12El.textContent = "-";
+      } else {
+        const mean = solves.reduce((acc, s) => acc + s.time, 0) / solves.length;
+        ao12El.textContent = mean.toFixed(2) + "s";
+      }
     }
   };
 
@@ -3584,7 +3697,7 @@ function initTimerAndAlgTrainerApp() {
     } else {
       running = false;
       clearInterval(tickTimer);
-      const finalSec = parseFloat(((performance.now() - startTime) / 1000).toFixed(2));
+      const finalSec = Math.max(0.01, parseFloat(((performance.now() - startTime) / 1000).toFixed(2)));
       if (clockEl) clockEl.textContent = `${finalSec.toFixed(2)}s`;
       const estMoves = parseInt(document.getElementById("tps-stm-input")?.value || "55", 10);
       solves.push({ time: finalSec, moves: estMoves });
@@ -3597,6 +3710,7 @@ function initTimerAndAlgTrainerApp() {
   document.getElementById("timer-btn-new-scramble")?.addEventListener("click", genWcaScramble);
   document.getElementById("timer-btn-clear")?.addEventListener("click", () =>{
     solves = [];
+    if (!running && clockEl) clockEl.textContent = "0.00s";
     renderStats();
   });
 
