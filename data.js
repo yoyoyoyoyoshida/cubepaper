@@ -3,7 +3,7 @@
    ========================================================================== */
 
 window.CUBE_DATA = {
-  // 2Look EO (3) + Full OLL 57 Cases (SpeedCubeDB numbering & algs)
+  // 2Look EO (3) + Full OLL 57 Cases
   ollCases: [
     // --- 2-Look Edge Orientation (EO) ---
     { id: "EO-1", num: "EO 1", name: "L字型（時計の9時と12時）", category: "2Look-EO", alg: "F U R U' R' F'", alts: ["f R U R' U' f'"], desc: "黄色エッジが9時と12時のL字に並んでいる状態。Fでセクシームーブの逆（U R U' R'）を挟むと一発で十字になります。" },
@@ -82,7 +82,7 @@ window.CUBE_DATA = {
     { id: "OLL-57", num: "OLL 57", name: "H型 (Mummy)", category: "ナイト・アロー・Awkward", alg: "R U R' U' M' U R U' r'", alts: [], desc: "4コーナーすべて完成＋対面2エッジ反転のH字型。OLL 28の逆手順です。" }
   ],
 
-  // All 21 PLL Cases (with SpeedCubeDB alternative algorithms)
+  // All 21 PLL Cases (with alternative algorithms)
   pllCases: [
     // --- EPLL (エッジのみ交換: 4種 / 2Look PLL必須) ---
     { id: "Ua", name: "Ua Perm", category: "EPLL (2Look必須)", prob: "1/18", alg: "M2' U M U2 M' U M2'", subAlg: "R U' R U R U R U' R' U' R2", alts: ["R2 U' R' U' R U R U R U' R"], desc: "3つ揃っている面（完全面）を「奥（B面）」に向け、残り3つのエッジを反時計回りに3点交換します。", arrows: [[3,7],[7,5],[5,3]] },
@@ -118,7 +118,7 @@ window.CUBE_DATA = {
     { id: "Gd", name: "Gd Perm", category: "Gパーム (最頻出群 16/72)", prob: "1/18", alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'", subAlg: "R U R' y' R2 u' R U' R' U R' u R2", alts: [], desc: "Gcパームの逆手順。ヘッドライトを左、2個バーを右手前（R面の手前側）に置いて回します。", arrows: [[0,2],[2,6],[6,0],[1,3],[3,7],[7,1]] }
   ],
 
-  // Full 41 SpeedCubeDB F2L Cases + Keyhole (4-slot FR/FL/BR/BL support)
+  // Full 41 F2L Cases + Keyhole (4-slot FR/FL/BR/BL support)
   f2lCases: [
     // --- 基本IT型 (01-04) ---
     {

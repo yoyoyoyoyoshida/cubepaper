@@ -3731,11 +3731,11 @@ function initTimerAndAlgTrainerApp() {
 }
 
 /* --------------------------------------------------------------------------
-   11. ManabiTimes-Style Inline Article TOC Box ("目次") & ScrollSpy
+   11. Inline Article TOC Box ("目次") & ScrollSpy
    -------------------------------------------------------------------------- */
 function initScrollSpyTOC() {
   // Automatically inject an inline "目次" box at the top of the primary chapter-section
-  // and add the ManabiTimes-style "レベル / 分野" metadata bar if not already present.
+  // and add the "レベル / 分野" metadata bar if not already present.
   const mainContent = document.querySelector(".main-content");
   if (mainContent && !document.querySelector(".inline-article-toc") && !document.body.classList.contains("home-page")) {
     const headings = mainContent.querySelectorAll(".beginner-roadmap-box[id] .beginner-roadmap-title, .sub-section[id] h3, .step-card[id] .step-title");
@@ -3777,7 +3777,7 @@ function initScrollSpyTOC() {
       // Insert right after the first chapter-header + intro paragraph
       const firstHeader = mainContent.querySelector(".chapter-header");
       if (firstHeader) {
-        // Also insert ManabiTimes-style Level & Category bar right below chapter-header
+        // Also insert Level & Category bar right below chapter-header
         const pagePath = window.location.pathname.split("/").pop() || "index.html";
         const levelMetaMap = {
           "index.html": { level: "★ 基本的な記事", cat: "基礎構造・配色・回転記号" },
@@ -3818,7 +3818,7 @@ function initScrollSpyTOC() {
     }
   }
 
-  // Upgrade Right Sidebar headings to ManabiTimes "分野別に記事を探す / レベル別に探す" style
+  // Upgrade Right Sidebar headings
   const tocHeadings = document.querySelectorAll(".toc-heading");
   if (tocHeadings.length >= 1) {
     tocHeadings[0].textContent = "分野・ページ別に記事を探す";

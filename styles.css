@@ -1,6 +1,6 @@
 /* ==========================================================================
    GACHI CUBE - Complete Speedcubing & Rubik's Cube Encyclopedia
-   ManabiTimes-Inspired Clean Academic UI Design System (Vanilla CSS)
+   Clean Academic UI Design System (Vanilla CSS)
    - Color Scheme: Clean Sky-Blue / Teal Primary (#2b7bb9 / #1e629c),
      Soft Ice-Blue Tints (#f0f7fc), Crisp White Article Sheet (#ffffff)
      over Light Gray Canvas (#f4f6f8)
@@ -10,7 +10,7 @@
    ========================================================================== */
 
 :root {
-  /* ManabiTimes-Inspired Clean Educational Color Palette */
+  /* Clean Educational Color Palette */
   --bg-primary: #f4f6f8;        /* Page background canvas */
   --bg-surface: #ffffff;        /* Main article white sheet */
   --bg-elevated: #f0f7fc;       /* Soft sky-blue tint for TOC & boxes */
@@ -34,7 +34,7 @@
   --cube-orange: #ff7700;
   --cube-gray: #495057;
 
-  /* ManabiTimes Accent Tokens */
+  /* Accent Tokens */
   --mt-primary: #2b7bb9;        /* Signature academic blue */
   --mt-primary-dark: #1e5f94;
   --mt-primary-light: #d7eaf8;
@@ -112,7 +112,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Typography Hierarchy (ManabiTimes Editorial Scale) */
+/* Typography Hierarchy (Editorial Scale) */
 h1, h2, h3, h4, h5 {
   line-height: 1.45;
   font-weight: 700;
@@ -150,7 +150,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   ManabiTimes-Style Clean Global Header & Sub-Navigation
+   Clean Global Header & Sub-Navigation
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -303,7 +303,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   Breadcrumb Bar (ManabiTimes Compact Trail)
+   Breadcrumb Bar (Compact Trail)
    ========================================================================== */
 .breadcrumb-bar {
   background-color: #ffffff;
@@ -456,7 +456,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   ManabiTimes 2-Column Container:
+   2-Column Container:
    Main Article Sheet on LEFT (1fr) + Category/Level Sidebar on RIGHT (300px)
    ========================================================================== */
 .page-layout {
@@ -482,7 +482,7 @@ code, .alg-code, .code-tag {
   top: calc(var(--header-height) + 16px);
 }
 
-/* Right Sidebar Widget Styling (ManabiTimes "ほかの記事を探す / 分野別 / レベル別" style) */
+/* Right Sidebar Widget Styling */
 .toc-card {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
@@ -536,7 +536,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   ManabiTimes Inline Article Table of Contents Box ("目次")
+   Inline Article Table of Contents Box ("目次")
    ========================================================================== */
 .inline-article-toc {
   background-color: #f7fbff;
@@ -602,7 +602,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   Article Level / Category Meta Bar (ManabiTimes "レベル: ★ 基本的な記事" style)
+   Article Level / Category Meta Bar
    ========================================================================== */
 .article-meta-bar {
   display: flex;
@@ -643,7 +643,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   Main Article Sheet & Headings (H1, H2, H3 ManabiTimes Bars)
+   Main Article Sheet & Headings
    ========================================================================== */
 .chapter-section {
   background-color: var(--bg-surface);
@@ -692,7 +692,7 @@ code, .alg-code, .code-tag {
   letter-spacing: 0.04em;
 }
 
-/* Article Title (ManabiTimes clean 24-26px scale) */
+/* Article Title */
 .chapter-title-block h2 {
   font-size: 1.55rem;
   font-weight: 800;
@@ -706,7 +706,7 @@ code, .alg-code, .code-tag {
   padding-top: 8px;
 }
 
-/* ManabiTimes Signature H2/H3 Section Heading Bar:
+/* Section Heading Bar:
    Soft ice-blue background + solid blue left border */
 .sub-section h3 {
   font-size: 1.22rem;
@@ -901,7 +901,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   Cards, Theorem / Point Boxes & Callouts (ManabiTimes "定理・例題・ポイント" Box Style)
+   Cards, Theorem / Point Boxes & Callouts
    ========================================================================== */
 .card-grid-2, .grid-2 {
   display: grid;
@@ -1466,7 +1466,7 @@ code, .alg-code, .code-tag {
   }
 }
 
-/* ManabiTimes Point / Theorem Callout Boxes */
+/* Point / Theorem Callout Boxes */
 .callout, .callout-box {
   border-radius: var(--radius-sm);
   padding: 16px 20px;
@@ -2432,7 +2432,7 @@ code, .alg-code, .code-tag {
 }
 
 /* ==========================================================================
-   Tables (ManabiTimes Clean Academic Table Style)
+   Tables (Clean Academic Table Style)
    ========================================================================== */
 .table-wrap {
   width: 100%;
@@ -2606,7 +2606,7 @@ code, .alg-code, .code-tag {
 .sticker-X { background-color: #16191d; box-shadow: none; }
 
 /* ==========================================================================
-   Stripe-Inspired Home Hero & Concise Pillars (Clean Solid Colors)
+   Home Hero & Concise Pillars (Clean Solid Colors)
    ========================================================================== */
 .philosophy-hero-card {
   position: relative;
@@ -2632,7 +2632,7 @@ code, .alg-code, .code-tag {
   }
 }
 
-.stripe-hero-grid {
+.hero-ed-hero-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.95fr;
   gap: 28px;
@@ -2703,14 +2703,14 @@ code, .alg-code, .code-tag {
   max-width: 520px;
 }
 
-.stripe-hero-actions {
+.hero-ed-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
 
-.stripe-btn-primary {
+.hero-ed-btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2724,12 +2724,12 @@ code, .alg-code, .code-tag {
   transition: transform 0.22s cubic-bezier(0.34, 1.5, 0.64, 1), background-color 0.2s ease;
 }
 
-.stripe-btn-primary:hover {
+.hero-ed-btn-primary:hover {
   transform: translateY(-2px);
   background-color: #2563eb;
 }
 
-.stripe-btn-secondary {
+.hero-ed-btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2743,12 +2743,12 @@ code, .alg-code, .code-tag {
   transition: transform 0.22s cubic-bezier(0.34, 1.5, 0.64, 1), background-color 0.2s ease;
 }
 
-.stripe-btn-secondary:hover {
+.hero-ed-btn-secondary:hover {
   transform: translateY(-2px);
   background-color: #e2e8f0;
 }
 
-.stripe-cube-showcase {
+.hero-ed-cube-showcase {
   background-color: #0a2540;
   border-radius: 14px;
   padding: 18px 16px 16px;
@@ -2759,7 +2759,7 @@ code, .alg-code, .code-tag {
   box-shadow: 0 12px 28px rgba(10, 37, 64, 0.16);
 }
 
-.stripe-cube-btn-row {
+.hero-ed-cube-btn-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2767,7 +2767,7 @@ code, .alg-code, .code-tag {
   margin-top: 2px;
 }
 
-.stripe-cube-btn {
+.hero-ed-cube-btn {
   appearance: none;
   border: 1px solid #26486b;
   background-color: #133557;
@@ -2781,12 +2781,12 @@ code, .alg-code, .code-tag {
   transition: background-color 0.18s ease, transform 0.18s ease;
 }
 
-.stripe-cube-btn:hover {
+.hero-ed-cube-btn:hover {
   background-color: #1e4b78;
   transform: translateY(-1px);
 }
 
-.stripe-cube-btn.is-reset {
+.hero-ed-cube-btn.is-reset {
   background-color: #2563eb;
   border-color: #2563eb;
   color: #ffffff;
@@ -2838,7 +2838,7 @@ code, .alg-code, .code-tag {
 }
 
 @media (max-width: 900px) {
-  .stripe-hero-grid {
+  .hero-ed-hero-grid {
     grid-template-columns: 1fr;
   }
 }
