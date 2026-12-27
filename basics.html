@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219a">
+  <link rel="stylesheet" href="styles.css?v=20261227a">
 </head>
 <body>
 
@@ -36,15 +36,16 @@
         <img src="logo.png" alt="GACHI CUBE" class="brand-logo">
         <div class="brand-title-group">
           <span class="brand-name">GACHI CUBE</span>
-          <span class="brand-tagline">ルービックキューブの解き方・解法・手順表・用語解説</span>
+          <span class="brand-tagline">ルービックキューブの解き方・手順・用語をやさしく解説</span>
         </div>
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="index.html" class="nav-link">ホーム</a>
-        <a href="basics.html" class="nav-link active">揃える前の基礎知識</a>
-        <a href="beginner.html" class="nav-link">初心者向け7ステップ</a>
-        <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
-        <a href="cfop.html" class="nav-link">手順表</a>
+        <a href="basics.html" class="nav-link active">基礎知識</a>
+        <a href="beginner.html" class="nav-link">6面を揃える</a>
+        <a href="cfop.html" class="nav-link">速くする</a>
+        <a href="methods.html" class="nav-link">他の解き方</a>
+        <a href="extra.html" class="nav-link">選び方・模様</a>
         <a href="glossary.html" class="nav-link">用語</a>
       </nav>
     </div>
@@ -66,13 +67,13 @@
     <aside class="toc-sidebar" aria-label="基礎知識の目次">
       <div class="toc-card">
         <div class="toc-heading">コンテンツ一覧</div>
-        <ul class="toc-list">
-          <li><a href="basics.html" class="toc-link active">1. 揃える前の基礎知識</a></li>
-          <li><a href="basics.html#sec-notation" class="toc-link">2. 回転記号と手数基準</a></li>
-          <li><a href="beginner.html" class="toc-link">3. 初心者向け7ステップ</a></li>
-          <li><a href="methods.html" class="toc-link">4. 別解法と2×2と4×4</a></li>
-          <li><a href="cfop.html" class="toc-link">5. 手順表（CFOP・模様）</a></li>
-          <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+                <ul class="toc-list">
+          <li><a href="basics.html" class="toc-link active">1. 基礎知識・回転記号</a></li>
+          <li><a href="beginner.html" class="toc-link">2. 6面を揃える（7ステップ）</a></li>
+          <li><a href="cfop.html" class="toc-link">3. 速くする（CFOP・手順表）</a></li>
+          <li><a href="methods.html" class="toc-link">4. 他の解き方（Roux・2×2・4×4）</a></li>
+          <li><a href="extra.html" class="toc-link">5. 練習法・選び方・模様</a></li>
+          <li><a href="glossary.html" class="toc-link">6. 用語辞典</a></li>
         </ul>
 
         <div class="toc-heading" style="margin-top:16px;">このページの目次</div>
@@ -95,9 +96,13 @@
           </div>
         </div>
 
-        <p>
-          7ステップに進む前に、パーツの種類・配色・回転記号の基本だけ押さえておきましょう。
-        </p>
+        <div class="tldr-box">
+          <div class="tldr-box-title">ひとことで言うと</div>
+          <ul>
+            <li>最初に覚えるのは <strong>① 3種類のパーツ</strong> と <strong>② 基本の6記号（R・U・F・D・L・B）</strong> だけでOK！</li>
+            <li>中層（M・E・S）や手数の数え方（STM・HTM・QTM）は、必要になったときに見返せば大丈夫です。</li>
+          </ul>
+        </div>
 
         <!-- 1. 3種類のパーツ -->
         <div class="sub-section" id="sec-structure" data-toc-label="3種類のパーツ">
@@ -880,16 +885,17 @@
       </div>
       <div class="footer-links">
         <a href="index.html">ホーム</a>
-        <a href="basics.html">揃える前の基礎知識</a>
-        <a href="beginner.html">初心者向け7ステップを学ぶ</a>
-        <a href="methods.html">別解法と2×2と4×4</a>
-        <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
+        <a href="basics.html">基礎知識</a>
+        <a href="beginner.html">6面を揃える</a>
+        <a href="cfop.html">速くする</a>
+        <a href="methods.html">他の解き方</a>
+        <a href="extra.html">選び方・模様</a>
         <a href="glossary.html">用語</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20261219a"></script>
-  <script src="app.js?v=20261219a"></script>
+  <script src="data.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
 </body>
 </html>

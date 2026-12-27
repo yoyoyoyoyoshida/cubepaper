@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219a">
+  <link rel="stylesheet" href="styles.css?v=20261227a">
 </head>
 <body>
 
@@ -36,15 +36,16 @@
         <img src="logo.png" alt="GACHI CUBE Logo" class="brand-logo">
         <div class="brand-title-group">
           <span class="brand-name">GACHI CUBE</span>
-          <span class="brand-tagline">ルービックキューブの解き方・解法・手順表・用語解説</span>
+          <span class="brand-tagline">ルービックキューブの解き方・手順・用語をやさしく解説</span>
         </div>
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="index.html" class="nav-link">ホーム</a>
-        <a href="basics.html" class="nav-link">揃える前の基礎知識</a>
-        <a href="beginner.html" class="nav-link">初心者向け7ステップ</a>
-        <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
-        <a href="cfop.html" class="nav-link active">手順表</a>
+        <a href="basics.html" class="nav-link">基礎知識</a>
+        <a href="beginner.html" class="nav-link">6面を揃える</a>
+        <a href="cfop.html" class="nav-link active">速くする</a>
+        <a href="methods.html" class="nav-link">他の解き方</a>
+        <a href="extra.html" class="nav-link">選び方・模様</a>
         <a href="glossary.html" class="nav-link">用語</a>
       </nav>
     </div>
@@ -55,7 +56,7 @@
     <div class="breadcrumb-inner">
       <a href="index.html">トップ</a>
       <span class="sep">›</span>
-      <span class="current">PAGE 05: CFOP完全攻略・F2L/OLL/PLL手順データベース・Sub-10練習法・選び方・模様レシピ</span>
+      <span class="current">速くする（CFOP・手順表）</span>
     </div>
   </div>
 
@@ -66,24 +67,22 @@
     <aside class="toc-sidebar" aria-label="CFOPと手順表目次">
       <div class="toc-card">
         <div class="toc-heading">コンテンツ一覧</div>
-                <ul class="toc-list">
-          <li><a href="basics.html" class="toc-link">1. 揃える前の基礎知識</a></li>
-          <li><a href="basics.html#sec-notation" class="toc-link">2. 回転記号と手数基準</a></li>
-          <li><a href="beginner.html" class="toc-link">3. 初心者向け7ステップ</a></li>
-          <li><a href="methods.html" class="toc-link">4. 別解法と2×2と4×4</a></li>
-          <li><a href="cfop.html" class="toc-link active">5. 手順表（CFOP・模様）</a></li>
-          <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+                        <ul class="toc-list">
+          <li><a href="basics.html" class="toc-link">1. 基礎知識・回転記号</a></li>
+          <li><a href="beginner.html" class="toc-link">2. 6面を揃える（7ステップ）</a></li>
+          <li><a href="cfop.html" class="toc-link active">3. 速くする（CFOP・手順表）</a></li>
+          <li><a href="methods.html" class="toc-link">4. 他の解き方（Roux・2×2・4×4）</a></li>
+          <li><a href="extra.html" class="toc-link">5. 練習法・選び方・模様</a></li>
+          <li><a href="glossary.html" class="toc-link">6. 用語辞典</a></li>
         </ul>
 
         <div class="toc-heading" style="margin-top:16px;">このページ内の目次</div>
         <ul class="toc-list">
-          <li><a href="#sec-cross" class="toc-link">・5.1 D面クロス・8手定理・X-Cross</a></li>
-          <li><a href="#sec-f2l" class="toc-link">・5.2 F2L完全理論（IT化/裏F2L/透視）</a></li>
-          <li><a href="#sec-oll-db" class="toc-link">・5.3 OLL手順表（全57種＋2Look）</a></li>
-          <li><a href="#sec-pll-db" class="toc-link">・5.4 PLL全21手順コンプリート表</a></li>
-          <li><a href="#sec-roadmap" class="toc-link">・5.5 Sub-60〜Sub-10練習ロードマップ</a></li>
-          <li><a href="#sec-hardware" class="toc-link">・5.6 失敗しないキューブの選び方</a></li>
-          <li><a href="#sec-patterns" class="toc-link">・5.7 模様（パターンキューブ）8選</a></li>
+          <li><a href="#sec-cross" class="toc-link">・5.1 クロス（3つのコツ）</a></li>
+          <li><a href="#sec-f2l" class="toc-link">・5.2 F2L（ペア入れ＆手順一覧）</a></li>
+          <li><a href="#sec-oll-db" class="toc-link">・5.3 OLL手順表（60種）</a></li>
+          <li><a href="#sec-pll-db" class="toc-link">・5.4 PLL手順表（21種）</a></li>
+          <li><a href="extra.html" class="toc-link">→ 練習法・選び方・模様はこちら</a></li>
         </ul>
       </div>
     </aside>
@@ -94,34 +93,61 @@
       <section id="chapter-cfop" class="chapter-section" style="padding-top:24px;">
         <div class="chapter-header">
           <div class="chapter-title-block">
-            <h2>CFOP法 完全攻略・F2L/OLL/PLL手順データベース・練習法・選び方</h2>
+            <h2>速くする（CFOP法・手順表）</h2>
           </div>
         </div>
 
-        <p>
-          <strong>CFOP法（Fridrich法）</strong>は、<strong>Cross（クロス）→ F2L（下2段同時完成）→ OLL（上面色揃え）→ PLL（最終位置揃え）</strong>の頭文字をとった世界標準のスピード解法です。初心者7ステップ解法で「白クロスを下で作る」「スーン」「T-Perm / U-Perm」を覚えた方は、すでにCFOP法の入口に立っています。このページでは、各パートの高度な理論と<strong>3D再生対応のF2L/OLL/PLL手順データベース</strong>、そして<strong>Sub-10達成までのロードマップ</strong>を徹底解説します。
-        </p>
+        <div class="tldr-box">
+          <div class="tldr-box-title">ひとことで言うと</div>
+          <ul>
+            <li><strong>CFOP（シーフォップ）</strong>は、初心者7ステップをそのままスピードアップした王道の解き方です。</li>
+            <li>いきなり全手順を覚える必要はありません。<strong>① F2L（ペア入れ）→ ② 2-Look OLL（10個）→ ③ 2-Look PLL（6個）</strong>の順に進めばOK！</li>
+          </ul>
+        </div>
+
+        <div class="cfop-flow-strip" aria-label="CFOPの4ステップ">
+          <a href="#sec-cross" class="cfop-flow-card">
+            <span class="cfop-flow-letter">STEP 1 : C</span>
+            <span class="cfop-flow-name">クロス</span>
+            <span class="cfop-flow-desc">下の面に白い十字を作る（8手以内）</span>
+          </a>
+          <a href="#sec-f2l" class="cfop-flow-card">
+            <span class="cfop-flow-letter">STEP 2 : F</span>
+            <span class="cfop-flow-name">F2L</span>
+            <span class="cfop-flow-desc">角と辺をペアにして下2段を一気に入れる</span>
+          </a>
+          <a href="#sec-oll-db" class="cfop-flow-card">
+            <span class="cfop-flow-letter">STEP 3 : O</span>
+            <span class="cfop-flow-name">OLL</span>
+            <span class="cfop-flow-desc">上の面を全部黄色にする（まず10個）</span>
+          </a>
+          <a href="#sec-pll-db" class="cfop-flow-card">
+            <span class="cfop-flow-letter">STEP 4 : P</span>
+            <span class="cfop-flow-name">PLL</span>
+            <span class="cfop-flow-desc">上の横1周を揃えて完成（まず6個）</span>
+          </a>
+        </div>
 
         <!-- 5.1 Cross -->
         <div class="sub-section" id="sec-cross">
-          <h3><span class="sub-title-badge">5.1</span>Cross（クロス）実践理論：D面ダイレクト・8手以内定理・インスペクション先読み</h3>
+          <h3><span class="sub-title-badge">5.1</span>クロス：意識する3つのコツ</h3>
           <div class="card-grid-3">
             <div class="info-card">
-              <div class="info-card-title">① 「どんなクロスも必ず8手以内」の数学的定理</div>
-              <p style="font-size:0.88rem;">
-                どんなにバラバラなスクランブルであっても、特定の1色のクロスは<strong>必ず8手（8 HTM）以内</strong>で完成することがコンピュータ解析で証明されています。さらに<strong>約80%は6手以下、99.5%以上は7手以下</strong>で揃います。自分のクロスが10手以上かかっている場合は、1個ずつ順番に入れている証拠です。
+              <div class="info-card-title">① 8手以内で揃う</div>
+              <p style="font-size:0.9rem;margin-bottom:0;">
+                どんな崩れ方でも<strong>必ず8手以内</strong>で白クロスは作れます。まずは「10手以内に減らす」から始めましょう。
               </p>
             </div>
             <div class="info-card">
-              <div class="info-card-title">② 相対位置揃え（最後にD面を回して合わせる）</div>
-              <p style="font-size:0.88rem;">
-                クロスを入れる最初から「青センターの下に白青エッジを入れる」必要はありません。まずは<strong>「青の右隣は橙、青の反対は緑、左隣は赤」という4色の並び順（相対位置）</strong>だけを守ってD面に入れてしまい、<strong>最後の1手で <code>D</code>/ <code>D'</code>/ <code>D2</code>を回してセンターと一括で合わせる</strong>ことで平均2〜3手短縮できます。
+              <div class="info-card-title">② 最後にD面を回して合わせる</div>
+              <p style="font-size:0.9rem;margin-bottom:0;">
+                「青の反対は緑」など<strong>4色の並び順だけ</strong>合わせて入れて、最後に <code>D</code> / <code>D'</code> / <code>D2</code> で一気に揃えます。
               </p>
             </div>
             <div class="info-card">
-              <div class="info-card-title">③ 15秒インスペクションでの完全先読みとX-Cross</div>
-              <p style="font-size:0.88rem;">
-                WCA公式ルールで与えられる計測前の15秒間（インスペクション）で、<strong>クロス4個を揃える7〜8手すべてを頭の中で組み立て、目を閉じたままでもクロスが揃う状態</strong>にしてからスタートします。そうすることで、クロスを回している最中の視線をすべて<strong>「最初のF2Lペア探し（Cross-to-F2L移行）」</strong>に使うことができます。
+              <div class="info-card-title">③ 少しずつ先読みする</div>
+              <p style="font-size:0.9rem;margin-bottom:0;">
+                始める前の15秒で、まずは<strong>2本〜3本目までの入れ方</strong>を頭の中でイメージする癖をつけましょう。
               </p>
             </div>
           </div>
@@ -129,38 +155,44 @@
 
         <!-- 5.2 F2L -->
         <div class="sub-section" id="sec-f2l">
-          <h3><span class="sub-title-badge">5.2</span>F2L（First Two Layers）完全理論：IT化・裏F2L・空スロット・鍵穴・透視</h3>
+          <h3><span class="sub-title-badge">5.2</span>F2L：角と辺を「ペアにして」入れる</h3>
           <p>
-            初心者解法では「ステップ2で1段目の白コーナーを入れ、ステップ3で2段目のエッジを入れる」と2回に分けていましたが、<strong>F2Lでは「白コーナーと中段エッジをU層の上でペア（2個くっついた塊または対角セット）にしてから、4つのスロットへ1発で同時に入れる」</strong>ことで手数を約20手以上削減します。全41パターンありますが、丸暗記ではなく<strong>「IT化」</strong>という原理で直感的に理解できます。
+            初心者解法では「角 → 辺」と別々に入れていましたが、F2Lでは<strong>2つを上でくっつけてから1回で入れます</strong>。これだけで手数が一気に減ります。
           </p>
 
           <div class="card-grid-2">
             <div class="info-card">
-              <div class="info-card-title">F2Lの核となる「IT化」の3原則</div>
-              <p style="font-size:0.88rem;">
-                すべてのF2Lは、最終的に以下の<strong>2つの基本形（IT化された状態）</strong>のどちらかに持ち込んでスロットへ挿入します。
-              </p>
-              <ul style="padding-left:18px;font-size:0.86rem;color:var(--text-secondary);">
-                <li><strong>① I字ペア（くっつきペア）：</strong>コーナーとエッジが真横にピタッと綺麗に繋がった塊。<code>R U' R'</code>または <code>U R U' R'</code>でそのままスロットに入ります。</li>
-                <li><strong>② T字ペア（離れペア・上面異色）：</strong>コーナーの白が横を向き、コーナーの上面の色とエッジの上面の色が「互いに違う色」で1マス離れて向かい合った状態。<strong><code>R U R'</code>の3手だけで移動中に合体してスロットに収まります！</strong></li>
-                <li><strong>★IT化の手順：</strong>片方のパーツを「まだ揃っていない空スロット（Empty Slot）」を使ってD層へ一時的に隠している間にU面を回して位置関係を調整し、引き上げて上記①または②を作ります。</li>
+              <div class="info-card-title">基本は「I字」と「T字」の2つだけ</div>
+              <ul class="simple-bullets" style="margin-bottom:0;">
+                <li><strong>I字（くっつきペア）：</strong>真横に揃った形。<code>R U' R'</code> や <code>U R U' R'</code> でそのまま入ります。</li>
+                <li><strong>T字（離れペア）：</strong>白が横向きで、上の色が違う2つ。<code>R U R'</code> の3手で合体しながら入ります。</li>
               </ul>
             </div>
 
             <div class="info-card">
-              <div class="info-card-title">Sub-15〜Sub-10へ導くF2Lの4大高等テクニック</div>
-              <ul style="padding-left:18px;font-size:0.86rem;color:var(--text-secondary);">
-                <li><strong>① 裏F2L（Back Slot Insertion）：</strong>見つけたらなるべく<strong>奥の2つのスロット（BR / BL）から優先して埋める</strong>鉄則。奥が先に埋まると、残りの未完成パーツがすべて見やすい手前と上面に集まるため、視野の死角が消滅します。</li>
-                <li><strong>② 透視（Deduction / 消去法）：</strong>裏側を覗き込まなくても「手前と上面に見えているステッカーの色」と「すでに埋まったスロットの情報」から、死角にあるパーツの向きと種類を論理的に特定する技術。</li>
-                <li><strong>③ 鍵穴（Keyhole F2L）：</strong>コーナーだけが先に下段に入っているとき、D面を1マスずらして空スロットを「鍵穴」のように使い、<code>R U R'</code>だけでエッジを差し込んでD面を戻す超短手数技。</li>
-                <li><strong>④ 空スロット活用＆マルチスロッティング：</strong>まだ入っていないスロットを壊れてもよい作業領域として使い、持ち替えを回避したり次のペアを同時に作ったりする技術。</li>
+              <div class="info-card-title">覚えるコツ（丸暗記は不要）</div>
+              <ul class="simple-bullets" style="margin-bottom:0;">
+                <li>最初は手順表を見ず、<strong>「I字かT字を作る」</strong>ことだけを意識します。</li>
+                <li>どうしても手数が増える形だけ、下の一覧で<strong>短い入れ方</strong>を調べればOKです。</li>
               </ul>
             </div>
           </div>
 
-          <h4 style="margin:22px 0 10px;font-size:1.05rem;">F2L 全41ケース＋応用データベース（4スロット FR/FL/BR/BL 対応・各ケース3D再生付き）</h4>
+          <details class="more-info">
+            <summary>もっと詳しく：中上級者向け F2L 4つのコツ（裏F2L・透視・鍵穴）</summary>
+            <div class="more-info-body">
+              <ul class="simple-bullets" style="margin:0;">
+                <li><strong>裏F2L：</strong>奥のスロット（BR / BL）から埋めると、残りが手前に集まって見やすくなります。</li>
+                <li><strong>透視（消去法）：</strong>見えている色から、裏側にあるパーツの色と向きを推測するコツです。</li>
+                <li><strong>鍵穴（Keyhole）：</strong>角だけ先に埋まっているとき、D面をずらして空スロットから辺を差し込む時短技です。</li>
+                <li><strong>空きスロット活用：</strong>まだ埋まっていないスロットを「壊れてもいい仮置き場」として使うと持ち替えが減ります。</li>
+              </ul>
+            </div>
+          </details>
+
+          <h4 style="margin:22px 0 10px;font-size:1.05rem;">F2L 手順一覧（42種・3D再生＆4スロット切替）</h4>
           <p style="font-size:0.88rem;color:var(--text-secondary);">
-            各ケースで <strong>4つの挿入先スロット（FR 右手前 / FL 左手前 / BR 右奥 / BL 左奥）</strong> を切り替えながら、その場の3Dキューブで1手ずつ動きを確認できます。
+            各ケースで <strong>FR（右手前）/ FL（左手前）/ BR（右奥）/ BL（左奥）</strong> を切り替えながら、3Dキューブで1手ずつ確認できます。
           </p>
 
           <!-- Global Slot Switcher, Mask Toggle & Category Filters -->
@@ -251,151 +283,24 @@
           <div id="pll-database-grid" class="f2l-list-grid"></div>
         </div>
 
-        <!-- 5.5 Sub-60 to Sub-10 Roadmap -->
-        <div class="sub-section" id="sec-roadmap">
-          <h3><span class="sub-title-badge">5.5</span>目標タイム別・練習ロードマップ（Sub-60 から Sub-10 達成までの最短カリキュラム）</h3>
-          <p>
-            「今自分が何を優先して練習すれば最も効率よくタイムが縮まるのか？」を目標タイム（Sub-X＝平均X秒切り）ごとにタイム配分と重点課題で整理しました。
-          </p>
-
-          <div class="table-wrap">
-            <table class="data-table cfop-roadmap-table">
-              <colgroup>
-                <col style="width:14%">
-                <col style="width:21%">
-                <col style="width:30%">
-                <col style="width:35%">
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>目標ランク</th>
-                  <th>各パート目標タイム配分<br>(Cross / F2L / OLL / PLL)</th>
-                  <th>新しく覚えるべき手順・技術</th>
-                  <th>最優先の練習メニュー・意識改革</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Sub-60</strong><br>（1分切り）</td>
-                  <td>10秒 / 30秒 / 10秒 / 10秒</td>
-                  <td>・初心者7ステップを何も見ずに完走<br>・<strong>D面（下）クロス</strong>への完全移行<br>・人差し指での <code>U / U'</code>トリガー</td>
-                  <td>手首全体で回す癖を卒業し、親指と中指・薬指で保持して<strong>人差し指で弾くフィンガートリック</strong>に慣れる。競技用マグネット搭載キューブを導入する。</td>
-                </tr>
-                <tr>
-                  <td><strong>Sub-30</strong><br>（30秒切り）</td>
-                  <td>4.5秒 / 15.5秒 / 5.0秒 / 5.0秒</td>
-                  <td>・<strong>直感F2L（IT化）</strong>の導入<br>・<strong>2-Look OLL（10種）</strong>の完全習得<br>・<strong>2-Look PLL（6種）</strong>の完全習得</td>
-                  <td>1段目の角と2段目の辺を別々に入れるのをやめ、<strong>F2Lのペア入れ</strong>に切り替える（最初はタイムが一時的に落ちても2〜3日で一気に30秒を切れます）。</td>
-                </tr>
-                <tr>
-                  <td><strong>Sub-20</strong><br>（20秒切り）</td>
-                  <td>2.8秒 / 10.2秒 / 3.5秒 / 3.5秒</td>
-                  <td>・<strong>Full PLL（全21種）コンプリート</strong><br>・F2L全41ケースの苦手潰し（8手以内化）<br>・クロス8手以内＆相対位置揃え</td>
-                  <td><strong>「ゆっくり回してでも途中で手を止めない（スローターニング練習）」</strong>を開始。1つのF2Lペアを入れている最中は手元を見ず、次のペアを目で追う練習をする。</td>
-                </tr>
-                <tr>
-                  <td><strong>Sub-15</strong><br>（15秒切り）</td>
-                  <td>2.0秒 / 7.5秒 / 2.7秒 / 2.8秒</td>
-                  <td>・<strong>Full OLL（全57種）</strong>の段階的習得<br>・<strong>裏F2L（奥スロット優先挿入）</strong><br>・インスペクションでのクロス完全先読み</td>
-                  <td>15秒のインスペクション中にクロス完結まで読み切り、<strong>目隠しクロス練習</strong>を行う。F2L中の不要な持ち替え（<code>y2</code>や連続持ち替え）を1ソルブ1〜2回以下に抑える。</td>
-                </tr>
-                <tr>
-                  <td><strong>Sub-10</strong><br>（10秒切り・上級者）</td>
-                  <td><strong>1.2秒 / 5.0秒 / 1.8秒 / 2.0秒</strong></td>
-                  <td>・<strong>Cross + 1（インスペクションでF2L 1ペア目まで読む）</strong><br>・<strong>2側面PLL判断</strong>＆前後<strong>AUF予測</strong><br>・<strong>透視（Deduction）</strong>・X-Cross・COLL/WV等の選択</td>
-                  <td>クロスからF2L 1個目への移行ポーズをゼロにし、PLLをU面を回して探すのではなく<strong>見えている2側面だけで即座に判別</strong>してAUFまでノンストップで回し切る。</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Moved to extra.html -->
+        <div class="next-guide-banner">
+          <div>
+            <strong>練習法・キューブの選び方・模様レシピは別ページにまとめました</strong>
+            <span>目標タイム別の練習ガイドやおすすめの1台、飾って楽しい模様8選はこちら。</span>
           </div>
-        </div>
-
-        <!-- 5.6 Hardware Buying Guide -->
-        <div class="sub-section" id="sec-hardware">
-          <h3><span class="sub-title-badge">5.6</span>失敗しない競技用スピードキューブの選び方と最新ハードウェア機構</h3>
-          <p>
-            おもちゃ売り場にある観賞用・旧世代の固いキューブと、現代の<strong>競技用スピードキューブ（Speedcube）</strong>はまったく別の乗り物です。現在のスピードキューブは<strong>わずか1,500円〜3,000円台の入門・ミドル機でも世界大会で戦えるレベルの超高性能</strong>を備えています。選ぶ際にチェックすべき4つの最新機構を解説します。
-          </p>
-
-          <div class="card-grid-2">
-            <div class="info-card">
-              <div class="info-card-title">① マグネット搭載（磁石内蔵 / Magnetic）※必須！</div>
-              <p style="font-size:0.88rem;">
-                エッジとコーナーの内部に小型ネオジム磁石が内蔵されており、90度回した位置で<strong>「カチッ」と磁力で自然にアシスト停止する機構</strong>です。回しすぎ（オーバーシュート）や引っかかり（ロックアップ）を劇的に防ぐため、これから買うなら<strong>磁石搭載モデルが100%必須</strong>です。
-              </p>
-            </div>
-            <div class="info-card">
-              <div class="info-card-title">② コアマグネット（Core Magnets / 軸磁石・Ball Core）</div>
-              <p style="font-size:0.88rem;">
-                外周パーツ同士だけでなく、<strong>中心の球体コア（軸）とコーナーパーツの根元の間にも磁石を配置した機構</strong>。回転が終了する15〜20度手前から磁力がキューブ全体を自動で真っ直ぐに引き寄せる（オートアライメント機能）ため、高速回転時の安定感が飛躍的に向上します。
-              </p>
-            </div>
-            <div class="info-card">
-              <div class="info-card-title">③ MagLev（マグレブ：磁気浮上反発機構）vs バネ（Spring）</div>
-              <p style="font-size:0.88rem;">
-                センターキャップ内の金属バネ（スプリング）の代わりに、<strong>同極のリング磁石2枚を向かい合わせて反発力で支える機構が「MagLev」</strong>です。バネ特有の摩擦音がゼロになり、初速が非常に軽快で速くなります（逆にしっかりしたコントロール感を好む選手はあえてバネ式を選ぶこともあります）。
-              </p>
-            </div>
-            <div class="info-card">
-              <div class="info-card-title">④ 表面加工：UVコーティング（光沢）vs フロスト（艶消し）</div>
-              <p style="font-size:0.88rem;">
-                現在の競技用キューブはシールが剥がれない<strong>「ステッカーレス（色付き樹脂成型）」</strong>が100%主流です。その表面仕上げには、サラサラしたマット仕上げの<strong>「フロスト加工」</strong>と、スマホのガラスのようにツヤツヤで乾燥した指でも吸い付くようにグリップできる高耐久な<strong>「UVコーティング加工」</strong>の2種類があります。
-              </p>
-            </div>
-          </div>
-
-          <div class="table-wrap" style="margin-top:16px;">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>価格帯・クラス</th>
-                  <th>代表的な搭載機能</th>
-                  <th>代表的な人気シリーズ例</th>
-                  <th>こんな人におすすめ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>① コスパ最強エントリー機</strong><br>（約1,500〜2,800円）</td>
-                  <td>マグネット標準搭載・デュアル調整（軸距離＆弾力調整）・フロスト加工</td>
-                  <td>MoYu RS3M V5 / QiYi M Pro / DaYan GuHong Pro M</td>
-                  <td><strong>最初の1個に最適！</strong>安価ながらSub-10まで余裕で到達できる現代の名機群。</td>
-                </tr>
-                <tr>
-                  <td><strong>② 実戦ミドル〜ハイエンド機</strong><br>（約3,500〜6,000円）</td>
-                  <td>コアマグネット（Ball Core）＋ MagLev ＋ UVコーティング選択可</td>
-                  <td>MoYu Weilong WRM V10 / Tornado V3・V4 Flagship /GAN 356 Maglev</td>
-                  <td>最初から最高のオートアライメントとグリップ感で快適に練習したい中〜上級志向の方。</td>
-                </tr>
-                <tr>
-                  <td><strong>③ フラッグシップ最高峰機</strong><br>（約7,500〜12,000円）</td>
-                  <td>超軽量設計・多段階磁力＆軸距離ワンタッチ調整・全面ハニカム/UV加工</td>
-                  <td>GAN 12 Maglev / GAN 14・15 Maglev / MoYu Super Weilong</td>
-                  <td>世界記録保持者たちも愛用する最高峰の軽さとカスタマイズ性を求めるプレイヤー。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 5.7 Pattern Cube Recipes -->
-        <div class="sub-section" id="sec-patterns">
-          <h3><span class="sub-title-badge">5.7</span>模様を作って飾ろう！パターンキューブ（模様レシピ）厳選8選</h3>
-          <p>
-            6面が揃った状態から以下の手順を回すと、インテリアとしても映える幾何学模様（パターンキューブ）を作れます。各カードの<strong>「▶ 3Dで模様を作る」</strong>を押すと3Dシミュレーターで実際にその模様が組み上がる様子を鑑賞できます！
-          </p>
-          <div id="patterns-grid" class="alg-cards-grid"></div>
+          <a href="extra.html" class="btn btn-primary btn-sm">練習法・選び方・模様を見る →</a>
         </div>
 
         <!-- Multi-Page Pagination Footer -->
         <nav class="page-pager-nav" aria-label="ページ送りナビゲーション">
-          <a href="methods.html" class="pager-card">
-            <span class="pager-dir">← PREV PAGE (04 / 06)</span>
-            <span class="pager-title">解法体系総覧・Roux法・2×2・4×4完全攻略</span>
+          <a href="beginner.html" class="pager-card">
+            <span class="pager-dir">← 前のページ (02 / 06)</span>
+            <span class="pager-title">6面を揃える（7ステップ）</span>
           </a>
-          <a href="glossary.html" class="pager-card next">
-            <span class="pager-dir">NEXT PAGE (06 / 06) →</span>
-            <span class="pager-title">スピードキューブ用語大辞典（全75語以上）</span>
+          <a href="methods.html" class="pager-card next">
+            <span class="pager-dir">次のページ (04 / 06) →</span>
+            <span class="pager-title">他の解き方（Roux・2×2・4×4）</span>
           </a>
         </nav>
       </section>
@@ -415,10 +320,11 @@
       </div>
       <div class="footer-links">
         <a href="index.html">ホーム</a>
-        <a href="basics.html">揃える前の基礎知識</a>
-        <a href="beginner.html">初心者向け7ステップを学ぶ</a>
-        <a href="methods.html">別解法と2×2と4×4</a>
-        <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
+        <a href="basics.html">基礎知識</a>
+        <a href="beginner.html">6面を揃える</a>
+        <a href="cfop.html">速くする</a>
+        <a href="methods.html">他の解き方</a>
+        <a href="extra.html">選び方・模様</a>
         <a href="glossary.html">用語</a>
       </div>
     </div>
@@ -431,7 +337,7 @@
     <button type="button" id="cfop-scroll-top" aria-label="ページ上部へ戻る">↑ TOP</button>
   </nav>
 
-  <script src="data.js?v=20261219a"></script>
-  <script src="app.js?v=20261219a"></script>
+  <script src="data.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
 </body>
 </html>

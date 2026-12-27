@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219a">
+  <link rel="stylesheet" href="styles.css?v=20261227a">
 </head>
 <body>
 
@@ -36,15 +36,16 @@
         <img src="logo.png" alt="GACHI CUBE Logo" class="brand-logo">
         <div class="brand-title-group">
           <span class="brand-name">GACHI CUBE</span>
-          <span class="brand-tagline">ルービックキューブの解き方・解法・手順表・用語解説</span>
+          <span class="brand-tagline">ルービックキューブの解き方・手順・用語をやさしく解説</span>
         </div>
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="index.html" class="nav-link">ホーム</a>
-        <a href="basics.html" class="nav-link">揃える前の基礎知識</a>
-        <a href="beginner.html" class="nav-link active">初心者向け7ステップ</a>
-        <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
-        <a href="cfop.html" class="nav-link">手順表</a>
+        <a href="basics.html" class="nav-link">基礎知識</a>
+        <a href="beginner.html" class="nav-link active">6面を揃える</a>
+        <a href="cfop.html" class="nav-link">速くする</a>
+        <a href="methods.html" class="nav-link">他の解き方</a>
+        <a href="extra.html" class="nav-link">選び方・模様</a>
         <a href="glossary.html" class="nav-link">用語</a>
       </nav>
     </div>
@@ -66,13 +67,13 @@
     <aside class="toc-sidebar" aria-label="ステップ目次">
       <div class="toc-card">
         <div class="toc-heading">コンテンツ一覧</div>
-                <ul class="toc-list">
-          <li><a href="basics.html" class="toc-link">1. 揃える前の基礎知識</a></li>
-          <li><a href="basics.html#sec-notation" class="toc-link">2. 回転記号と手数基準</a></li>
-          <li><a href="beginner.html" class="toc-link active">3. 初心者向け7ステップ</a></li>
-          <li><a href="methods.html" class="toc-link">4. 別解法と2×2と4×4</a></li>
-          <li><a href="cfop.html" class="toc-link">5. 手順表（CFOP・模様）</a></li>
-          <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+                        <ul class="toc-list">
+          <li><a href="basics.html" class="toc-link">1. 基礎知識・回転記号</a></li>
+          <li><a href="beginner.html" class="toc-link active">2. 6面を揃える（7ステップ）</a></li>
+          <li><a href="cfop.html" class="toc-link">3. 速くする（CFOP・手順表）</a></li>
+          <li><a href="methods.html" class="toc-link">4. 他の解き方（Roux・2×2・4×4）</a></li>
+          <li><a href="extra.html" class="toc-link">5. 練習法・選び方・模様</a></li>
+          <li><a href="glossary.html" class="toc-link">6. 用語辞典</a></li>
         </ul>
 
         <div class="toc-heading" style="margin-top:16px;">7ステップ目次</div>
@@ -102,10 +103,14 @@
           </div>
         </div>
 
-        <p>
-          ここでは、初めてルービックキューブを解く方でも<strong>最短で確実に6面を完成でき、しかも後から競技用スピード解法（CFOP法）へそのままステップアップできる「下クロススタートの7ステップLBL法（簡易CFOP法）」</strong>を徹底解説します。<br>
-          最初から最後まで<strong>「黄色センターを真上（U面）、白センターを真下（D面）」</strong>に固定して持つため、途中で上下をひっくり返して混乱することが一切ありません！
-        </p>
+        <div class="tldr-box">
+          <div class="tldr-box-title">ひとことで言うと</div>
+          <ul>
+            <li>持ち方は最後まで <strong>「上＝黄色・下＝白」</strong> で固定。途中でひっくり返しません。</li>
+            <li>全部で7ステップ。1つできたら <strong>「できた！」ボタン</strong> を押して次へ進みましょう。</li>
+            <li>3Dの再生ボタンで<strong>1手ずつ動きを見ながら</strong>マネできます。</li>
+          </ul>
+        </div>
 
         <!-- ==============================================================
              STEP 1〜STEP 7 全体ロードマップ（「こんな順番で揃える」図解）
@@ -672,12 +677,12 @@
         <!-- Multi-Page Pagination Footer -->
         <nav class="page-pager-nav" aria-label="ページ送りナビゲーション">
           <a href="basics.html" class="pager-card">
-            <span class="pager-dir">← PREV PAGE (01–02 / 06)</span>
-            <span class="pager-title">揃える前の基礎知識・回転記号と手数基準</span>
+            <span class="pager-dir">← 前のページ (01 / 06)</span>
+            <span class="pager-title">基礎知識・回転記号</span>
           </a>
-          <a href="methods.html" class="pager-card next">
-            <span class="pager-dir">NEXT PAGE (04 / 06) →</span>
-            <span class="pager-title">解法体系総覧・Roux法・2×2・4×4完全攻略</span>
+          <a href="cfop.html" class="pager-card next">
+            <span class="pager-dir">次のページ (03 / 06) →</span>
+            <span class="pager-title">速くする（CFOP・手順表）</span>
           </a>
         </nav>
       </section>
@@ -697,16 +702,17 @@
       </div>
       <div class="footer-links">
         <a href="index.html">ホーム</a>
-        <a href="basics.html">揃える前の基礎知識</a>
-        <a href="beginner.html">初心者向け7ステップを学ぶ</a>
-        <a href="methods.html">別解法と2×2と4×4</a>
-        <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
+        <a href="basics.html">基礎知識</a>
+        <a href="beginner.html">6面を揃える</a>
+        <a href="cfop.html">速くする</a>
+        <a href="methods.html">他の解き方</a>
+        <a href="extra.html">選び方・模様</a>
         <a href="glossary.html">用語</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20261219a"></script>
-  <script src="app.js?v=20261219a"></script>
+  <script src="data.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
 </body>
 </html>

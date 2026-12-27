@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219a">
+  <link rel="stylesheet" href="styles.css?v=20261227a">
 </head>
 <body class="home-page">
 
@@ -36,15 +36,16 @@
         <img src="logo.png" alt="GACHI CUBE" class="brand-logo">
         <div class="brand-title-group">
           <span class="brand-name">GACHI CUBE</span>
-          <span class="brand-tagline">ルービックキューブの解き方・解法・手順表・用語解説</span>
+          <span class="brand-tagline">ルービックキューブの解き方・手順・用語をやさしく解説</span>
         </div>
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="index.html" class="nav-link active">ホーム</a>
-        <a href="basics.html" class="nav-link">揃える前の基礎知識</a>
-        <a href="beginner.html" class="nav-link">初心者向け7ステップ</a>
-        <a href="methods.html" class="nav-link">別解法と2×2と4×4</a>
-        <a href="cfop.html" class="nav-link">手順表</a>
+        <a href="basics.html" class="nav-link">基礎知識</a>
+        <a href="beginner.html" class="nav-link">6面を揃える</a>
+        <a href="cfop.html" class="nav-link">速くする</a>
+        <a href="methods.html" class="nav-link">他の解き方</a>
+        <a href="extra.html" class="nav-link">選び方・模様</a>
         <a href="glossary.html" class="nav-link">用語</a>
       </nav>
     </div>
@@ -57,13 +58,13 @@
     <aside class="toc-sidebar" aria-label="サイト案内と目次">
       <div class="toc-card">
         <div class="toc-heading">コンテンツ一覧</div>
-        <ul class="toc-list">
-          <li><a href="basics.html" class="toc-link">1. 揃える前の基礎知識</a></li>
-          <li><a href="basics.html#sec-notation" class="toc-link">2. 回転記号と手数基準</a></li>
-          <li><a href="beginner.html" class="toc-link">3. 初心者向け7ステップ</a></li>
-          <li><a href="methods.html" class="toc-link">4. 別解法と2×2と4×4</a></li>
-          <li><a href="cfop.html" class="toc-link">5. 手順表（CFOP・模様）</a></li>
-          <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+                <ul class="toc-list">
+          <li><a href="basics.html" class="toc-link">1. 基礎知識・回転記号</a></li>
+          <li><a href="beginner.html" class="toc-link">2. 6面を揃える（7ステップ）</a></li>
+          <li><a href="cfop.html" class="toc-link">3. 速くする（CFOP・手順表）</a></li>
+          <li><a href="methods.html" class="toc-link">4. 他の解き方（Roux・2×2・4×4）</a></li>
+          <li><a href="extra.html" class="toc-link">5. 練習法・選び方・模様</a></li>
+          <li><a href="glossary.html" class="toc-link">6. 用語辞典</a></li>
         </ul>
       </div>
     </aside>
@@ -84,20 +85,20 @@
               <span class="dot-w"></span>
             </div>
             <h1 class="philosophy-headline">
-              <span class="hl-orange">「暗記パズル」</span>から、<br>
-              <span class="hl-yellow">立体構造</span>を<span class="hl-green">自在に操る</span><br>
-              <span class="hl-blue-pill">知的なスポーツ</span>へ。
+              <span class="hl-orange">初めて</span>でも、<br>
+              <span class="hl-yellow">見てわかる</span><span class="hl-green">3D解説</span>で<br>
+              <span class="hl-blue-pill">必ず6面揃う</span>。
             </h1>
             <p class="philosophy-message-lead">
-              26個のパーツが動く仕組みを、3Dキューブの回転アニメーションで直感的に理解。初めての6面完成から競技理論までを体系化した総合プラットフォームです。
+              むずかしい専門用語は後回し。3Dキューブの動きを見ながら、<strong>「まず6面揃える」</strong>ところから<strong>「もっと速くする」</strong>ところまで、一歩ずつ学べます。
             </p>
             <div class="hero-ed-hero-actions">
-              <a href="beginner.html" class="hero-ed-btn-primary">初心者7ステップを始める →</a>
-              <a href="#sec-portal" class="hero-ed-btn-secondary">学習メニューを見る ↓</a>
+              <a href="beginner.html" class="hero-ed-btn-primary">まず6面を揃える（7ステップ） →</a>
+              <a href="#sec-routes" class="hero-ed-btn-secondary">目的別に選ぶ ↓</a>
             </div>
           </div>
 
-          <div class="hero-ed-hero-right">
+          <div class="hero-ed-right">
             <div class="hero-cube-stage hero-ed-cube-showcase">
               <div id="hero-cube-viewport" class="cube-viewport" style="width:185px;height:185px;" title="ドラッグで角度を変えられます"></div>
               <div id="hero-alg-status" style="font-family:var(--font-mono);font-size:0.74rem;color:#93c5fd;text-align:center;min-height:1.2em;">
@@ -118,108 +119,104 @@
           <div class="philosophy-pillar-box">
             <div class="philosophy-pillar-head">
               <span class="pillar-cube-dot dot-red" aria-hidden="true"></span>
-              <span class="philosophy-pillar-title">視覚で理解する3D解説</span>
+              <span class="philosophy-pillar-title">3Dで動きが見える</span>
             </div>
-            <p class="philosophy-pillar-desc">回転の途中経過を立体でそのまま体感。</p>
+            <p class="philosophy-pillar-desc">回転記号が読めなくても、立体アニメで確認できます。</p>
           </div>
           <div class="philosophy-pillar-box">
             <div class="philosophy-pillar-head">
               <span class="pillar-cube-dot dot-green" aria-hidden="true"></span>
-              <span class="philosophy-pillar-title">初心者から競技理論まで</span>
+              <span class="philosophy-pillar-title">まず必要なことだけ</span>
             </div>
-            <p class="philosophy-pillar-desc">7ステップからCFOP・Roux・4×4まで網羅。</p>
+            <p class="philosophy-pillar-desc">むずかしい理論は折りたたんで、迷わず進めます。</p>
           </div>
           <div class="philosophy-pillar-box">
             <div class="philosophy-pillar-head">
               <span class="pillar-cube-dot dot-blue" aria-hidden="true"></span>
-              <span class="philosophy-pillar-title">その場で手順を再現</span>
+              <span class="philosophy-pillar-title">段階的にステップアップ</span>
             </div>
-            <p class="philosophy-pillar-desc">図解・3D手順再生・用語解説を一貫掲載。</p>
+            <p class="philosophy-pillar-desc">6面完成からCFOP・選び方・模様まで網羅。</p>
           </div>
         </div>
       </section>
 
+      <!-- Goal-Based Route Selector -->
+      <section id="sec-routes" class="route-section">
+        <div class="route-section-head">
+          <h2>あなたはどれから始めますか？</h2>
+          <p>今のレベルや目的に合わせて、最初に見るページを選んでください。</p>
+        </div>
+        <div class="route-grid">
+          <a href="basics.html" class="route-card is-beginner">
+            <span class="route-badge">初心者におすすめ</span>
+            <h3>初めて6面を揃えたい</h3>
+            <p>パーツの見方と基本の6記号を確認してから、7ステップで自力の6面完成を目指します。</p>
+            <div class="route-steps">基礎知識（5分） → 6面を揃える</div>
+          </a>
+          <a href="cfop.html" class="route-card is-speed">
+            <span class="route-badge">中級者向け</span>
+            <h3>もっと速く揃えたい</h3>
+            <p>6面が揃うようになったら、CFOP（F2L・OLL・PLL）と練習ガイドでタイムを縮めます。</p>
+            <div class="route-steps">速くする（CFOP） → 練習法・選び方</div>
+          </a>
+          <a href="extra.html#sec-patterns" class="route-card is-explore">
+            <span class="route-badge">もっと楽しむ</span>
+            <h3>他の遊び方も知りたい</h3>
+            <p>模様レシピで飾ったり、2×2・4×4・Roux法、気になる用語を辞書で調べたりできます。</p>
+            <div class="route-steps">模様・選び方 / 他の解き方 / 用語辞典</div>
+          </a>
+        </div>
+      </section>
+
       <!-- Clean 6-Card Thumbnail Directory (Home Page Only) -->
-      <section id="sec-portal" class="home-directory-section home-pop-reveal">
+      <section id="sec-portal" class="home-directory-section">
         <div class="home-directory-head">
-          <h2>学習メニュー</h2>
-          <span>目的に合わせてコンテンツを選択</span>
+          <h2>全ページ一覧</h2>
+          <span>見たいテーマを直接開く</span>
         </div>
 
         <div class="home-thumb-grid">
-          <!-- 1. 初心者用の7ステップで揃える前に基礎知識 -->
-          <a href="basics.html" class="home-thumb-card home-pop-reveal" data-reveal-delay="30">
+          <!-- 1. 基礎知識 -->
+          <a href="basics.html" class="home-thumb-card" data-reveal-delay="30">
             <div class="home-thumb-visual">
               <span class="home-thumb-tag tag-orange">01 BASICS</span>
               <div class="home-thumb-art" data-home-thumb="basics"></div>
             </div>
             <div class="home-thumb-body">
-              <h3>揃える前の基礎知識</h3>
-              <p>7ステップの前に知るパーツ構造・配色・1/12の法則。</p>
+              <h3>基礎知識・回転記号</h3>
+              <p>3つのパーツ、配色ルール、R・U・Fなどの回し方を図解で。</p>
               <div class="home-thumb-cta">
-                <span>構造と配色を見る</span>
+                <span>基礎を見る</span>
                 <span>→</span>
               </div>
             </div>
           </a>
 
-          <!-- 2. 回転記号と手数基準 -->
-          <a href="basics.html#sec-notation" class="home-thumb-card home-pop-reveal" data-reveal-delay="90">
+          <!-- 2. 6面を揃える -->
+          <a href="beginner.html" class="home-thumb-card" data-reveal-delay="90">
             <div class="home-thumb-visual">
-              <span class="home-thumb-tag tag-yellow">02 NOTATION</span>
-              <div class="home-thumb-art" data-home-thumb="notation"></div>
-            </div>
-            <div class="home-thumb-body">
-              <h3>回転記号と手数基準</h3>
-              <p>R・U・F・Mの回し方を図解と3Dアニメで理解。</p>
-              <div class="home-thumb-cta">
-                <span>記号図解を見る</span>
-                <span>→</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- 3. 初心者向け7ステップを学ぶ -->
-          <a href="beginner.html" class="home-thumb-card home-pop-reveal" data-reveal-delay="150">
-            <div class="home-thumb-visual">
-              <span class="home-thumb-tag tag-green">03 7 STEPS</span>
+              <span class="home-thumb-tag tag-green">02 7 STEPS</span>
               <div class="home-thumb-art" data-home-thumb="beginner"></div>
             </div>
             <div class="home-thumb-body">
-              <h3>初心者向け7ステップ</h3>
-              <p>4つの基本動作だけで自力で6面を揃える手順解説。</p>
+              <h3>6面を揃える（7ステップ）</h3>
+              <p>下＝白・上＝黄のまま固定。3Dアニメで1手ずつ完成まで。</p>
               <div class="home-thumb-cta">
-                <span>7ステップへ</span>
+                <span>7ステップを始める</span>
                 <span>→</span>
               </div>
             </div>
           </a>
 
-          <!-- 4. 別解法と2×2と4×4 -->
-          <a href="methods.html" class="home-thumb-card home-pop-reveal" data-reveal-delay="210">
+          <!-- 3. 速くする -->
+          <a href="cfop.html" class="home-thumb-card" data-reveal-delay="150">
             <div class="home-thumb-visual">
-              <span class="home-thumb-tag tag-blue">04 METHODS</span>
-              <div class="home-thumb-art" data-home-thumb="methods"></div>
-            </div>
-            <div class="home-thumb-body">
-              <h3>別解法と2×2と4×4</h3>
-              <p>Roux・ZZ・2×2（オルテガ）・4×4（Yau法）を網羅。</p>
-              <div class="home-thumb-cta">
-                <span>別解法を見る</span>
-                <span>→</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- 5. 手順表 -->
-          <a href="cfop.html" class="home-thumb-card home-pop-reveal" data-reveal-delay="270">
-            <div class="home-thumb-visual">
-              <span class="home-thumb-tag tag-red">05 ALGS</span>
+              <span class="home-thumb-tag tag-red">03 CFOP</span>
               <div class="home-thumb-art" data-home-thumb="cfop"></div>
             </div>
             <div class="home-thumb-body">
-              <h3>手順表（CFOP・模様）</h3>
-              <p>F2L 41・OLL 57・PLL 21と模様レシピを3D再生付きで収録。</p>
+              <h3>速くする（CFOP・手順表）</h3>
+              <p>F2L・OLL・PLLの手順を検索＆3D再生。まず2-Lookから！</p>
               <div class="home-thumb-cta">
                 <span>手順表を開く</span>
                 <span>→</span>
@@ -227,15 +224,47 @@
             </div>
           </a>
 
+          <!-- 4. 他の解き方 -->
+          <a href="methods.html" class="home-thumb-card" data-reveal-delay="210">
+            <div class="home-thumb-visual">
+              <span class="home-thumb-tag tag-blue">04 METHODS</span>
+              <div class="home-thumb-art" data-home-thumb="methods"></div>
+            </div>
+            <div class="home-thumb-body">
+              <h3>他の解き方（Roux・2×2・4×4）</h3>
+              <p>代表的な解法の違いと、2×2・4×4の揃い方をスッキリ整理。</p>
+              <div class="home-thumb-cta">
+                <span>他の解き方を見る</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 5. 練習法・選び方・模様 -->
+          <a href="extra.html" class="home-thumb-card" data-reveal-delay="270">
+            <div class="home-thumb-visual">
+              <span class="home-thumb-tag tag-yellow">05 GUIDE</span>
+              <div class="home-thumb-art" data-home-thumb="notation"></div>
+            </div>
+            <div class="home-thumb-body">
+              <h3>練習法・選び方・模様</h3>
+              <p>目標タイム別の練習、おすすめの1台、模様レシピ8選。</p>
+              <div class="home-thumb-cta">
+                <span>ガイドを開く</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+
           <!-- 6. 用語 -->
-          <a href="glossary.html" class="home-thumb-card home-pop-reveal" data-reveal-delay="330">
+          <a href="glossary.html" class="home-thumb-card" data-reveal-delay="330">
             <div class="home-thumb-visual">
               <span class="home-thumb-tag tag-slate">06 GLOSSARY</span>
               <div class="home-thumb-art" data-home-thumb="glossary"></div>
             </div>
             <div class="home-thumb-body">
-              <h3>用語辞典</h3>
-              <p>IT化・裏F2L・AUF・パリティなど75語以上を検索可能。</p>
+              <h3>用語辞典（77語）</h3>
+              <p>分からない言葉が出たときに、検索してサッと調べられます。</p>
               <div class="home-thumb-cta">
                 <span>用語辞典を開く</span>
                 <span>→</span>
@@ -260,16 +289,17 @@
       </div>
       <div class="footer-links">
         <a href="index.html">ホーム</a>
-        <a href="basics.html">揃える前の基礎知識</a>
-        <a href="beginner.html">初心者向け7ステップを学ぶ</a>
-        <a href="methods.html">別解法と2×2と4×4</a>
-        <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
+        <a href="basics.html">基礎知識</a>
+        <a href="beginner.html">6面を揃える</a>
+        <a href="cfop.html">速くする</a>
+        <a href="methods.html">他の解き方</a>
+        <a href="extra.html">選び方・模様</a>
         <a href="glossary.html">用語</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20261219a"></script>
-  <script src="app.js?v=20261219a"></script>
+  <script src="data.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
 </body>
 </html>

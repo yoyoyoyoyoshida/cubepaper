@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219a">
+  <link rel="stylesheet" href="styles.css?v=20261227a">
 </head>
 <body>
 
@@ -36,15 +36,16 @@
         <img src="logo.png" alt="GACHI CUBE Logo" class="brand-logo">
         <div class="brand-title-group">
           <span class="brand-name">GACHI CUBE</span>
-          <span class="brand-tagline">ルービックキューブの解き方・解法・手順表・用語解説</span>
+          <span class="brand-tagline">ルービックキューブの解き方・手順・用語をやさしく解説</span>
         </div>
       </a>
       <nav class="header-nav" aria-label="メインナビゲーション">
         <a href="index.html" class="nav-link">ホーム</a>
-        <a href="basics.html" class="nav-link">揃える前の基礎知識</a>
-        <a href="beginner.html" class="nav-link">初心者向け7ステップ</a>
-        <a href="methods.html" class="nav-link active">別解法と2×2と4×4</a>
-        <a href="cfop.html" class="nav-link">手順表</a>
+        <a href="basics.html" class="nav-link">基礎知識</a>
+        <a href="beginner.html" class="nav-link">6面を揃える</a>
+        <a href="cfop.html" class="nav-link">速くする</a>
+        <a href="methods.html" class="nav-link active">他の解き方</a>
+        <a href="extra.html" class="nav-link">選び方・模様</a>
         <a href="glossary.html" class="nav-link">用語</a>
       </nav>
     </div>
@@ -66,13 +67,13 @@
     <aside class="toc-sidebar" aria-label="解法体系と多種目目次">
       <div class="toc-card">
         <div class="toc-heading">コンテンツ一覧</div>
-                <ul class="toc-list">
-          <li><a href="basics.html" class="toc-link">1. 揃える前の基礎知識</a></li>
-          <li><a href="basics.html#sec-notation" class="toc-link">2. 回転記号と手数基準</a></li>
-          <li><a href="beginner.html" class="toc-link">3. 初心者向け7ステップ</a></li>
-          <li><a href="methods.html" class="toc-link active">4. 別解法と2×2と4×4</a></li>
-          <li><a href="cfop.html" class="toc-link">5. 手順表（CFOP・模様）</a></li>
-          <li><a href="glossary.html" class="toc-link">6. 用語（スピードキューブ辞典）</a></li>
+                        <ul class="toc-list">
+          <li><a href="basics.html" class="toc-link">1. 基礎知識・回転記号</a></li>
+          <li><a href="beginner.html" class="toc-link">2. 6面を揃える（7ステップ）</a></li>
+          <li><a href="cfop.html" class="toc-link">3. 速くする（CFOP・手順表）</a></li>
+          <li><a href="methods.html" class="toc-link active">4. 他の解き方（Roux・2×2・4×4）</a></li>
+          <li><a href="extra.html" class="toc-link">5. 練習法・選び方・模様</a></li>
+          <li><a href="glossary.html" class="toc-link">6. 用語辞典</a></li>
         </ul>
 
         <div class="toc-heading" style="margin-top:16px;">このページ内の目次</div>
@@ -346,40 +347,39 @@
             </table>
           </div>
 
-          <div class="card-grid-2" style="margin-top:20px;">
-            <div class="info-card">
-              <div class="methods-svg-box">
-                <div data-methods-svg="apb-step"></div>
-                <div class="methods-svg-caption">2×2×3＋ペアからEOPair・LXSでR/Uのみを一気に揃える</div>
-              </div>
-              <div class="info-card-title">最新トレンド深掘り①：『APB（Athefre's Pair &amp; Block）法』の5ステップとOption Select</div>
-              <p style="font-size:0.88rem;">
-                従来のPetrus法は「<code>2×2×3</code>を作った後のEOと残り2スロットの処理で判断が止まりやすい」という弱点がありました。これを解決したのが<strong>APB法</strong>です。
-              </p>
-              <ol style="padding-left:18px;font-size:0.86rem;color:var(--text-secondary);">
-                <li><strong>Step 1 (2×2×3 Block)：</strong>左下奥（DL〜BL）に<code>2×2×3</code>ブロックを作る（またはRouxのFB＋DF/DBエッジから入る）。これ以降、揃っていないのは<strong>R層とU層のパーツだけ</strong>になります。</li>
-                <li><strong>Step 2 (Pair)：</strong>残る2つのF2Lスロットのうち1組のペア（コーナー＋エッジ）をU層上で作成する（まだスロットには入れない）。</li>
-                <li><strong>Step 3 (EOPair)：</strong>作ったペアを壊さずに、残りのエッジの向き（EO）を3〜5手で一気に揃える。</li>
-                <li><strong>Step 4 (LXS - Last Extended Slot)：</strong>専用のアルゴリズム（約113手順、多くが超高速な<code>&lt;R, U&gt;</code>トリガー）で、作成したペアと最後のスロット＋DFエッジを一括で挿入し、一気にF2L＋EOを完成させる。</li>
-                <li><strong>Step 5 (ZBLL / 2-Look LL)：</strong>上面クロス（EO）が必ず揃っているため、<strong>ZBLLで1発6面完成</strong>、または<strong>OCLL（7種）＋PLL（21種）</strong>でフィニッシュ！</li>
-              </ol>
-            </div>
+          <details class="more-info" style="margin-top:18px;">
+            <summary>もっと詳しく：上級者向け「APB法」と「EO（エッジ向き）」の仕組み</summary>
+            <div class="more-info-body">
+              <div class="card-grid-2">
+                <div class="info-card">
+                  <div class="methods-svg-box">
+                    <div data-methods-svg="apb-step"></div>
+                    <div class="methods-svg-caption">2×2×3＋ペアからEOPair・LXSでR/Uのみを一気に揃える</div>
+                  </div>
+                  <div class="info-card-title">APB法の5ステップ</div>
+                  <ol style="padding-left:18px;font-size:0.86rem;color:var(--text-secondary);">
+                    <li><strong>2×2×3ブロック</strong>を左下奥に作る。</li>
+                    <li><strong>Pair：</strong>残り2スロットのうち1ペアを上面に作る。</li>
+                    <li><strong>EOPair：</strong>ペアを壊さずにエッジ向き（EO）を揃える。</li>
+                    <li><strong>LXS：</strong>専用手順で残りの右2スロットを一気に埋める。</li>
+                    <li><strong>ZBLL / OCLL+PLL</strong>で完成！</li>
+                  </ol>
+                </div>
 
-            <div class="info-card">
-              <div class="methods-svg-box">
-                <div data-methods-svg="eo-judge"></div>
-                <div class="methods-svg-caption">U/D面に黄・白が向くのがGood、側面に向くのがBad（F/B 90°で反転）</div>
+                <div class="info-card">
+                  <div class="methods-svg-box">
+                    <div data-methods-svg="eo-judge"></div>
+                    <div class="methods-svg-caption">U/D面に黄・白が向くのがGood、側面に向くのがBad（F/B 90°で反転）</div>
+                  </div>
+                  <div class="info-card-title">EO（Good / Bad Edge）の判定</div>
+                  <ul class="simple-bullets" style="margin:0;">
+                    <li><strong>Good Edge：</strong><code>F / B</code> の90°回転なしで正しい向きに入れられるエッジ。</li>
+                    <li><strong>Bad Edge：</strong>そのままでは裏返るエッジ。<code>F</code> や <code>B</code> を90°回すと4個まとめて Good⇄Bad が反転します。</li>
+                  </ul>
+                </div>
               </div>
-              <div class="info-card-title">最新トレンド深掘り②：『EO（Good Edge / Bad Edge）』の判定基準とは？</div>
-              <p style="font-size:0.88rem;">
-                ZZ法・Petrus法・APB法で鍵となる<strong>EO（エッジの向き）</strong>とは、「<strong><code>F</code>（前面）と <code>B</code>（後面）の90度回転を使わずに、<code>&lt;R, L, U, D&gt;</code>の回転だけでそのエッジを正しい向きで本来の場所に入れられるか？</strong>」という性質です。
-              </p>
-              <ul style="padding-left:18px;font-size:0.86rem;color:var(--text-secondary);">
-                <li><strong>Good Edge（良エッジ）：</strong><code>R, L, U, D, F2, B2</code>の回転だけで正しい向きに揃うエッジ。U面またはD面に「黄色か白のステッカー」が向いているとき（または横に色がある場合に特定条件を満たすとき）はGood Edgeです。</li>
-                <li><strong>Bad Edge（悪エッジ）：</strong>そのままでは最後に必ず裏返ってしまうエッジ（常に偶数個存在）。<strong><code>F</code>または <code>B</code>を90度回すと、そのF面/B面上にある4つのエッジの「Good ⇄ Bad」が一気に反転</strong>します。この性質を使って序盤にすべてのBad EdgeをGood Edgeに変えてしまうのがEO技術です。</li>
-              </ul>
             </div>
-          </div>
+          </details>
         </div>
       </section>
 
@@ -614,13 +614,13 @@
 
         <!-- Multi-Page Pagination Footer -->
         <nav class="page-pager-nav" aria-label="ページ送りナビゲーション">
-          <a href="beginner.html" class="pager-card">
-            <span class="pager-dir">← PREV PAGE (03 / 06)</span>
-            <span class="pager-title">3×3 初心者向け「7ステップ完全解法」</span>
+          <a href="cfop.html" class="pager-card">
+            <span class="pager-dir">← 前のページ (03 / 06)</span>
+            <span class="pager-title">速くする（CFOP・手順表）</span>
           </a>
-          <a href="cfop.html" class="pager-card next">
-            <span class="pager-dir">NEXT PAGE (05 / 06) →</span>
-            <span class="pager-title">CFOP完全攻略・F2L/OLL/PLL手順表・選び方</span>
+          <a href="extra.html" class="pager-card next">
+            <span class="pager-dir">次のページ (05 / 06) →</span>
+            <span class="pager-title">練習法・選び方・模様レシピ</span>
           </a>
         </nav>
       </section>
@@ -640,16 +640,17 @@
       </div>
       <div class="footer-links">
         <a href="index.html">ホーム</a>
-        <a href="basics.html">揃える前の基礎知識</a>
-        <a href="beginner.html">初心者向け7ステップを学ぶ</a>
-        <a href="methods.html">別解法と2×2と4×4</a>
-        <a href="cfop.html">手順表（F2L・OLL・PLL）</a>
+        <a href="basics.html">基礎知識</a>
+        <a href="beginner.html">6面を揃える</a>
+        <a href="cfop.html">速くする</a>
+        <a href="methods.html">他の解き方</a>
+        <a href="extra.html">選び方・模様</a>
         <a href="glossary.html">用語</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js?v=20261219a"></script>
-  <script src="app.js?v=20261219a"></script>
+  <script src="data.js?v=20261227a"></script>
+  <script src="app.js?v=20261227a"></script>
 </body>
 </html>

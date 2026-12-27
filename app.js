@@ -3780,13 +3780,13 @@ function initScrollSpyTOC() {
         // Also insert Level & Category bar right below chapter-header
         const pagePath = window.location.pathname.split("/").pop() || "index.html";
         const levelMetaMap = {
-          "index.html": { level: "★ 基本的な記事", cat: "基礎構造・配色・回転記号" },
-          "basics.html": { level: "★ 基本的な記事（基礎）", cat: "7ステップ前の基礎知識・配色・回転記号" },
-          "beginner.html": { level: "★ 基本的な記事（入門）", cat: "3×3 初心者7ステップ解法" },
-          "methods.html": { level: "★★ 中級〜上級理論", cat: "解法体系・Roux法・2×2・4×4" },
-          "cfop.html": { level: "★★ 実戦スピード解法", cat: "CFOP法・F2L/OLL/PLL手順表" },
-          "apps.html": { level: "★ 実践トレーニングツール", cat: "3Dシミュ・クロストレーナー・タイマー" },
-          "glossary.html": { level: "★ 全レベル対応リファレンス", cat: "スピードキューブ用語大辞典" }
+          "index.html": { level: "はじめての方へ", cat: "総合ガイド" },
+          "basics.html": { level: "★ 入門", cat: "基礎知識・回転記号" },
+          "beginner.html": { level: "★ 入門", cat: "6面を揃える（7ステップ）" },
+          "cfop.html": { level: "★★ ステップアップ", cat: "速くする（CFOP・手順表）" },
+          "methods.html": { level: "★★ 応用", cat: "他の解き方（Roux・2×2・4×4）" },
+          "extra.html": { level: "★ 全レベル", cat: "練習法・選び方・模様" },
+          "glossary.html": { level: "★ 全レベル", cat: "用語辞典（77語）" }
         };
         const meta = levelMetaMap[pagePath] || levelMetaMap["index.html"];
         const metaBar = document.createElement("div");
@@ -3857,27 +3857,10 @@ function initScrollSpyTOC() {
       if (isMatch) activeSectionText = l.textContent.trim();
     });
 
-    // Determine which top-level category number ("1".."6") in "分野・ページ別に記事を探す" should be highlighted
-    let targetTopNum = "";
-    const numMatch = activeSectionText.match(/^[・\s]*([1-6])\.\d+/);
-    if (numMatch) {
-      targetTopNum = numMatch[1];
-    } else if (curPageFile === "basics.html") {
-      targetTopNum = (currentId === "sec-notation" || currentId === "sec-metrics") ? "2" : "1";
-    } else if (curPageFile === "beginner.html") {
-      targetTopNum = "3";
-    } else if (curPageFile === "methods.html") {
-      targetTopNum = "4";
-    } else if (curPageFile === "cfop.html") {
-      targetTopNum = "5";
-    } else if (curPageFile === "glossary.html") {
-      targetTopNum = "6";
-    }
-
-    if (targetTopNum && pageLinks.length > 0) {
+    if (pageLinks.length > 0) {
       pageLinks.forEach(l => {
-        const startsWithNum = l.textContent.trim().startsWith(`${targetTopNum}.`);
-        l.classList.toggle("active", startsWithNum);
+        const href = (l.getAttribute("href") || "").split("#")[0];
+        l.classList.toggle("active", href === curPageFile);
       });
     }
   };
